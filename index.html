@@ -82,19 +82,19 @@ section.block{padding:96px 0;position:relative}
 .sec-head h2{font-size:clamp(36px,5vw,64px)}
 
 /* ═════════ INTRO ═════════ */
-#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;overflow:hidden;transition:opacity .5s ease,visibility .5s}
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;overflow:hidden;transition:opacity .4s ease,visibility .4s}
 #intro.done{opacity:0;visibility:hidden}
 #introMap{position:absolute;inset:0;width:100%;height:100%}
-#introMap{transition:opacity .6s ease,transform 1.2s var(--ease)}
+#introMap{transition:opacity .45s ease,transform .85s var(--ease)}
 #intro.phase2 #introMap{opacity:.18;transform:scale(.86) translateY(-6%)}
-.intro-cap{position:absolute;left:50%;bottom:12vh;transform:translateX(-50%);text-align:center;font:500 11px var(--mono);letter-spacing:.3em;color:#9a9a9a;text-transform:uppercase;opacity:0;transition:opacity .4s}
+.intro-cap{position:absolute;left:50%;bottom:12vh;transform:translateX(-50%);text-align:center;font:500 11px var(--mono);letter-spacing:.3em;color:#9a9a9a;text-transform:uppercase;opacity:0;transition:opacity .3s}
 .intro-cap.on{opacity:1}
 .intro-sub{display:block;margin-top:14px;font:500 15px var(--sans);letter-spacing:0;text-transform:none;color:#cfcfcf}
-.wordmark{position:relative;width:min(560px,72vw);opacity:0;transform:translateY(40px) rotateX(18deg);transform-origin:50% 100%;transition:opacity .6s ease,transform .9s var(--ease)}
+.wordmark{position:relative;width:min(560px,72vw);opacity:0;transform:translateY(40px) rotateX(18deg);transform-origin:50% 100%;transition:opacity .45s ease,transform .65s var(--ease)}
 #intro.phase2 .wordmark{opacity:1;transform:none}
 .wordmark svg{width:100%;height:auto;display:block;overflow:visible}
 .wordmark .refl{transform:scaleY(-1);opacity:.16;-webkit-mask:linear-gradient(to top,#000,transparent 60%);mask:linear-gradient(to top,#000,transparent 60%);margin-top:6px;filter:blur(1.5px)}
-.wordmark .sweep{animation:sweep 1.4s .7s var(--ease) both}
+.wordmark .sweep{animation:sweep 1s .5s var(--ease) both}
 @keyframes sweep{from{transform:translateX(-1200px)}to{transform:translateX(1400px)}}
 .wordmark-floor{position:absolute;left:-30%;right:-30%;top:96%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);filter:blur(.5px);opacity:.7}
 .skip{position:absolute;right:24px;bottom:24px;font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#777;padding:10px 14px;border:1px solid #222;border-radius:999px}
@@ -970,7 +970,7 @@ const MD={
 };
 const GLY='#*-_=|/\\[]{}<>()01:;.~+%$&?abcdefghijklmnopqrstuvwxyz';
 const rg=()=>GLY[(Math.random()*GLY.length)|0];
-function scrambleIn(el,dur=325){ if(!el)return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];let n;while(n=w.nextNode())if(n.nodeValue.trim())nodes.push([n,n.nodeValue]);
+function scrambleIn(el,dur=400){ if(!el)return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];let n;while(n=w.nextNode())if(n.nodeValue.trim())nodes.push([n,n.nodeValue]);
   const t0=performance.now();(function f(now){const q=clamp((now-t0)/dur,0,1);let done=true;
     nodes.forEach(([nd,s])=>{let o='';for(let i=0;i<s.length;i++){const ch=s[i];const at=(i/s.length)*.7;o+=(ch===' '||q>at+.3)?ch:(q>at?rg():ch===' '?' ':' ');if(q<=at+.3&&ch!==' ')done=false}nd.nodeValue=o});
     if(q<1)requestAnimationFrame(f);else nodes.forEach(([nd,s])=>nd.nodeValue=s)})(t0)}
@@ -1001,17 +1001,17 @@ const Glitch=(function(){
     }}
   function anim(dur,fn){return new Promise(res=>{const t0=performance.now();(function f(n){const p=clamp((n-t0)/dur,0,1);fn(p);if(p<1)requestAnimationFrame(f);else res()})(t0)})}
   async function run(from,to,swap){busy=true;size();cv.classList.add('on');const A=MD[from]||[''],B=MD[to]||[''];
-    drawMd(A);await anim(220,p=>frame(p,'out'));
+    drawMd(A);await anim(340,p=>frame(p,'out'));
     swap();
-    await anim(160,p=>{drawMd(mix(A,B,p));frame(1,'hold')});
-    drawMd(B);await anim(260,p=>frame(p,'in'));
+    await anim(240,p=>{drawMd(mix(A,B,p));frame(1,'hold')});
+    drawMd(B);await anim(420,p=>frame(p,'in'));
     cv.classList.remove('on');ctx.clearRect(0,0,W,H);busy=false;
     scrambleIn($('#v-'+to+' h1, #v-'+to+' h2'));}
   return{run,get busy(){return busy}};
 })();
 let pendingView=null;
 async function go(v){if(!views.includes(v))v='home';if(v===curView)return;
-  if(RM||!curView){show(v);return}
+  if(RM||!curView||v!=='nawat'){show(v);return}
   if(Glitch.busy){pendingView=v;return}
   await Glitch.run(curView,v,()=>show(v));
   if(pendingView&&pendingView!==curView){const n=pendingView;pendingView=null;go(n)}else pendingView=null}
@@ -1021,13 +1021,13 @@ const intro=$('#intro');
 function endIntro(){if(intro.classList.contains('done'))return;intro.classList.add('done');introMap.stop();try{sessionStorage.setItem('ania-intro','1')}catch(e){}
   show(location.hash.slice(1)||'home')}
 let seen=false;try{seen=sessionStorage.getItem('ania-intro')==='1'}catch(e){}
-const introMap=MapLights($('#introMap'),{tilt:1.02,scale:.62,cy:.52,lightDur:1600,yaw:-.08});
+const introMap=MapLights($('#introMap'),{tilt:1.02,scale:.62,cy:.52,lightDur:1100,yaw:-.08});
 if(RM||seen){intro.classList.add('done');show(location.hash.slice(1)||'home')}
 else{
-  introMap.o.start=performance.now()+250;introMap.start();
-  setTimeout(()=>intro.classList.add('phase2'),2150);
-  setTimeout(()=>$('#cap1').classList.add('on'),2700);
-  setTimeout(endIntro,4300);
+  introMap.o.start=performance.now()+150;introMap.start();
+  setTimeout(()=>intro.classList.add('phase2'),1500);
+  setTimeout(()=>$('#cap1').classList.add('on'),1900);
+  setTimeout(endIntro,3000);
   $('#skip').onclick=endIntro;intro.addEventListener('dblclick',endIntro);
 }
 
