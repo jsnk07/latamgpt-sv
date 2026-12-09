@@ -82,19 +82,19 @@ section.block{padding:96px 0;position:relative}
 .sec-head h2{font-size:clamp(36px,5vw,64px)}
 
 /* ═════════ INTRO ═════════ */
-#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;overflow:hidden;transition:opacity 1s ease,visibility 1s}
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;overflow:hidden;transition:opacity .5s ease,visibility .5s}
 #intro.done{opacity:0;visibility:hidden}
 #introMap{position:absolute;inset:0;width:100%;height:100%}
-#introMap{transition:opacity 1.2s ease,transform 2.4s var(--ease)}
+#introMap{transition:opacity .6s ease,transform 1.2s var(--ease)}
 #intro.phase2 #introMap{opacity:.18;transform:scale(.86) translateY(-6%)}
-.intro-cap{position:absolute;left:50%;bottom:12vh;transform:translateX(-50%);text-align:center;font:500 11px var(--mono);letter-spacing:.3em;color:#9a9a9a;text-transform:uppercase;opacity:0;transition:opacity .8s}
+.intro-cap{position:absolute;left:50%;bottom:12vh;transform:translateX(-50%);text-align:center;font:500 11px var(--mono);letter-spacing:.3em;color:#9a9a9a;text-transform:uppercase;opacity:0;transition:opacity .4s}
 .intro-cap.on{opacity:1}
 .intro-sub{display:block;margin-top:14px;font:500 15px var(--sans);letter-spacing:0;text-transform:none;color:#cfcfcf}
-.wordmark{position:relative;width:min(560px,72vw);opacity:0;transform:translateY(40px) rotateX(18deg);transform-origin:50% 100%;transition:opacity 1.2s ease,transform 1.8s var(--ease)}
+.wordmark{position:relative;width:min(560px,72vw);opacity:0;transform:translateY(40px) rotateX(18deg);transform-origin:50% 100%;transition:opacity .6s ease,transform .9s var(--ease)}
 #intro.phase2 .wordmark{opacity:1;transform:none}
 .wordmark svg{width:100%;height:auto;display:block;overflow:visible}
 .wordmark .refl{transform:scaleY(-1);opacity:.16;-webkit-mask:linear-gradient(to top,#000,transparent 60%);mask:linear-gradient(to top,#000,transparent 60%);margin-top:6px;filter:blur(1.5px)}
-.wordmark .sweep{animation:sweep 2.8s 1.4s var(--ease) both}
+.wordmark .sweep{animation:sweep 1.4s .7s var(--ease) both}
 @keyframes sweep{from{transform:translateX(-1200px)}to{transform:translateX(1400px)}}
 .wordmark-floor{position:absolute;left:-30%;right:-30%;top:96%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);filter:blur(.5px);opacity:.7}
 .skip{position:absolute;right:24px;bottom:24px;font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#777;padding:10px 14px;border:1px solid #222;border-radius:999px}
@@ -250,6 +250,8 @@ section.block{padding:96px 0;position:relative}
 @media(max-width:960px){.bp{grid-template-columns:1fr}}
 .shelf-wrap{position:relative;height:560px;perspective:1300px;perspective-origin:40% 30%}
 #pageFx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
+#glitch{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:90;display:none}
+#glitch.on{display:block}
 .shelfunit{position:absolute;left:50%;top:52%;width:560px;height:400px;margin:-200px 0 0 -280px;transform-style:preserve-3d;transform:rotateX(-10deg) rotateY(-24deg);transition:transform 1.2s var(--ease)}
 .shelfunit .f{position:absolute;transform-style:preserve-3d}
 .shelfunit .backp{inset:0;transform:translateZ(-70px);background:linear-gradient(#141414,#0b0b0b);border:1px solid #1f1f1f}
@@ -627,6 +629,7 @@ footer svg.logo{height:16px;width:auto}
   </div>
 </div>
 <canvas id="pageFx"></canvas>
+<canvas id="glitch" aria-hidden="true"></canvas>
 
 <footer>
   <div class="wrap">
@@ -732,7 +735,8 @@ function MapLights(cv,opt){
 /* ───────── router ───────── */
 const views=['home','live','blueprint','nawat','network','sources'];
 const hooks={};
-function show(v){if(!views.includes(v))v='home';
+let curView=null;
+function show(v){if(!views.includes(v))v='home';curView=v;
   $$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
   $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
   Object.entries(hooks).forEach(([k,h])=>k===v?h.on&&h.on():h.off&&h.off());
@@ -740,7 +744,7 @@ function show(v){if(!views.includes(v))v='home';
 }
 $$('.tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.v});
 $$('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
-addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(views.includes(v))show(v)});
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(views.includes(v))go(v)});
 
 /* reveal on scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.dispatchEvent(new Event('revealed'))}}),{threshold:.18});
@@ -952,18 +956,78 @@ hooks.nawat=Nawat;
   ghosts.forEach(([x,y])=>h+=`<g class="n ghost"><circle cx="${x}" cy="${y}" r="28"/><text class="plus" x="${x}" y="${y+9}" text-anchor="middle">+</text><text class="lbl" x="${x}" y="${y+52}" text-anchor="middle">MORE SOURCES CAN JOIN</text></g>`);
   s.innerHTML=h})();
 
+/* ═════════ SECTION TRANSITION: human → machine → human ═════════
+   The page breaks into rows of scrambled mono glyphs, the raw text of the
+   section shows underneath, re-types itself into the next section, and the
+   new page resolves back in, row by row. */
+const MD={
+ home:['# LatamGPT-SV',"> El Salvador's contribution to a language model made in Latin America, for Latin America.",'','- 63,014 documents downloaded','- 2.37 B tokens recorded','- 360 institutions with documents on the portal','','## An opportunity for El Salvador','Data that reflects our language, institutions and culture.'],
+ live:['# Live','## How El Salvador is building its national corpus.','','| stage        | documents    | status      |','| ------------ | ------------ | ----------- |','| Discovery    | 324,031      | done        |','| Download     | 63,014       | in progress |','| Extract      | 52,722       | in progress |','| Pilot corpus | 366 M tokens | in progress |'],
+ blueprint:['# Corpus blueprint','## How to build your national corpus','','1. Identify public and cultural sources','2. Record access, permission, license and provenance','3. Download and preserve the originals','4. Extract and clean the text','5. Measure coverage, quality and representation','6. Build the pilot corpus','7. Prepare evaluation and training'],
+ nawat:['# Nawat','## Roots that speak','','> We are teaching a small open model to read, write and translate Nawat.','','takat → hombre','casa  → kal','','- Scripture · Dictionaries · Textbooks · Grammars · Open projects'],
+ network:['# Network','## Who feeds the corpus','','- Transparency portal · 366 M tokens · contributing','- Legal corpus · 2.00 B tokens · contributing','- [ ] more sources can join'],
+ sources:['# Sources','## Sources explorer','','- live explorer and graph','- connects to the corpus service']
+};
+const GLY='#*-_=|/\\[]{}<>()01:;.~+%$&?abcdefghijklmnopqrstuvwxyz';
+const rg=()=>GLY[(Math.random()*GLY.length)|0];
+function scrambleIn(el,dur=650){ if(!el)return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];let n;while(n=w.nextNode())if(n.nodeValue.trim())nodes.push([n,n.nodeValue]);
+  const t0=performance.now();(function f(now){const q=clamp((now-t0)/dur,0,1);let done=true;
+    nodes.forEach(([nd,s])=>{let o='';for(let i=0;i<s.length;i++){const ch=s[i];const at=(i/s.length)*.7;o+=(ch===' '||q>at+.3)?ch:(q>at?rg():ch===' '?' ':' ');if(q<=at+.3&&ch!==' ')done=false}nd.nodeValue=o});
+    if(q<1)requestAnimationFrame(f);else nodes.forEach(([nd,s])=>nd.nodeValue=s)})(t0)}
+const Glitch=(function(){
+  const cv=$('#glitch'),ctx=cv.getContext('2d'),md=document.createElement('canvas'),mctx=md.getContext('2d');
+  let W,H,dpr,rows=[],busy=false;const RH=16;
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);md.width=W*dpr;md.height=H*dpr;mctx.setTransform(dpr,0,0,dpr,0,0);
+    rows=[];let d=Math.random()*.35,k=0;for(let y=0;y<H;y+=RH){if(k--<=0){d=Math.random()*.35;k=1+(Math.random()*5|0)} rows.push({y,d,off:0})}}
+  function drawMd(lines){mctx.fillStyle='#050505';mctx.fillRect(0,0,W,H);const x0=Math.max(24,W*.08),y0=Math.max(110,H*.2),lh=W<600?22:26;
+    mctx.font=`500 ${W<600?12:14}px GeistMono, ui-monospace, monospace`;mctx.textBaseline='top';
+    lines.forEach((l,i)=>{const head=/^#/.test(l);mctx.fillStyle=head?'#ffffff':/^[|>\-0-9]/.test(l)?'#bdbdbd':'#9a9a9a';
+      if(head)mctx.font=`500 ${W<600?14:(l.startsWith('# ')?20:16)}px GeistMono, ui-monospace, monospace`;mctx.fillText(l,x0,y0+i*lh);
+      if(head)mctx.font=`500 ${W<600?12:14}px GeistMono, ui-monospace, monospace`});
+    mctx.fillStyle='#3a3a3a';mctx.font='500 11px GeistMono, ui-monospace, monospace';mctx.fillText('raw · '+lines[0].replace('# ','').toLowerCase()+'.md',x0,y0-34)}
+  function mix(a,b,q){const n=Math.max(a.length,b.length),out=[];for(let i=0;i<n;i++){const s=a[i]||'',t=b[i]||'',L=Math.max(s.length,t.length);let o='';
+      for(let j=0;j<L;j++){const r=((j*7+i*13)%29)/29*.6;o+=q>r+.4?(t[j]||''):q>r?((s[j]||t[j])&&(s[j]!==' '||t[j]!==' ')?rg():' '):(s[j]||'')}out.push(o.replace(/\s+$/,''))}return out}
+  // coverage per row: out phase grows the cover from the right; in phase withdraws it to the right
+  function frame(p,phase){ctx.clearRect(0,0,W,H);
+    for(const r of rows){const local=clamp((p-r.d)/.65,0,1);const e=local*local*(3-2*local);
+      const xf=phase==='out'?W*(1-e):phase==='in'?W*e:0;if(xf>=W)continue;
+      if(Math.random()<.06)r.off=(Math.random()-.5)*18;else r.off*=.7;
+      const sx=Math.max(0,xf),sw=W-sx;ctx.drawImage(md,sx*dpr,r.y*dpr,sw*dpr,RH*dpr,sx+r.off,r.y,sw,RH);
+      // the glitch edge: a streak of scrambled glyphs riding the front
+      if(phase!=='hold'){const len=60+Math.random()*180;ctx.font='500 12px GeistMono, ui-monospace, monospace';ctx.textBaseline='middle';
+        for(let x=xf-len*(phase==='out'?.3:.7);x<xf+len;x+=8){if(Math.random()<.45)continue;const a=1-Math.abs(x-xf)/len;ctx.fillStyle=Math.random()<.08?'#fff':`rgba(210,210,210,${(.25+.6*a*Math.random()).toFixed(2)})`;ctx.fillText(rg(),x,r.y+RH/2)}
+        if(Math.random()<.04){ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(xf-40,r.y,120+Math.random()*200,RH)}}
+      else if(Math.random()<.025){ctx.font='500 12px GeistMono, ui-monospace, monospace';ctx.fillStyle='rgba(200,200,200,.35)';const x=Math.random()*W;for(let i=0;i<8;i++)ctx.fillText(rg(),x+i*8,r.y+RH/2)}
+    }}
+  function anim(dur,fn){return new Promise(res=>{const t0=performance.now();(function f(n){const p=clamp((n-t0)/dur,0,1);fn(p);if(p<1)requestAnimationFrame(f);else res()})(t0)})}
+  async function run(from,to,swap){busy=true;size();cv.classList.add('on');const A=MD[from]||[''],B=MD[to]||[''];
+    drawMd(A);await anim(440,p=>frame(p,'out'));
+    swap();
+    await anim(320,p=>{drawMd(mix(A,B,p));frame(1,'hold')});
+    drawMd(B);await anim(520,p=>frame(p,'in'));
+    cv.classList.remove('on');ctx.clearRect(0,0,W,H);busy=false;
+    scrambleIn($('#v-'+to+' h1, #v-'+to+' h2'));}
+  return{run,get busy(){return busy}};
+})();
+let pendingView=null;
+async function go(v){if(!views.includes(v))v='home';if(v===curView)return;
+  if(RM||!curView){show(v);return}
+  if(Glitch.busy){pendingView=v;return}
+  await Glitch.run(curView,v,()=>show(v));
+  if(pendingView&&pendingView!==curView){const n=pendingView;pendingView=null;go(n)}else pendingView=null}
+
 /* ═════════ INTRO sequence ═════════ */
 const intro=$('#intro');
 function endIntro(){if(intro.classList.contains('done'))return;intro.classList.add('done');introMap.stop();try{sessionStorage.setItem('ania-intro','1')}catch(e){}
   show(location.hash.slice(1)||'home')}
 let seen=false;try{seen=sessionStorage.getItem('ania-intro')==='1'}catch(e){}
-const introMap=MapLights($('#introMap'),{tilt:1.02,scale:.62,cy:.52,lightDur:3200,yaw:-.08});
+const introMap=MapLights($('#introMap'),{tilt:1.02,scale:.62,cy:.52,lightDur:1600,yaw:-.08});
 if(RM||seen){intro.classList.add('done');show(location.hash.slice(1)||'home')}
 else{
-  introMap.o.start=performance.now()+500;introMap.start();
-  setTimeout(()=>intro.classList.add('phase2'),4300);
-  setTimeout(()=>$('#cap1').classList.add('on'),5400);
-  setTimeout(endIntro,8600);
+  introMap.o.start=performance.now()+250;introMap.start();
+  setTimeout(()=>intro.classList.add('phase2'),2150);
+  setTimeout(()=>$('#cap1').classList.add('on'),2700);
+  setTimeout(endIntro,4300);
   $('#skip').onclick=endIntro;intro.addEventListener('dblclick',endIntro);
 }
 
