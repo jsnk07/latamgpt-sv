@@ -970,7 +970,7 @@ const MD={
 };
 const GLY='#*-_=|/\\[]{}<>()01:;.~+%$&?abcdefghijklmnopqrstuvwxyz';
 const rg=()=>GLY[(Math.random()*GLY.length)|0];
-function scrambleIn(el,dur=650){ if(!el)return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];let n;while(n=w.nextNode())if(n.nodeValue.trim())nodes.push([n,n.nodeValue]);
+function scrambleIn(el,dur=325){ if(!el)return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];let n;while(n=w.nextNode())if(n.nodeValue.trim())nodes.push([n,n.nodeValue]);
   const t0=performance.now();(function f(now){const q=clamp((now-t0)/dur,0,1);let done=true;
     nodes.forEach(([nd,s])=>{let o='';for(let i=0;i<s.length;i++){const ch=s[i];const at=(i/s.length)*.7;o+=(ch===' '||q>at+.3)?ch:(q>at?rg():ch===' '?' ':' ');if(q<=at+.3&&ch!==' ')done=false}nd.nodeValue=o});
     if(q<1)requestAnimationFrame(f);else nodes.forEach(([nd,s])=>nd.nodeValue=s)})(t0)}
@@ -1001,10 +1001,10 @@ const Glitch=(function(){
     }}
   function anim(dur,fn){return new Promise(res=>{const t0=performance.now();(function f(n){const p=clamp((n-t0)/dur,0,1);fn(p);if(p<1)requestAnimationFrame(f);else res()})(t0)})}
   async function run(from,to,swap){busy=true;size();cv.classList.add('on');const A=MD[from]||[''],B=MD[to]||[''];
-    drawMd(A);await anim(440,p=>frame(p,'out'));
+    drawMd(A);await anim(220,p=>frame(p,'out'));
     swap();
-    await anim(320,p=>{drawMd(mix(A,B,p));frame(1,'hold')});
-    drawMd(B);await anim(520,p=>frame(p,'in'));
+    await anim(160,p=>{drawMd(mix(A,B,p));frame(1,'hold')});
+    drawMd(B);await anim(260,p=>frame(p,'in'));
     cv.classList.remove('on');ctx.clearRect(0,0,W,H);busy=false;
     scrambleIn($('#v-'+to+' h1, #v-'+to+' h2'));}
   return{run,get busy(){return busy}};
