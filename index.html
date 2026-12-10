@@ -183,14 +183,11 @@ figcaption small{font:500 10px var(--mono);letter-spacing:.12em;text-transform:u
 .ch1{padding:110px 0}
 .quote{font-size:clamp(26px,3.2vw,44px);letter-spacing:-.035em;line-height:1.12;max-width:22ch;margin:0 0 56px auto;text-align:right}
 .quote em{font-style:normal;color:var(--acc)}
-.grid6{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-.grid6 figure:nth-child(1){grid-column:span 5}.grid6 figure:nth-child(1) .ph{aspect-ratio:4/5}
-.grid6 figure:nth-child(2){grid-column:span 4;margin-top:80px}.grid6 figure:nth-child(2) .ph{aspect-ratio:3/4}
-.grid6 figure:nth-child(3){grid-column:span 3;margin-top:24px}.grid6 figure:nth-child(3) .ph{aspect-ratio:3/4.5}
-.grid6 figure:nth-child(4){grid-column:span 3}.grid6 figure:nth-child(4) .ph{aspect-ratio:1}
-.grid6 figure:nth-child(5){grid-column:span 5;margin-top:-60px}.grid6 figure:nth-child(5) .ph{aspect-ratio:16/11}
-.grid6 figure:nth-child(6){grid-column:span 4;margin-top:-20px}.grid6 figure:nth-child(6) .ph{aspect-ratio:4/3}
-@media(max-width:760px){.grid6{grid-template-columns:1fr 1fr;gap:10px}.grid6 figure{grid-column:auto!important;margin-top:0!important}.grid6 figure .ph{aspect-ratio:3/4!important}.quote{text-align:left;margin-left:0}}
+.grid6{columns:3;column-gap:16px}
+.grid6 figure{break-inside:avoid;margin:0 0 22px}
+.grid6 figure:nth-child(1) .ph{aspect-ratio:4/5}.grid6 figure:nth-child(2) .ph{aspect-ratio:3/4}.grid6 figure:nth-child(3) .ph{aspect-ratio:4/3}
+.grid6 figure:nth-child(4) .ph{aspect-ratio:1}.grid6 figure:nth-child(5) .ph{aspect-ratio:4/5}.grid6 figure:nth-child(6) .ph{aspect-ratio:3/4}
+@media(max-width:760px){.grid6{columns:2;column-gap:10px}.grid6 figure{margin-bottom:14px}.quote{text-align:left;margin-left:0}}
 
 /* ═════════ CH 2 · LO QUE LA IA LEE ═════════ */
 .ch2{padding:110px 0 0;background:linear-gradient(180deg,transparent,rgba(var(--acc2-rgb),.1) 30%,rgba(var(--acc2-rgb),.1))}
@@ -553,7 +550,7 @@ const PH=[
 const img=(p,w,h)=>`https://images.unsplash.com/photo-${p}?w=${w}&h=${h}&fit=crop&crop=faces,entropy&auto=format&q=72`;
 const fig=(i,w,h)=>{const p=PH[i];return `<figure><img class="ph" src="${img(p[0],w,h)}" alt="${p[3]}" loading="lazy" decoding="async"><figcaption>${bi(p[3],p[4])}<small>${p[2]}</small></figcaption></figure>`};
 $('#heroPh').innerHTML=fig(0,640,940)+fig(1,480,480)+fig(3,480,480);
-$('#grid6').innerHTML=[2,4,5,6,7,8].map((i,k)=>fig(i,[700,560,460,460,760,600][k],[875,746,690,460,523,450][k])).join('');
+$('#grid6').innerHTML=[2,4,5,6,7,8].map((i,k)=>fig(i,600,[750,800,450,600,750,800][k])).join('');
 $('#credits').innerHTML=bi('Fotos tomadas en El Salvador, vía Unsplash: ','Photos taken in El Salvador, via Unsplash: ')+
   [...new Map(PH.map(p=>[p[2],p[1]])).entries()].map(([n,id])=>`<a href="https://unsplash.com/photos/${id}" target="_blank" rel="noopener">${n}</a>`).join(' · ');
 
