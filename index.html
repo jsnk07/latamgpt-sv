@@ -514,15 +514,13 @@ const PH=[
  ['1731603148046-b0f4a543a3cb','E6WzmZ9jqsU','E (@wack8767)','Mural del tejido, San Sebastián','Weaving mural, San Sebastián'],
  ['1634060476775-53535fcd728b','4QQkfxAKxtM','Patty Brito','Guardián de una finca','A farm keeper'],
  ['1680374635221-aca00abf60f5','L1rSwMoGEFk','Conor Murphy','Iglesia de Santa Lucía, Suchitoto','Santa Lucía church, Suchitoto'],
- ['1743213993877-4f2ed41a0eba','TlmE6iF7GJg','Meg von Haartman','Lanchas en El Zonte','Boats in El Zonte'],
- ['1778775926591-23d7e0d23ed7','g3yGjbmq5aM','Daniel Castellón','Pesca al atardecer, La Libertad','Fishing at sunset, La Libertad'],
  ['1745956839680-efbd6bbac3bb','4w9Fq5q5apw','Peregrine Photography','Surf en la costa salvadoreña','Surfing the Salvadoran coast'],
  ['1731603147854-26637afafdea','bCZu7SeSarU','E (@wack8767)','Casa pintada en Alegría','Painted house in Alegría'],
  ['1718913978729-6a569605573f','o9smQP1kcyQ','Devin Santiago','Santiago Texacuangos','Santiago Texacuangos'],
  ['1718913988427-0bccb71908fc','9OgZPvMjYoI','Devin Santiago','Una calle de Santiago Texacuangos','A street in Santiago Texacuangos']];
 const img=(p,w,h)=>`https://images.unsplash.com/photo-${p}?w=${w}&h=${h}&fit=crop&crop=faces,entropy&auto=format&q=70`;
 // hero mosaic: three drifting columns (each list doubled for a seamless loop)
-(function(){const cols=[[0,3,6,9,12],[1,4,7,10,13],[2,5,8,11,14]];
+(function(){const cols=[0,1,2].map(c=>PH.map((_,i)=>i).filter(i=>i%3===c));
   $('#mosaic').innerHTML=cols.map(c=>{const l=[...c,...c].map(i=>`<img src="${img(PH[i][0],420,560)}" alt="" loading="lazy" decoding="async">`).join('');return `<div class="mcol">${l}</div>`}).join('')})();
 // people reel
 $('#reel').innerHTML=PH.slice(0,12).map(p=>`<figure><img src="${img(p[0],640,800)}" alt="${p[3]}" loading="lazy" decoding="async"><figcaption>${bi(p[3],p[4])}<small>Foto · ${p[2]}</small></figcaption></figure>`).join('');
