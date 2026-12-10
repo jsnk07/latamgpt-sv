@@ -105,7 +105,6 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:.98}
 .intro-fig p{font-size:clamp(14px,1.3vw,17px);color:var(--ink2);max-width:40ch;line-height:1.5}
 .intro-fig .drag{font:500 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 .intro-fig .enter{pointer-events:auto;height:50px;padding:0 30px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:16px;min-width:220px;transition:background .3s,transform .3s}
-#intro.t4 .skip{opacity:0;pointer-events:none}
 .intro-fig .enter:hover{background:var(--acc);transform:translateY(-1px)}
 .skip{position:absolute;right:24px;bottom:24px;z-index:3;font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);padding:10px 14px;border:1px solid var(--line2);border-radius:999px;background:rgba(var(--bg-rgb),.4);transition:color .3s,border-color .3s,background .3s}
 .skip:hover{color:var(--ink);border-color:var(--acc)}
@@ -199,22 +198,32 @@ figcaption small{font:500 10px var(--mono);letter-spacing:.12em;text-transform:u
 .bignum b{font:500 clamp(72px,13vw,210px)/.82 var(--sans);letter-spacing:-.065em;color:var(--acc);font-variant-numeric:tabular-nums}
 .bignum p{font-size:clamp(20px,2.1vw,30px);letter-spacing:-.025em;line-height:1.2;max-width:18ch;padding-bottom:10px}
 @media(max-width:760px){.bignum{grid-template-columns:1fr;gap:12px}}
-.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.ex{position:relative;display:flex;flex-direction:column;border-radius:22px;background:var(--paper2);border:1px solid var(--line);padding:22px;min-height:300px;overflow:hidden}
-.ex .tag{font:500 10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
-.ex h3{margin:14px 0 10px;font-size:24px;letter-spacing:-.03em;line-height:1.1}
-.ex p{font-size:14.5px;line-height:1.55;color:var(--dim)}
-.ex .from{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line)}
-.ex .from b{color:var(--ink);font-weight:500}
-.ex.dark{background:#121a33;color:#f2eee4;border-color:#121a33}
-.ex.dark p{color:#b9bfd3}.ex.dark .from{border-color:rgba(255,255,255,.14);color:#8c93ad}.ex.dark .from b{color:#f2eee4}.ex.dark .tag{color:var(--acc2)}
-.ex.maize{background:var(--acc2);border-color:var(--acc2)}
-.ex.maize .tag{color:#121a33}.ex.maize p{color:#3b3420}.ex.maize .from{border-color:rgba(18,26,51,.2);color:#5a4f2e}
-.ex .say{font:500 22px/1.25 var(--mono);letter-spacing:-.02em;margin:16px 0 6px}
-.ex .say span{display:block;font:500 15px var(--sans);color:#b9bfd3;margin-top:6px}
-@media(max-width:980px){.examples{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.examples{grid-template-columns:1fr}.ex{min-height:0}}
-
+/* knowledge panel: glass over a blurred Salvadoran photo */
+.kpanel{position:relative;border-radius:36px;padding:clamp(18px,4vw,56px);overflow:hidden;isolation:isolate}
+.kpanel::before{content:"";position:absolute;inset:-40px;z-index:-1;background:var(--kbg) center/cover;filter:blur(28px) saturate(1.25);transform:scale(1.08)}
+.kpanel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,rgba(var(--bg-rgb),.15),rgba(18,26,51,.25))}
+.kglass{border-radius:28px;background:rgba(251,248,242,.78);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.6);box-shadow:0 30px 80px -30px rgba(18,26,51,.45);padding:clamp(20px,3vw,36px)}
+.khead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.khead h3{font-size:clamp(22px,2.2vw,30px);font-weight:700;letter-spacing:-.03em}
+.khead p{margin-top:6px;font-size:14.5px;color:var(--dim)}
+.live{display:flex;align-items:center;gap:8px;font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);white-space:nowrap;padding-top:6px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(var(--acc-rgb),.15);animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.4}}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:26px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 10px 16px;border-radius:20px;background:rgba(255,255,255,.75);border:1.5px solid transparent;box-shadow:0 1px 0 rgba(18,26,51,.04),0 8px 24px -14px rgba(18,26,51,.25);text-align:center;transition:border-color .25s,transform .25s,background .25s}
+.tile:hover{transform:translateY(-2px)}
+.tile[aria-pressed="true"]{border-color:var(--acc);background:#fff}
+.tile svg{width:64px;height:64px;display:block}
+.tile b{font-size:15px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.tile>span{font:500 12px var(--mono);color:var(--dim)}
+.kdetail{margin-top:18px;min-height:76px;padding:16px 4px 0;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:baseline}
+.kdetail p{font-size:16px;line-height:1.55;color:var(--ink2);max-width:60ch}
+.kdetail small{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.kfoot{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--dim)}
+.kfoot b{color:var(--acc);font-weight:700;margin-right:6px}
+.kfoot svg{width:20px;height:20px;vertical-align:-4px;margin-right:6px;color:var(--acc)}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.live{display:none}.tiles{grid-template-columns:repeat(2,1fr)}.kdetail{grid-template-columns:1fr}.kpanel{border-radius:26px}.kglass{border-radius:22px}}
 .verbs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:88px 0 0;border-top:1px solid var(--line)}
 .verbs div{padding:26px 24px 30px 0}
 .verbs div+div{padding-left:24px;border-left:1px solid var(--line)}
@@ -329,10 +338,6 @@ footer svg.logo path{fill:var(--ink)}
       <h3><span lang="es">Cada rostro, cada lugar, <em>cada palabra</em>.</span><span lang="en">Every face, every place, <em>every word</em>.</span></h3>
       <p><span lang="es">Así entra El Salvador a la inteligencia artificial.</span><span lang="en">This is how El Salvador enters artificial intelligence.</span></p>
     </div>
-    <div class="bot-ui">
-      <span class="drag"><span lang="es">Arrastra para girar</span><span lang="en">Drag to spin</span></span>
-      <button class="enter" id="enter"><span lang="es">Entrar</span><span lang="en">Enter</span></button>
-    </div>
   </div>
   <button class="skip" id="skip"><span lang="es">Saltar intro →</span><span lang="en">Skip intro →</span></button>
 </div>
@@ -394,13 +399,19 @@ footer svg.logo path{fill:var(--ink)}
           <h2><span lang="es">Lo que el modelo <em>aprende de nosotros</em>.</span><span lang="en">What the model <em>learns from us</em>.</span></h2></div>
       </div>
       <div class="bignum reveal"><b data-count="63014">0</b><p><span lang="es">documentos salvadoreños ya están en el corpus.</span><span lang="en">Salvadoran documents are already in the corpus.</span></p></div>
-      <div class="examples reveal">
-        <article class="ex"><span class="tag"><span lang="es">Una ley</span><span lang="en">A law</span></span><h3><span lang="es">Cómo se escribe nuestra ley</span><span lang="en">How our law is written</span></h3><p><span lang="es">Leyes, decretos y reglamentos de la República. El modelo aprende el lenguaje jurídico salvadoreño.</span><span lang="en">Laws, decrees and regulations of the Republic. The model learns Salvadoran legal language.</span></p><div class="from"><span><span lang="es">Corpus legal</span><span lang="en">Legal corpus</span></span><b>2.00 B tokens</b></div></article>
-        <article class="ex dark"><span class="tag"><span lang="es">Una palabra en náhuat</span><span lang="en">A word in Nawat</span></span><p class="say">takat<span><span lang="es">hombre</span><span lang="en">man</span></span></p><p><span lang="es">Diccionarios, gramáticas y libros escolares en náhuat, la lengua originaria que todavía se habla aquí.</span><span lang="en">Dictionaries, grammars and textbooks in Nawat, the Indigenous language still spoken here.</span></p><div class="from"><span><span lang="es">Corpus náhuat</span><span lang="en">Nawat corpus</span></span><b><span lang="es">En laboratorio</span><span lang="en">In the lab</span></b></div></article>
-        <article class="ex"><span class="tag"><span lang="es">Un informe de salud</span><span lang="en">A health report</span></span><h3><span lang="es">Cómo funciona nuestro sistema de salud</span><span lang="en">How our health system works</span></h3><p><span lang="es">Informes y documentos públicos del Ministerio de Salud y del Seguro Social.</span><span lang="en">Public reports and documents from the Ministry of Health and Social Security.</span></p><div class="from"><span><span lang="es">Portal de transparencia</span><span lang="en">Transparency portal</span></span><b>39,108 docs</b></div></article>
-        <article class="ex maize"><span class="tag"><span lang="es">Una decisión pública</span><span lang="en">A public decision</span></span><h3><span lang="es">Cómo rinde cuentas el Estado</span><span lang="en">How the State is accountable</span></h3><p><span lang="es">Presidencia, ministerios y autónomas publican sus decisiones en el portal de transparencia.</span><span lang="en">The Presidency, ministries and autonomous bodies publish their decisions on the transparency portal.</span></p><div class="from"><span><span lang="es">360 instituciones</span><span lang="en">360 institutions</span></span><b>324,031 docs</b></div></article>
-        <article class="ex"><span class="tag"><span lang="es">Un registro</span><span lang="en">A registry</span></span><h3><span lang="es">Cómo registramos lo que es nuestro</span><span lang="en">How we register what is ours</span></h3><p><span lang="es">Documentos públicos del Centro Nacional de Registros sobre propiedad, empresas y territorio.</span><span lang="en">Public documents from the National Registry Center on property, businesses and land.</span></p><div class="from"><span>CNR</span><b>12,484 docs</b></div></article>
-        <article class="ex dark"><span class="tag"><span lang="es">Un saludo en voz alta</span><span lang="en">A greeting, spoken</span></span><p class="say">yek tiutak kujkunpawan<span>Buenas tardes · Good afternoon</span></p><p><span lang="es">El modelo escucha náhuat hablado, lo escribe y lo revisa con el diccionario.</span><span lang="en">The model listens to spoken Nawat, writes it down and checks it against the dictionary.</span></p><div class="from"><span><span lang="es">Modelo de voz</span><span lang="en">Voice model</span></span><b><span lang="es">Ejemplo real</span><span lang="en">Real output</span></b></div></article>
+      <div class="kpanel reveal" id="kpanel">
+        <div class="kglass">
+          <div class="khead">
+            <div><h3><span lang="es">Lo que la IA está leyendo</span><span lang="en">What AI is reading</span></h3><p><span lang="es">Seis tipos de conocimiento salvadoreño · toca uno</span><span lang="en">Six kinds of Salvadoran knowledge · tap one</span></p></div>
+            <span class="live"><i></i><span lang="es">Corpus nacional</span><span lang="en">National corpus</span></span>
+          </div>
+          <div class="tiles" id="tiles" role="group"></div>
+          <div class="kdetail" id="kdetail" aria-live="polite"></div>
+          <div class="kfoot">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><b>2.37 B</b><span lang="es">tokens registrados hasta hoy</span><span lang="en">tokens recorded so far</span></span>
+            <span><span lang="es">Fuentes: Portal de transparencia · Corpus legal · Corpus náhuat</span><span lang="en">Sources: Transparency portal · Legal corpus · Nawat corpus</span></span>
+          </div>
+        </div>
       </div>
       <div class="verbs reveal">
         <div><h3><i>1</i> <span lang="es">Reunir</span><span lang="en">Gather</span></h3><p><span lang="es">Buscamos lo que El Salvador ha escrito: portales públicos, leyes, universidades, archivos y textos en náhuat.</span><span lang="en">We look for what El Salvador has written: public portals, laws, universities, archives and texts in Nawat.</span></p></div>
@@ -545,6 +556,30 @@ $('#heroPh').innerHTML=fig(0,640,940)+fig(1,480,480)+fig(3,480,480);
 $('#grid6').innerHTML=[2,4,5,6,7,8].map((i,k)=>fig(i,[700,560,460,460,760,600][k],[875,746,690,460,523,450][k])).join('');
 $('#credits').innerHTML=bi('Fotos tomadas en El Salvador, vía Unsplash: ','Photos taken in El Salvador, via Unsplash: ')+
   [...new Map(PH.map(p=>[p[2],p[1]])).entries()].map(([n,id])=>`<a href="https://unsplash.com/photos/${id}" target="_blank" rel="noopener">${n}</a>`).join(' · ');
+
+/* knowledge panel tiles (halftone icons) */
+(function(){
+  const dots='<defs><pattern id="hd" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1.15" fill="currentColor"/></pattern><pattern id="hb" width="4.6" height="4.6" patternUnits="userSpaceOnUse"><circle cx="2.3" cy="2.3" r=".7" fill="currentColor"/></pattern></defs><rect x="2" y="2" width="60" height="60" rx="14" fill="url(#hb)" opacity=".22"/>';
+  const ic={
+   ley:'<path d="M14 16h15c2 0 3 1 3 3v29c0-2-1-3-3-3H14z M50 16H35c-2 0-3 1-3 3v29c0-2 1-3 3-3h15z"/>',
+   nawat:'<path d="M12 14h40c2 0 3 1 3 3v22c0 2-1 3-3 3H30l-10 9v-9h-8c-2 0-3-1-3-3V17c0-2 1-3 3-3z"/>',
+   salud:'<path d="M26 12h12v14h14v12H38v14H26V38H12V26h14z"/>',
+   estado:'<path d="M32 9l22 11H10z M13 24h6v20h-6z M23 24h6v20h-6z M35 24h6v20h-6z M45 24h6v20h-6z M9 47h46v7H9z"/>',
+   registro:'<path d="M32 8c-9 0-16 7-16 16 0 12 16 30 16 30s16-18 16-30c0-9-7-16-16-16zm0 9a7 7 0 110 14 7 7 0 010-14z" fill-rule="evenodd"/>',
+   voz:'<path d="M10 28h5v8h-5z M19 20h5v24h-5z M28 12h5v40h-5z M37 18h5v28h-5z M46 25h5v14h-5z"/>'};
+  const EX=[
+   ['ley','Leyes','Laws','2.00 B tokens','Leyes, decretos y reglamentos de la República. El modelo aprende cómo se escribe y se aplica nuestra ley.','Laws, decrees and regulations of the Republic. The model learns how our law is written and applied.','Corpus legal','Legal corpus'],
+   ['nawat','Náhuat','Nawat','takat · hombre','Diccionarios, gramáticas y libros escolares en náhuat, la lengua originaria que todavía se habla en El Salvador.','Dictionaries, grammars and textbooks in Nawat, the Indigenous language still spoken in El Salvador.','Corpus náhuat · en laboratorio','Nawat corpus · in the lab'],
+   ['salud','Salud','Health','39,108 docs','Informes y documentos públicos del Ministerio de Salud y del Seguro Social: cómo funciona nuestro sistema de salud.','Public reports and documents from the Ministry of Health and Social Security: how our health system works.','Portal de transparencia','Transparency portal'],
+   ['estado','Estado','The State','324,031 docs','Presidencia, ministerios y autónomas publican sus decisiones. El modelo aprende cómo rinde cuentas el Estado.','The Presidency, ministries and autonomous bodies publish their decisions. The model learns how the State is accountable.','360 instituciones','360 institutions'],
+   ['registro','Registros','Registries','12,484 docs','Documentos públicos del Centro Nacional de Registros sobre propiedad, empresas y territorio.','Public documents from the National Registry Center on property, businesses and land.','CNR','CNR'],
+   ['voz','Voz','Voice','yek tiutak','Un modelo escucha náhuat hablado, lo escribe y lo revisa con el diccionario: "yek tiutak kujkunpawan" significa "buenas tardes".','A model listens to spoken Nawat, writes it down and checks it against the dictionary: "yek tiutak kujkunpawan" means "good afternoon".','Modelo de voz · ejemplo real','Voice model · real output']];
+  const tiles=$('#tiles'),det=$('#kdetail');
+  tiles.innerHTML=EX.map((e,i)=>`<button class="tile" data-i="${i}" aria-pressed="${i===0}"><svg viewBox="0 0 64 64" style="color:var(--acc)" aria-hidden="true">${dots.replace(/id="h(d|b)"/g,(m,k)=>`id="h${k}${i}"`).replace(/url\(#hb\)/,`url(#hb${i})`)}<g fill="url(#hd${i})" transform="translate(0 1)">${ic[e[0]]}</g></svg><b>${bi(e[1],e[2])}</b><span>${e[3]}</span></button>`).join('');
+  const show=i=>{const e=EX[i];det.innerHTML=`<p>${bi(e[4],e[5])}</p><small>${bi(e[6],e[7])}</small>`;$$('.tile',tiles).forEach(t=>t.setAttribute('aria-pressed',t.dataset.i==i))};
+  $$('.tile',tiles).forEach(t=>t.onclick=()=>show(+t.dataset.i));show(0);
+  $('#kpanel').style.setProperty('--kbg',`url("${img(PH[8][0],900,600)}")`);
+})();
 
 /* náhuat: tap to translate */
 $$('.flip').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{const o=b.classList.toggle('on');b.setAttribute('aria-pressed',o)}});
@@ -736,9 +771,10 @@ else{
     at(1500,cls('t3'));
     at(3150,()=>Space.start());
     at(3300,()=>intro.classList.add('out'));
-    at(7550,cls('t4'));
+    at(5900,cls('t4'));
+    at(8100,endIntro);
   });
-  $('#skip').onclick=endIntro;$('#enter').onclick=endIntro;$('#ringAnia').setAttribute('d',ANIA_D);
+  $('#skip').onclick=endIntro;$('#ringAnia').setAttribute('d',ANIA_D);
 }
 
 /* maker's mark */
