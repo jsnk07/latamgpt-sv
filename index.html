@@ -32,10 +32,10 @@
   --sans:Satoshi,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:GeistMono,ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease:cubic-bezier(.2,.7,.1,1);
-  /* amber library: warm night, parchment, lamp light */
-  --bg:#0c0906;--bg-rgb:12,9,6;--ink:#f5ecdd;--ink-rgb:245,236,221;--ink2:#dccdb5;--dim:#a2927b;--mute:#6a5e4e;
-  --acc:#ffb547;--acc-rgb:255,181,71;--acc2:#e2683c;--acc2-rgb:226,104,60;--book1-rgb:52,38,27;--book2-rgb:205,170,122;
-  --line:rgba(var(--ink-rgb),.1);--line2:rgba(var(--ink-rgb),.2);
+  /* day: paper, navy ink, flag blue, maize */
+  --bg:#f5f0e6;--bg-rgb:245,240,230;--paper2:#fbf8f2;--ink:#121a33;--ink-rgb:18,26,51;--ink2:#2e3756;--dim:#5b6380;--mute:#8a8ea0;
+  --acc:#1e4fd1;--acc-rgb:30,79,209;--acc2:#e8a93a;--acc2-rgb:232,169,58;
+  --line:rgba(var(--ink-rgb),.12);--line2:rgba(var(--ink-rgb),.22);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
@@ -96,178 +96,195 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:.98}
 
 
 
-/* ═════════ LANGUAGE ═════════ */
+
+/* ═════════ NIGHT SCOPES (intro + library): same tokens, night values ═════════ */
+#intro,.night{--bg:#0a1024;--bg-rgb:10,16,36;--ink:#f2eee4;--ink-rgb:242,238,228;--ink2:#c9ccd8;--dim:#8c93ad;--mute:#566082;
+  --acc:#f2b33d;--acc-rgb:242,179,61;--acc2:#3d6bff;--acc2-rgb:61,107,255;--book1-rgb:24,34,68;--book2-rgb:132,150,200;
+  --line:rgba(var(--ink-rgb),.1);--line2:rgba(var(--ink-rgb),.2);color:var(--ink)}
 html[data-lang="es"] [lang="en"],html[data-lang="en"] [lang="es"]{display:none!important}
+::selection{background:var(--acc2);color:#121a33}
 
 /* ═════════ HEADER ═════════ */
-.top{position:fixed;top:0;left:0;right:0;z-index:40;height:66px;display:flex;align-items:center;gap:28px;padding:0 max(20px,3.4vw);background:rgba(var(--bg-rgb),.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;height:64px;display:flex;align-items:center;gap:24px;padding:0 max(20px,3.4vw);background:rgba(var(--bg-rgb),.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex:none}
 .brand svg{height:14px;width:auto;display:block}
 .brand svg path{fill:var(--ink)}
 .brand i{width:1px;height:16px;background:var(--line2)}
-.brand span{font-weight:500;font-size:15px;letter-spacing:-.02em}
+.brand span{font-weight:700;font-size:15px;letter-spacing:-.02em}
 .brand span em{font-style:normal;color:var(--acc)}
-.nav{display:flex;gap:4px;margin-left:auto}
-.nav a{font-size:14px;color:var(--ink2);text-decoration:none;padding:8px 12px;border-radius:999px;transition:background .25s,color .25s}
-.nav a:hover{background:rgba(var(--ink-rgb),.07);color:var(--ink)}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{font-size:14px;color:var(--ink2);text-decoration:none;padding:8px 12px;border-radius:999px;transition:background .25s,color .25s;white-space:nowrap}
+.nav a b{font:500 10px var(--mono);color:var(--mute);margin-right:6px}
+.nav a:hover{background:rgba(var(--ink-rgb),.06)}
 .nav a.on{color:var(--acc)}
+.nav a.on b{color:var(--acc)}
 .lang{display:flex;border:1px solid var(--line2);border-radius:999px;padding:3px;flex:none}
 .lang button{font:500 11px var(--mono);letter-spacing:.12em;padding:6px 10px;border-radius:999px;color:var(--dim)}
-.lang button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .menu-btn{display:none;font-size:14px;padding:8px 14px;border:1px solid var(--line2);border-radius:999px}
-@media(max-width:980px){
-  .nav{position:fixed;top:66px;left:0;right:0;flex-direction:column;gap:0;padding:8px 16px 18px;background:rgba(var(--bg-rgb),.97);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+@media(max-width:1020px){
+  .nav{position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;padding:8px 16px 18px;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
   .nav.open{opacity:1;transform:none;pointer-events:auto}
   .nav a{font-size:18px;padding:14px 4px;border-bottom:1px solid var(--line);border-radius:0}
   .menu-btn{display:block;margin-left:auto}
-  .brand span{display:none}
 }
+@media(max-width:420px){.brand span{display:none}}
 
-/* ═════════ SECTIONS ═════════ */
-section{position:relative;padding:120px 0;scroll-margin-top:66px}
-.sec-head{max-width:760px;margin-bottom:52px}
-.sec-head h2{font-size:clamp(34px,4.6vw,64px);margin:18px 0 18px}
-.sec-head h2 em{font-style:normal;color:var(--acc)}
+/* ═════════ BASE PIECES ═════════ */
+section{position:relative;scroll-margin-top:64px}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .reveal.in{opacity:1;transform:none}
-@media(max-width:760px){section{padding:84px 0}}
+.btn.solid:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.night .btn.solid:hover{color:var(--bg)}
+figure{margin:0}
+.ph{display:block;width:100%;height:auto;object-fit:cover;border-radius:18px;background:rgba(var(--ink-rgb),.07)}
+figcaption{margin-top:10px;font-size:13px;color:var(--dim);line-height:1.4}
+figcaption small{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-left:6px}
 
-/* hero */
-.hero{min-height:100vh;padding:120px 0 64px;display:grid;align-items:center;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
-.hero h1{font-size:clamp(48px,6.6vw,104px);letter-spacing:-.05em;line-height:.94;margin:22px 0 24px}
+/* chapter opener: big number + title, editorial */
+.chap{display:grid;grid-template-columns:minmax(90px,.22fr) 1fr;gap:28px;align-items:start;margin-bottom:56px}
+.chap .no{font:500 clamp(64px,10vw,150px)/.8 var(--sans);letter-spacing:-.06em;color:var(--acc)}
+.chap .k{font:500 11px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.chap h2{margin:12px 0 18px;font-size:clamp(36px,5vw,72px);letter-spacing:-.045em}
+.chap h2 em{font-style:normal;color:var(--acc)}
+@media(max-width:720px){.chap{grid-template-columns:1fr;gap:6px;margin-bottom:36px}}
+
+/* ═════════ HERO ═════════ */
+.hero{padding:132px 0 72px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:end}
+.hero h1{font-size:clamp(48px,7vw,116px);letter-spacing:-.055em;line-height:.92;margin:22px 0 26px}
 .hero h1 em{font-style:normal;color:var(--acc)}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--line)}
-.stat{padding:20px 16px 0 0}
-.stat+.stat{padding-left:18px;border-left:1px solid var(--line)}
-.stat .n{font-size:clamp(28px,3vw,44px);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.stat .l{margin-top:10px;font-size:13px;line-height:1.4;color:var(--dim)}
-.mosaic{position:relative;height:min(78vh,720px);display:grid;grid-template-columns:repeat(3,1fr);gap:12px;-webkit-mask:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
-.mcol{display:flex;flex-direction:column;gap:12px;animation:drift 60s linear infinite}
-.mcol:nth-child(2){animation-direction:reverse;animation-duration:70s;margin-top:-80px}
-.mcol:nth-child(3){animation-duration:80s}
-@keyframes drift{to{transform:translateY(-50%)}}
-.mcol img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;display:block;background:rgba(var(--ink-rgb),.06)}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px}.mosaic{height:340px;order:-1}.hero{padding-top:96px}}
-@media(max-width:460px){.stats{grid-template-columns:1fr}.stat+.stat{padding-left:0;border-left:0}.stat{padding:16px 0;border-bottom:1px solid var(--line)}}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-ph{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr;gap:12px 12px;align-items:start}
+.hero-ph figure:first-child{grid-row:span 2}
+.hero-ph figure:first-child .ph{aspect-ratio:3/4.4}
+.hero-ph figure .ph{aspect-ratio:1/1}
+.hero-ph figcaption{font-size:12px}
+.ribbon{margin-top:72px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.ribbon b{font-size:clamp(26px,2.6vw,36px);font-weight:500;letter-spacing:-.04em;color:var(--ink);margin-right:8px;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.hero{padding-top:104px}.hero-grid{grid-template-columns:1fr;gap:36px}}
 
-/* people carousel */
-.people{padding-top:40px}
-.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(24px,calc((100vw - 1240px)/2)) 22px;scrollbar-width:none}
-.reel::-webkit-scrollbar{display:none}
-.reel figure{flex:none;width:min(320px,72vw);scroll-snap-align:start;margin:0}
-.reel img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;display:block;background:rgba(var(--ink-rgb),.06)}
-.reel figcaption{margin-top:12px;font-size:14px;color:var(--ink2)}
-.reel figcaption small{display:block;margin-top:3px;font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.reel-nav{display:flex;gap:8px;margin-top:8px}
-.reel-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);font-size:18px}
-.reel-nav button:hover{border-color:var(--acc);color:var(--acc)}
-.why{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:64px;padding-top:32px;border-top:1px solid var(--line)}
-.why .k{font:500 11px var(--mono);color:var(--acc);letter-spacing:.14em}
-.why h3{margin:12px 0 8px;font-size:19px;letter-spacing:-.02em;line-height:1.2}
-.why p{font-size:14.5px;line-height:1.55;color:var(--dim)}
-@media(max-width:900px){.why{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.why{grid-template-columns:1fr}}
+/* ═════════ CH 1 · LO QUE SOMOS ═════════ */
+.ch1{padding:110px 0}
+.quote{font-size:clamp(26px,3.2vw,44px);letter-spacing:-.035em;line-height:1.12;max-width:22ch;margin:0 0 56px auto;text-align:right}
+.quote em{font-style:normal;color:var(--acc)}
+.grid6{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.grid6 figure:nth-child(1){grid-column:span 5}.grid6 figure:nth-child(1) .ph{aspect-ratio:4/5}
+.grid6 figure:nth-child(2){grid-column:span 4;margin-top:80px}.grid6 figure:nth-child(2) .ph{aspect-ratio:3/4}
+.grid6 figure:nth-child(3){grid-column:span 3;margin-top:24px}.grid6 figure:nth-child(3) .ph{aspect-ratio:3/4.5}
+.grid6 figure:nth-child(4){grid-column:span 3}.grid6 figure:nth-child(4) .ph{aspect-ratio:1}
+.grid6 figure:nth-child(5){grid-column:span 5;margin-top:-60px}.grid6 figure:nth-child(5) .ph{aspect-ratio:16/11}
+.grid6 figure:nth-child(6){grid-column:span 4;margin-top:-20px}.grid6 figure:nth-child(6) .ph{aspect-ratio:4/3}
+@media(max-width:760px){.grid6{grid-template-columns:1fr 1fr;gap:10px}.grid6 figure{grid-column:auto!important;margin-top:0!important}.grid6 figure .ph{aspect-ratio:3/4!important}.quote{text-align:left;margin-left:0}}
 
-/* corpus: library + core */
-.corpus{background:linear-gradient(180deg,transparent,rgba(var(--acc2-rgb),.05) 40%,transparent)}
-.corpus-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
-.corpus-text>*+*{margin-top:24px}
-.libwrap{position:sticky;top:90px;height:min(80vh,680px);border-radius:28px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 35%,rgba(var(--acc2-rgb),.12),transparent 65%),rgba(var(--ink-rgb),.02);overflow:hidden}
+/* ═════════ CH 2 · LO QUE LA IA LEE ═════════ */
+.ch2{padding:110px 0 0;background:linear-gradient(180deg,transparent,rgba(var(--acc2-rgb),.1) 30%,rgba(var(--acc2-rgb),.1))}
+.bignum{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:end;margin-bottom:64px}
+.bignum b{font:500 clamp(72px,13vw,210px)/.82 var(--sans);letter-spacing:-.065em;color:var(--acc);font-variant-numeric:tabular-nums}
+.bignum p{font-size:clamp(20px,2.1vw,30px);letter-spacing:-.025em;line-height:1.2;max-width:18ch;padding-bottom:10px}
+@media(max-width:760px){.bignum{grid-template-columns:1fr;gap:12px}}
+.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ex{position:relative;display:flex;flex-direction:column;border-radius:22px;background:var(--paper2);border:1px solid var(--line);padding:22px;min-height:300px;overflow:hidden}
+.ex .tag{font:500 10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.ex h3{margin:14px 0 10px;font-size:24px;letter-spacing:-.03em;line-height:1.1}
+.ex p{font-size:14.5px;line-height:1.55;color:var(--dim)}
+.ex .from{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line)}
+.ex .from b{color:var(--ink);font-weight:500}
+.ex.dark{background:#121a33;color:#f2eee4;border-color:#121a33}
+.ex.dark p{color:#b9bfd3}.ex.dark .from{border-color:rgba(255,255,255,.14);color:#8c93ad}.ex.dark .from b{color:#f2eee4}.ex.dark .tag{color:var(--acc2)}
+.ex.maize{background:var(--acc2);border-color:var(--acc2)}
+.ex.maize .tag{color:#121a33}.ex.maize p{color:#3b3420}.ex.maize .from{border-color:rgba(18,26,51,.2);color:#5a4f2e}
+.ex .say{font:500 22px/1.25 var(--mono);letter-spacing:-.02em;margin:16px 0 6px}
+.ex .say span{display:block;font:500 15px var(--sans);color:#b9bfd3;margin-top:6px}
+@media(max-width:980px){.examples{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.examples{grid-template-columns:1fr}.ex{min-height:0}}
+
+.verbs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:88px 0 0;border-top:1px solid var(--line)}
+.verbs div{padding:26px 24px 30px 0}
+.verbs div+div{padding-left:24px;border-left:1px solid var(--line)}
+.verbs h3{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.045em}
+.verbs h3 i{font-style:normal;color:var(--acc)}
+.verbs p{margin-top:10px;font-size:15px;line-height:1.55;color:var(--dim);max-width:34ch}
+@media(max-width:760px){.verbs{grid-template-columns:1fr}.verbs div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+
+/* library night panel */
+.night{background:var(--bg);margin-top:96px;padding:96px 0}
+.lib-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:48px;align-items:center}
+.lib-grid h3{font-size:clamp(32px,3.8vw,54px);letter-spacing:-.045em;line-height:1}
+.lib-grid h3 em{font-style:normal;color:var(--acc)}
+.lib-grid .lede{margin-top:18px}
+.libkeys{margin-top:28px;display:grid;gap:10px;font-size:14px;color:var(--ink2)}
+.libkeys span{display:flex;gap:12px;align-items:center}
+.libkeys i{width:22px;height:2px;border-radius:2px;background:var(--acc);box-shadow:0 0 10px rgba(var(--acc-rgb),.8);flex:none}
+.libkeys i.g{background:none;border-top:1px dashed var(--dim);box-shadow:none}
+.libkeys i.c{width:10px;height:10px;border-radius:50%;margin:0 6px;background:radial-gradient(circle,#fff,var(--acc2))}
+.libwrap{position:relative;height:min(78vh,640px);border-radius:28px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 35%,rgba(var(--acc2-rgb),.2),transparent 65%);overflow:hidden}
 #lib{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .libcap{position:absolute;left:20px;right:20px;bottom:16px;display:flex;justify-content:space-between;gap:12px;font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);pointer-events:none}
 .libcap b{color:var(--acc);font-weight:500}
-.tip{position:absolute;z-index:5;pointer-events:none;padding:10px 12px;border-radius:12px;background:rgba(var(--bg-rgb),.94);border:1px solid var(--line2);opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;max-width:240px}
+.tip{position:absolute;z-index:5;pointer-events:none;padding:10px 12px;border-radius:12px;background:rgba(var(--bg-rgb),.95);border:1px solid var(--line2);opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;max-width:240px}
 .tip.on{opacity:1;transform:none}
 .tip small{display:block;font:500 9.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:5px}
 .tip b{display:block;font-weight:500;font-size:14px}
 .tip span{display:block;font-size:12.5px;color:var(--ink2);margin-top:3px}
-@media(max-width:900px){.corpus-grid{grid-template-columns:1fr}.libwrap{position:relative;top:0;height:420px;order:-1}}
+@media(max-width:900px){.lib-grid{grid-template-columns:1fr}.libwrap{height:420px}}
 
-.meter{display:grid;gap:10px}
-.meter .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.meter .row b{font-size:clamp(26px,2.6vw,36px);font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.meter .row b small{font-size:.5em;color:var(--mute);letter-spacing:0}
-.meter .row span{font-size:13px;color:var(--dim)}
-.bar{height:8px;border-radius:9px;background:rgba(var(--ink-rgb),.08);overflow:hidden;display:flex;gap:2px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:9px;width:0;transition:width 1.4s var(--ease)}
-.bar i.b2{background:var(--mute)}
-.legend{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
-.legend b{color:var(--ink);font-weight:500}
-.note{font-size:13.5px;line-height:1.6;color:var(--mute)}
-.label{font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
-.pipe{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.pipe div{border-top:2px solid var(--line2);padding-top:10px}
-.pipe div.done{border-color:var(--acc)}
-.pipe div.run{border-image:linear-gradient(90deg,var(--acc) 60%,var(--line2) 60%) 1}
-.pipe b{display:block;font-size:15px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.pipe span{display:block;margin-top:4px;font-size:11.5px;line-height:1.35;color:var(--dim)}
-@media(max-width:620px){.pipe{grid-template-columns:repeat(2,1fr);gap:14px 10px}}
+/* ═════════ CH 3 · LO QUE VIENE ═════════ */
+.ch3{padding:110px 0}
+.nawat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.nawat h3{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.045em;line-height:1.02}
+.nawat h3 em{font-style:normal;color:var(--acc)}
+.nawat p{margin-top:16px;font-size:16.5px;line-height:1.65;color:var(--ink2);max-width:46ch}
+.flips{display:grid;gap:12px}
+.flips .hint{font:500 10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.flip{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;padding:22px 24px;border-radius:20px;border:1px solid var(--line2);background:var(--paper2);transition:background .35s,border-color .35s,color .35s}
+.flip .w{font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-.035em}
+.flip .w .es{display:none}
+.flip .l{font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.flip .l .es{display:none}
+.flip.on{background:#121a33;border-color:#121a33;color:#f2eee4}
+.flip.on .w .nw,.flip.on .l .nw{display:none}
+.flip.on .w .es,.flip.on .l .es{display:inline}
+.flip.on .w{color:var(--acc2)}
+.flip:hover{border-color:var(--acc)}
+.join{margin-top:96px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:44px;border-radius:28px;background:var(--acc);color:#fff}
+.join h3{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.045em;line-height:1.02}
+.join p{font-size:16px;line-height:1.6;color:rgba(255,255,255,.85)}
+.shelves{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.shelves>span{display:flex;flex-direction:column;justify-content:flex-end;min-height:120px;padding:14px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.5);font-size:14px;font-weight:500}
+.shelves>span.full{border:0;background:rgba(255,255,255,.16)}
+.shelves small{font:500 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
+@media(max-width:900px){.nawat,.join{grid-template-columns:1fr;gap:32px}.join{padding:28px 22px}.shelves{grid-template-columns:1fr 1fr}}
 
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
-.step{border:1px solid var(--line);border-radius:20px;padding:22px 20px 24px;background:rgba(var(--ink-rgb),.02)}
-.step .k{font:500 32px var(--sans);color:var(--acc);letter-spacing:-.04em}
-.step h3{margin:18px 0 8px;font-size:17px;line-height:1.25;letter-spacing:-.015em}
-.step p{font-size:14px;line-height:1.55;color:var(--dim)}
-.step.last{background:linear-gradient(160deg,rgba(var(--acc-rgb),.14),rgba(var(--acc2-rgb),.06));border-color:rgba(var(--acc-rgb),.3)}
-@media(max-width:1000px){.steps{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.steps{grid-template-columns:1fr}}
-
-/* nawat */
-.nawat-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
-.what{border-left:2px solid var(--acc);padding-left:24px}
-.what h3{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.03em;margin-bottom:12px}
-.what p{font-size:16px;line-height:1.65;color:var(--ink2)}
-.what p+p{margin-top:12px}
-.facts{display:grid;gap:12px}
-.fact{display:flex;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding:12px 0}
-.fact b{font-size:15px;font-weight:500;min-width:42%;color:var(--ink)}
-.fact span{font-size:14.5px;color:var(--dim);line-height:1.5}
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:56px}
-.how .step h3{margin-top:14px}
-.how ul{margin-top:12px;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.how li{font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2)}
-.demo{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2);border-radius:22px;overflow:hidden}
-.demo div{padding:22px 22px 24px}
-.demo div+div{border-left:1px solid var(--line)}
-.demo small{font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-.demo p{margin-top:10px;font:500 20px var(--mono);letter-spacing:-.02em;word-break:break-word}
-.demo div:last-child{background:rgba(var(--acc-rgb),.08)}
-.demo div:last-child p{font-family:var(--sans);font-size:24px;color:var(--acc)}
-.demo em{display:block;font-style:normal;font-size:13px;color:var(--dim);margin-top:6px;font-family:var(--sans)}
-@media(max-width:900px){.nawat-intro,.how{grid-template-columns:1fr}.demo{grid-template-columns:1fr}.demo div+div{border-left:0;border-top:1px solid var(--line)}}
-
-/* network */
-.net{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
-.sources{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.src{border:1px solid var(--line2);border-radius:20px;padding:20px;background:rgba(var(--ink-rgb),.03)}
-.src b{display:block;font-size:28px;font-weight:500;letter-spacing:-.04em;color:var(--acc)}
-.src span{display:block;margin-top:6px;font-size:15px;font-weight:500}
-.src small{display:block;margin-top:8px;font-size:13px;color:var(--dim);line-height:1.5}
-.src.open{border-style:dashed;background:none}
-.src.open b{font-size:17px;color:var(--ink2);letter-spacing:-.01em}
-.inst{display:grid}
-.inst div{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.inst .k{font:500 10px var(--mono);color:var(--mute)}
-.inst .v{font:500 12px var(--mono);color:var(--ink2)}
-.inst .w{grid-column:2/4;height:3px;border-radius:3px;background:rgba(var(--ink-rgb),.08);overflow:hidden;margin-top:-4px}
-.inst .w i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width 1.2s var(--ease)}
-.reveal.in .inst .w i{width:var(--w)}
-@media(max-width:900px){.net{grid-template-columns:1fr}}
-@media(max-width:460px){.sources{grid-template-columns:1fr}}
+/* ═════════ AVANCE (discreet) ═════════ */
+.avance{padding:0 0 100px}
+.avance details{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.avance summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0}
+.avance summary::-webkit-details-marker{display:none}
+.avance summary h2{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em}
+.avance summary p{font-size:14px;color:var(--dim);margin-top:6px}
+.avance summary .plus{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:20px;transition:transform .3s}
+.avance details[open] .plus{transform:rotate(45deg)}
+.av{display:grid;grid-template-columns:repeat(2,1fr);gap:40px;padding:8px 0 40px}
+.av h4{font:500 10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.av table{width:100%;border-collapse:collapse;font-size:14px}
+.av td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.av td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2);white-space:nowrap;padding-left:12px}
+.av td small{display:block;color:var(--mute);font-size:12px}
+.av ul{list-style:none;display:grid;gap:8px;font-size:14px;color:var(--ink2);line-height:1.5}
+.av ul li::before{content:"—";color:var(--acc);margin-right:8px}
+@media(max-width:760px){.av{grid-template-columns:1fr;gap:28px}}
 
 /* footer */
 footer{border-top:1px solid var(--line);padding:40px 0 48px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 footer svg.logo{height:16px;width:auto}
-footer svg.logo path{fill:var(--ink2)}
-.foot-sign{display:flex;align-items:center;gap:18px;font-size:12.5px;color:var(--mute)}
+footer svg.logo path{fill:var(--ink)}
+.foot-sign{display:flex;align-items:center;gap:18px;font-size:12.5px;color:var(--dim)}
 .credits{width:100%;font-size:12px;line-height:1.7;color:var(--mute)}
 .credits a{color:var(--dim);text-decoration:none}
 .credits a:hover{color:var(--acc)}
-.jjb{display:inline-flex;color:inherit;opacity:.18;transition:opacity .4s ease}
+.jjb{display:inline-flex;color:inherit;opacity:.25;transition:opacity .4s ease}
 .jjb:hover,.jjb:focus-visible{opacity:.9}
 .jjb.jjb-ready .jjb-d{stroke-dasharray:1;stroke-dashoffset:1}
 .jjb.jjb-ready.jjb-drawn .jjb-d{animation:jjb-draw .7s ease-out var(--t,0s) forwards}
@@ -304,153 +321,135 @@ footer svg.logo path{fill:var(--ink2)}
     <svg viewBox="0 0 999 190" aria-hidden="true"><path id="brandAnia"/></svg><i></i><span>LatamGPT<em>-SV</em></span>
   </a>
   <nav class="nav" id="nav">
-    <a href="#gente"><span lang="es">Nuestra gente</span><span lang="en">Our people</span></a>
-    <a href="#corpus"><span lang="es">El corpus</span><span lang="en">The corpus</span></a>
-    <a href="#pasos"><span lang="es">Cómo se construye</span><span lang="en">How it's built</span></a>
-    <a href="#nahuat"><span lang="es">Náhuat</span><span lang="en">Nawat</span></a>
-    <a href="#red"><span lang="es">Fuentes</span><span lang="en">Sources</span></a>
+    <a href="#somos"><b>1</b><span lang="es">Lo que somos</span><span lang="en">Who we are</span></a>
+    <a href="#lee"><b>2</b><span lang="es">Lo que la IA lee</span><span lang="en">What AI reads</span></a>
+    <a href="#viene"><b>3</b><span lang="es">Lo que viene</span><span lang="en">What's next</span></a>
+    <a href="#avance"><span lang="es">Avance</span><span lang="en">Progress</span></a>
   </nav>
   <div class="lang" role="group" aria-label="Idioma / Language"><button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button></div>
   <button class="menu-btn" id="menuBtn" aria-expanded="false"><span lang="es">Menú</span><span lang="en">Menu</span></button>
 </header>
 
 <main>
-  <!-- HERO -->
   <section class="hero" id="inicio">
-    <div class="wrap hero-grid">
-      <div class="reveal">
-        <p class="eyebrow"><span lang="es">LatamGPT-SV · Corpus nacional</span><span lang="en">LatamGPT-SV · National corpus</span></p>
-        <h1><span lang="es">El Salvador entra a la <em>inteligencia artificial</em>.</span><span lang="en">El Salvador enters <em>artificial intelligence</em>.</span></h1>
-        <p class="lede"><span lang="es">Nuestra gente, nuestra lengua y nuestra historia, dentro de un modelo de lenguaje hecho en Latinoamérica, para Latinoamérica.</span><span lang="en">Our people, our language and our history, inside a language model made in Latin America, for Latin America.</span></p>
-        <div class="cta">
-          <a class="btn solid" href="#corpus"><span lang="es">Ver cómo funciona</span><span lang="en">See how it works</span> <span class="arr">→</span></a>
-          <a class="btn" href="#nahuat"><span lang="es">Conoce el náhuat</span><span lang="en">Meet Nawat</span></a>
-        </div>
-        <div class="stats">
-          <div class="stat"><div class="n" data-count="63014">0</div><div class="l"><span lang="es">documentos descargados</span><span lang="en">documents downloaded</span></div></div>
-          <div class="stat"><div class="n" data-count="2.37" data-dec="2" data-suf=" B">0</div><div class="l"><span lang="es">tokens registrados</span><span lang="en">tokens recorded</span></div></div>
-          <div class="stat"><div class="n" data-count="360">0</div><div class="l"><span lang="es">instituciones con documentos</span><span lang="en">institutions with documents</span></div></div>
-        </div>
-      </div>
-      <div class="mosaic" id="mosaic" aria-hidden="true"></div>
-    </div>
-  </section>
-
-  <!-- PEOPLE -->
-  <section class="people" id="gente">
-    <div class="wrap sec-head reveal">
-      <p class="eyebrow"><span lang="es">01 · Nuestra gente</span><span lang="en">01 · Our people</span></p>
-      <h2><span lang="es">Un modelo que nos <em>conozca</em>.</span><span lang="en">A model that <em>knows</em> us.</span></h2>
-      <p class="lede"><span lang="es">Los modelos de IA aprenden de lo que leen. Si no leen a El Salvador, no nos entienden. LatamGPT-SV reúne lo que somos para que la IA hable como nosotros.</span><span lang="en">AI models learn from what they read. If they don't read El Salvador, they don't understand us. LatamGPT-SV gathers who we are so AI can speak like us.</span></p>
-    </div>
-    <div class="reel" id="reel"></div>
     <div class="wrap">
-      <div class="reel-nav"><button id="reelPrev" aria-label="←">←</button><button id="reelNext" aria-label="→">→</button></div>
-      <div class="why reveal">
-        <div><span class="k">01</span><h3><span lang="es">Presencia nacional en IA</span><span lang="en">A national presence in AI</span></h3><p><span lang="es">Datos que reflejan nuestra lengua, instituciones, hechos, cultura y contexto.</span><span lang="en">Data that reflects our language, institutions, events, culture and context.</span></p></div>
-        <div><span class="k">02</span><h3><span lang="es">Modelos que entienden el país</span><span lang="en">Models that understand the country</span></h3><p><span lang="es">Un corpus salvadoreño amplio asegura nuestro lugar en iniciativas regionales como LatamGPT.</span><span lang="en">A broad Salvadoran corpus secures our place in regional initiatives such as LatamGPT.</span></p></div>
-        <div><span class="k">03</span><h3><span lang="es">Un archivo, una huella</span><span lang="en">One file, one hash</span></h3><p><span lang="es">Cada archivo se guarda una sola vez con su huella SHA-256. Nuestras cifras se cuentan desde esos archivos.</span><span lang="en">Every file is stored once by its SHA-256 hash. Our figures are counted from those files.</span></p></div>
-        <div><span class="k">04</span><h3><span lang="es">Abierto a contribuir</span><span lang="en">Open to contributors</span></h3><p><span lang="es">Instituciones, medios, universidades y academias pueden aportar, con términos acordados.</span><span lang="en">Institutions, media, universities and academies can contribute, under agreed terms.</span></p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CORPUS -->
-  <section class="corpus" id="corpus">
-    <div class="wrap corpus-grid">
-      <div class="corpus-text reveal">
-        <p class="eyebrow"><span lang="es">02 · El corpus</span><span lang="en">02 · The corpus</span></p>
-        <h2 style="font-size:clamp(34px,4.2vw,58px)"><span lang="es">Una biblioteca que alimenta un <em style="font-style:normal;color:var(--acc)">núcleo</em>.</span><span lang="en">A library feeding a <em style="font-style:normal;color:var(--acc)">core</em>.</span></h2>
-        <p class="lede"><span lang="es">Cada estante es una fuente de conocimiento salvadoreño. Cada luz es un documento que viaja hacia el núcleo, el corpus que aprenderá el modelo. Toca un libro o el núcleo.</span><span lang="en">Each shelf is a source of Salvadoran knowledge. Each light is a document travelling to the core, the corpus the model will learn from. Touch a book or the core.</span></p>
-        <div class="meter">
-          <div class="row"><b>63,014 <small>/ 94,557</small></b><span><span lang="es">Descarga piloto · 66.6 %</span><span lang="en">Pilot download · 66.6 %</span></span></div>
-          <div class="bar"><i data-w="66.6"></i></div>
-          <p class="note"><span lang="es">Portal completo: 19.4 % de 324,031 documentos. Etapa actual: etiquetado y extracción de texto en curso.</span><span lang="en">Full portal: 19.4 % of 324,031 documents. Current stage: labeling and text extraction under way.</span></p>
-        </div>
-        <p class="label"><span lang="es">Dónde está cada documento</span><span lang="en">Where every document stands</span></p>
-        <div class="pipe" id="pipe"></div>
-        <div class="meter">
-          <div class="row"><b>2.37 B</b><span><span lang="es">tokens por fuente</span><span lang="en">tokens by source</span></span></div>
-          <div class="bar"><i data-w="15.5"></i><i class="b2" data-w="84.5"></i></div>
-          <div class="legend"><span><b><span lang="es">Portal de transparencia</span><span lang="en">Transparency portal</span></b> 366 M · 15.5 %</span><span><b><span lang="es">Corpus legal</span><span lang="en">Legal corpus</span></b> 2.00 B · 84.5 %</span></div>
-        </div>
-        <p class="note"><span lang="es">Pendiente: cerca del 7 % de los PDF son escaneos y necesitan OCR · los convenios con socios aún no están firmados · el portal completo necesita unos 700 GB.</span><span lang="en">Open: about 7 % of PDFs are scans that need OCR · partner agreements are not signed yet · the full portal needs about 700 GB.</span></p>
-      </div>
-      <div class="libwrap" id="libwrap">
-        <canvas id="lib" aria-label="Biblioteca circular que alimenta un núcleo de puntos"></canvas>
-        <div class="tip" id="tip" role="status"></div>
-        <div class="libcap"><span><span lang="es">El núcleo</span><span lang="en">The core</span> · <b>2.37 B</b> tokens</span><span><span lang="es">5 estantes</span><span lang="en">5 shelves</span></span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STEPS -->
-  <section id="pasos">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow"><span lang="es">03 · Cómo se construye</span><span lang="en">03 · How it's built</span></p>
-        <h2><span lang="es">Siete pasos para un <em>corpus nacional</em>.</span><span lang="en">Seven steps to a <em>national corpus</em>.</span></h2>
-        <p class="lede"><span lang="es">Los mismos pasos sirven para cualquier país.</span><span lang="en">The same steps work for any country.</span></p>
-      </div>
-      <div class="steps reveal" id="steps"></div>
-    </div>
-  </section>
-
-  <!-- NAWAT -->
-  <section id="nahuat">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow"><span lang="es">04 · Náhuat</span><span lang="en">04 · Nawat</span></p>
-        <h2><span lang="es">Raíces que <em>hablan</em>.</span><span lang="en">Roots that <em>speak</em>.</span></h2>
-      </div>
-      <div class="nawat-intro reveal">
-        <div class="what">
-          <h3><span lang="es">¿Qué es el náhuat?</span><span lang="en">What is Nawat?</span></h3>
-          <p><span lang="es">Es la lengua del pueblo náhuat-pipil y la única lengua indígena que todavía se habla en El Salvador. La hablan sobre todo personas mayores, y la UNESCO la considera en peligro crítico.</span><span lang="en">It is the language of the Nawat-Pipil people and the only Indigenous language still spoken in El Salvador. Mostly elders speak it, and UNESCO lists it as critically endangered.</span></p>
-          <p><span lang="es">Hoy hay niños aprendiéndola en escuelas. Queremos que la IA también la aprenda, para que no se pierda.</span><span lang="en">Today children are learning it in schools. We want AI to learn it too, so it is not lost.</span></p>
-        </div>
-        <div class="facts">
-          <div class="fact"><b><span lang="es">Qué hacemos</span><span lang="en">What we do</span></b><span><span lang="es">Enseñamos a un modelo pequeño y abierto a leer, escribir y traducir náhuat.</span><span lang="en">We teach a small open model to read, write and translate Nawat.</span></span></div>
-          <div class="fact"><b><span lang="es">Con qué aprende</span><span lang="en">What it learns from</span></b><span><span lang="es">Pares de oraciones: una en español y otra en náhuat.</span><span lang="en">Sentence pairs: one in Spanish, one in Nawat.</span></span></div>
-          <div class="fact"><b><span lang="es">Estado</span><span lang="en">Status</span></b><span><span lang="es">Modelo de laboratorio, aún no publicado.</span><span lang="en">Lab model, not released yet.</span></span></div>
-        </div>
-      </div>
-      <div class="how reveal">
-        <div class="step"><span class="k">1</span><h3><span lang="es">Reunimos los textos</span><span lang="en">We gather the texts</span></h3><p><span lang="es">Todo el náhuat escrito que existe.</span><span lang="en">All the written Nawat that exists.</span></p>
-          <ul><li><span lang="es">Escrituras</span><span lang="en">Scripture</span></li><li><span lang="es">Diccionarios</span><span lang="en">Dictionaries</span></li><li><span lang="es">Libros escolares</span><span lang="en">Textbooks</span></li><li><span lang="es">Gramáticas</span><span lang="en">Grammars</span></li><li><span lang="es">Proyectos abiertos</span><span lang="en">Open projects</span></li></ul></div>
-        <div class="step"><span class="k">2</span><h3><span lang="es">El modelo aprende a traducir</span><span lang="en">The model learns to translate</span></h3><p><span lang="es">De náhuat a español y de español a náhuat.</span><span lang="en">From Nawat to Spanish and back.</span></p>
-          <ul><li>takat → hombre</li><li>casa → kal</li></ul></div>
-        <div class="step"><span class="k">3</span><h3><span lang="es">De la voz al texto</span><span lang="en">From voice to text</span></h3><p><span lang="es">Escucha a una persona hablar náhuat, lo escribe y lo revisa con el diccionario del corpus.</span><span lang="en">It listens to someone speaking Nawat, writes it down and checks it against the corpus dictionary.</span></p></div>
-      </div>
-      <div class="demo reveal">
-        <div><small><span lang="es">1 · Lo que escuchó</span><span lang="en">1 · What it heard</span></small><p>yektiutak kujkunpawan</p></div>
-        <div><small><span lang="es">2 · Revisado</span><span lang="en">2 · Checked</span></small><p>yek tiutak kujkunpawan</p></div>
-        <div><small><span lang="es">3 · Lo que significa</span><span lang="en">3 · What it means</span></small><p>Buenas tardes</p><em><span lang="es">"Good afternoon" · confianza media · ejemplo real del modelo</span><span lang="en">"Good afternoon" · medium confidence · real model output</span></em></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- NETWORK -->
-  <section id="red">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow"><span lang="es">05 · Fuentes</span><span lang="en">05 · Sources</span></p>
-        <h2><span lang="es">Quién alimenta el corpus, y <em>quién puede sumarse</em>.</span><span lang="en">Who feeds the corpus, and <em>who can join</em>.</span></h2>
-      </div>
-      <div class="net">
-        <div class="sources reveal">
-          <div class="src"><b>366 M</b><span><span lang="es">Portal de transparencia</span><span lang="en">Transparency portal</span></span><small><span lang="es">Portal de gobierno abierto · en curso · medido</span><span lang="en">Open government portal · in progress · measured</span></small></div>
-          <div class="src"><b>2.00 B</b><span><span lang="es">Corpus legal</span><span lang="en">Legal corpus</span></span><small><span lang="es">Cargado · cifra reportada por la fuente</span><span lang="en">Loaded · figure reported by the source</span></small></div>
-          <div class="src open"><b><span lang="es">Universidades</span><span lang="en">Universities</span></b><small><span lang="es">Espacio abierto para sumarse</span><span lang="en">Open shelf to join</span></small></div>
-          <div class="src open"><b><span lang="es">Medios y academias</span><span lang="en">Media and academies</span></b><small><span lang="es">Espacio abierto para sumarse</span><span lang="en">Open shelf to join</span></small></div>
-          <p class="note" style="grid-column:1/-1"><span lang="es">Las contribuciones se hacen con términos de uso acordados de antemano y respetando los derechos aplicables.</span><span lang="en">Contributions come in under terms of use agreed beforehand, respecting applicable rights.</span></p>
-        </div>
+      <div class="hero-grid">
         <div class="reveal">
-          <p class="label" style="margin-bottom:12px"><span lang="es">Las 10 instituciones con más documentos en el portal</span><span lang="en">Top 10 institutions by documents on the portal</span></p>
-          <div class="inst" id="inst"></div>
-          <p class="note" style="margin-top:14px"><span lang="es">360 instituciones declaran 324,031 documentos en total.</span><span lang="en">360 institutions declare 324,031 documents in total.</span></p>
+          <p class="eyebrow">LatamGPT-SV · ANIA</p>
+          <h1><span lang="es">El Salvador entra a la <em>inteligencia artificial</em>.</span><span lang="en">El Salvador enters <em>artificial intelligence</em>.</span></h1>
+          <p class="lede"><span lang="es">Una IA solo entiende lo que ha leído. Por eso estamos reuniendo lo que somos (nuestra gente, nuestra lengua y nuestra historia) para que el modelo de lenguaje de Latinoamérica también hable como El Salvador.</span><span lang="en">An AI only understands what it has read. So we are gathering who we are (our people, our language and our history) so Latin America's language model also speaks like El Salvador.</span></p>
+          <div class="cta"><a class="btn solid" href="#somos"><span lang="es">Empieza el recorrido</span><span lang="en">Start the journey</span> <span class="arr">↓</span></a></div>
+        </div>
+        <div class="hero-ph reveal" id="heroPh"></div>
+      </div>
+      <div class="ribbon reveal">
+        <a href="#somos" style="text-decoration:none;color:inherit"><b>1</b><span lang="es">Lo que somos</span><span lang="en">Who we are</span></a>
+        <a href="#lee" style="text-decoration:none;color:inherit"><b>2</b><span lang="es">Lo que la IA está leyendo</span><span lang="en">What AI is reading</span></a>
+        <a href="#viene" style="text-decoration:none;color:inherit"><b>3</b><span lang="es">Lo que viene</span><span lang="en">What comes next</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="ch1" id="somos">
+    <div class="wrap">
+      <div class="chap reveal">
+        <span class="no">1</span>
+        <div><p class="k"><span lang="es">Lo que somos</span><span lang="en">Who we are</span></p>
+          <h2><span lang="es">Un país que la IA todavía <em>no conoce</em>.</span><span lang="en">A country AI does <em>not know yet</em>.</span></h2>
+          <p class="lede"><span lang="es">Los grandes modelos aprendieron casi todo en inglés y de otros países. Nuestras fiestas, nuestro café, nuestras leyes y nuestra forma de hablar casi no están ahí.</span><span lang="en">The big models learned almost everything in English and from other countries. Our festivals, our coffee, our laws and the way we speak are barely there.</span></p></div>
+      </div>
+      <p class="quote reveal"><span lang="es">Si la IA no nos lee, <em>no nos entiende</em>.</span><span lang="en">If AI doesn't read us, <em>it doesn't understand us</em>.</span></p>
+      <div class="grid6 reveal" id="grid6"></div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="ch2" id="lee">
+    <div class="wrap">
+      <div class="chap reveal">
+        <span class="no">2</span>
+        <div><p class="k"><span lang="es">Lo que la IA está leyendo</span><span lang="en">What AI is reading</span></p>
+          <h2><span lang="es">Lo que el modelo <em>aprende de nosotros</em>.</span><span lang="en">What the model <em>learns from us</em>.</span></h2></div>
+      </div>
+      <div class="bignum reveal"><b data-count="63014">0</b><p><span lang="es">documentos salvadoreños ya están en el corpus.</span><span lang="en">Salvadoran documents are already in the corpus.</span></p></div>
+      <div class="examples reveal">
+        <article class="ex"><span class="tag"><span lang="es">Una ley</span><span lang="en">A law</span></span><h3><span lang="es">Cómo se escribe nuestra ley</span><span lang="en">How our law is written</span></h3><p><span lang="es">Leyes, decretos y reglamentos de la República. El modelo aprende el lenguaje jurídico salvadoreño.</span><span lang="en">Laws, decrees and regulations of the Republic. The model learns Salvadoran legal language.</span></p><div class="from"><span><span lang="es">Corpus legal</span><span lang="en">Legal corpus</span></span><b>2.00 B tokens</b></div></article>
+        <article class="ex dark"><span class="tag"><span lang="es">Una palabra en náhuat</span><span lang="en">A word in Nawat</span></span><p class="say">takat<span><span lang="es">hombre</span><span lang="en">man</span></span></p><p><span lang="es">Diccionarios, gramáticas y libros escolares en náhuat, la lengua originaria que todavía se habla aquí.</span><span lang="en">Dictionaries, grammars and textbooks in Nawat, the Indigenous language still spoken here.</span></p><div class="from"><span><span lang="es">Corpus náhuat</span><span lang="en">Nawat corpus</span></span><b><span lang="es">En laboratorio</span><span lang="en">In the lab</span></b></div></article>
+        <article class="ex"><span class="tag"><span lang="es">Un informe de salud</span><span lang="en">A health report</span></span><h3><span lang="es">Cómo funciona nuestro sistema de salud</span><span lang="en">How our health system works</span></h3><p><span lang="es">Informes y documentos públicos del Ministerio de Salud y del Seguro Social.</span><span lang="en">Public reports and documents from the Ministry of Health and Social Security.</span></p><div class="from"><span><span lang="es">Portal de transparencia</span><span lang="en">Transparency portal</span></span><b>39,108 docs</b></div></article>
+        <article class="ex maize"><span class="tag"><span lang="es">Una decisión pública</span><span lang="en">A public decision</span></span><h3><span lang="es">Cómo rinde cuentas el Estado</span><span lang="en">How the State is accountable</span></h3><p><span lang="es">Presidencia, ministerios y autónomas publican sus decisiones en el portal de transparencia.</span><span lang="en">The Presidency, ministries and autonomous bodies publish their decisions on the transparency portal.</span></p><div class="from"><span><span lang="es">360 instituciones</span><span lang="en">360 institutions</span></span><b>324,031 docs</b></div></article>
+        <article class="ex"><span class="tag"><span lang="es">Un registro</span><span lang="en">A registry</span></span><h3><span lang="es">Cómo registramos lo que es nuestro</span><span lang="en">How we register what is ours</span></h3><p><span lang="es">Documentos públicos del Centro Nacional de Registros sobre propiedad, empresas y territorio.</span><span lang="en">Public documents from the National Registry Center on property, businesses and land.</span></p><div class="from"><span>CNR</span><b>12,484 docs</b></div></article>
+        <article class="ex dark"><span class="tag"><span lang="es">Un saludo en voz alta</span><span lang="en">A greeting, spoken</span></span><p class="say">yek tiutak kujkunpawan<span>Buenas tardes · Good afternoon</span></p><p><span lang="es">El modelo escucha náhuat hablado, lo escribe y lo revisa con el diccionario.</span><span lang="en">The model listens to spoken Nawat, writes it down and checks it against the dictionary.</span></p><div class="from"><span><span lang="es">Modelo de voz</span><span lang="en">Voice model</span></span><b><span lang="es">Ejemplo real</span><span lang="en">Real output</span></b></div></article>
+      </div>
+      <div class="verbs reveal">
+        <div><h3><i>1</i> <span lang="es">Reunir</span><span lang="en">Gather</span></h3><p><span lang="es">Buscamos lo que El Salvador ha escrito: portales públicos, leyes, universidades, archivos y textos en náhuat.</span><span lang="en">We look for what El Salvador has written: public portals, laws, universities, archives and texts in Nawat.</span></p></div>
+        <div><h3><i>2</i> <span lang="es">Cuidar</span><span lang="en">Care</span></h3><p><span lang="es">Cada fuente tiene permiso, licencia y procedencia. Cada archivo se guarda una sola vez, con su huella.</span><span lang="en">Every source has permission, a license and provenance. Every file is stored once, with its fingerprint.</span></p></div>
+        <div><h3><i>3</i> <span lang="es">Enseñar</span><span lang="en">Teach</span></h3><p><span lang="es">Limpiamos el texto y lo preparamos para que el modelo aprenda de él.</span><span lang="en">We clean the text and prepare it so the model can learn from it.</span></p></div>
+      </div>
+    </div>
+    <div class="night">
+      <div class="wrap lib-grid">
+        <div class="reveal">
+          <h3><span lang="es">Así entra el conocimiento al <em>núcleo</em>.</span><span lang="en">This is how knowledge reaches the <em>core</em>.</span></h3>
+          <p class="lede"><span lang="es">Cada estante es una fuente. Cada luz es un documento que viaja hacia el núcleo, el corpus del que aprenderá el modelo. Toca un libro o el núcleo.</span><span lang="en">Each shelf is a source. Each light is a document travelling to the core, the corpus the model will learn from. Touch a book or the core.</span></p>
+          <div class="libkeys">
+            <span><i></i><span lang="es">Un documento en camino</span><span lang="en">A document on its way</span></span>
+            <span><i class="c"></i><span lang="es">El núcleo: el corpus nacional</span><span lang="en">The core: the national corpus</span></span>
+            <span><i class="g"></i><span lang="es">Estante abierto para nuevas fuentes</span><span lang="en">Open shelf for new sources</span></span>
+          </div>
+        </div>
+        <div class="libwrap" id="libwrap">
+          <canvas id="lib" aria-label="Biblioteca circular que alimenta un núcleo de puntos"></canvas>
+          <div class="tip" id="tip" role="status"></div>
+          <div class="libcap"><span><span lang="es">El núcleo</span><span lang="en">The core</span> · <b>2.37 B</b> tokens</span><span><span lang="es">5 estantes</span><span lang="en">5 shelves</span></span></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="ch3" id="viene">
+    <div class="wrap">
+      <div class="chap reveal">
+        <span class="no">3</span>
+        <div><p class="k"><span lang="es">Lo que viene</span><span lang="en">What comes next</span></p>
+          <h2><span lang="es">Que la IA también <em>hable náhuat</em>.</span><span lang="en">AI that also <em>speaks Nawat</em>.</span></h2></div>
+      </div>
+      <div class="nawat reveal">
+        <div>
+          <h3><span lang="es">¿Qué es el <em>náhuat</em>?</span><span lang="en">What is <em>Nawat</em>?</span></h3>
+          <p><span lang="es">Es la lengua del pueblo náhuat-pipil y la única lengua indígena que todavía se habla en El Salvador. La hablan sobre todo personas mayores, y la UNESCO la considera en peligro crítico. Hoy hay niños aprendiéndola en escuelas.</span><span lang="en">It is the language of the Nawat-Pipil people and the only Indigenous language still spoken in El Salvador. Mostly elders speak it, and UNESCO lists it as critically endangered. Today children are learning it in schools.</span></p>
+          <p><span lang="es">Estamos enseñando a un modelo pequeño y abierto a leerla, escribirla y traducirla, para que no se pierda. Todavía es un modelo de laboratorio.</span><span lang="en">We are teaching a small open model to read, write and translate it, so it is not lost. It is still a lab model.</span></p>
+        </div>
+        <div class="flips">
+          <p class="hint"><span lang="es">Toca para traducir</span><span lang="en">Tap to translate</span></p>
+          <button class="flip"><span class="w"><span class="nw">takat</span><span class="es"><span lang="es">hombre</span><span lang="en">man</span></span></span><span class="l"><span class="nw">náhuat</span><span class="es"><span lang="es">español</span><span lang="en">English</span></span></span></button>
+          <button class="flip"><span class="w"><span class="nw">kal</span><span class="es"><span lang="es">casa</span><span lang="en">house</span></span></span><span class="l"><span class="nw">náhuat</span><span class="es"><span lang="es">español</span><span lang="en">English</span></span></span></button>
+          <button class="flip"><span class="w"><span class="nw">yek tiutak</span><span class="es"><span lang="es">buenas tardes</span><span lang="en">good afternoon</span></span></span><span class="l"><span class="nw">náhuat</span><span class="es"><span lang="es">español</span><span lang="en">English</span></span></span></button>
+        </div>
+      </div>
+      <div class="join reveal">
+        <div>
+          <h3><span lang="es">Hay estantes vacíos esperando.</span><span lang="en">There are empty shelves waiting.</span></h3>
+          <p style="margin-top:14px"><span lang="es">Universidades, medios, academias e instituciones pueden sumar lo que han escrito, con términos de uso acordados y respetando sus derechos.</span><span lang="en">Universities, media, academies and institutions can add what they have written, under agreed terms of use and respecting their rights.</span></p>
+        </div>
+        <div class="shelves">
+          <span class="full"><small><span lang="es">Hoy</span><span lang="en">Today</span></small><span lang="es">Portal de transparencia</span><span lang="en">Transparency portal</span></span>
+          <span class="full"><small><span lang="es">Hoy</span><span lang="en">Today</span></small><span lang="es">Corpus legal</span><span lang="en">Legal corpus</span></span>
+          <span><small><span lang="es">Abierto</span><span lang="en">Open</span></small><span lang="es">Universidades</span><span lang="en">Universities</span></span>
+          <span><small><span lang="es">Abierto</span><span lang="en">Open</span></small><span lang="es">Medios y academias</span><span lang="en">Media and academies</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESS (discreet) -->
+  <section class="avance" id="avance">
+    <div class="wrap">
+      <details>
+        <summary><div><h2><span lang="es">Avance del proyecto</span><span lang="en">Project progress</span></h2><p><span lang="es">Las cifras completas, para quien quiera el detalle. Última actualización: 20 oct.</span><span lang="en">The full figures, for anyone who wants the detail. Last update: Oct 20.</span></p></div><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="av" id="av"></div>
+      </details>
     </div>
   </section>
 </main>
@@ -490,7 +489,7 @@ const fmt=n=>n.toLocaleString('en-US');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ease=t=>1-Math.pow(1-t,3);
 
-/* ═════════ LANGUAGE ═════════ */
+/* ═════════ LANGUAGE + MENU ═════════ */
 let LANG='es';try{const s=localStorage.getItem('lgsv-lang');if(s==='en'||s==='es')LANG=s}catch(e){}
 const T=(es,en)=>LANG==='en'?en:es;
 function setLang(l){LANG=l;document.documentElement.dataset.lang=l;document.documentElement.lang=l;
@@ -518,37 +517,29 @@ const PH=[
  ['1731603147854-26637afafdea','bCZu7SeSarU','E (@wack8767)','Casa pintada en Alegría','Painted house in Alegría'],
  ['1718913978729-6a569605573f','o9smQP1kcyQ','Devin Santiago','Santiago Texacuangos','Santiago Texacuangos'],
  ['1718913988427-0bccb71908fc','9OgZPvMjYoI','Devin Santiago','Una calle de Santiago Texacuangos','A street in Santiago Texacuangos']];
-const img=(p,w,h)=>`https://images.unsplash.com/photo-${p}?w=${w}&h=${h}&fit=crop&crop=faces,entropy&auto=format&q=70`;
-// hero mosaic: three drifting columns (each list doubled for a seamless loop)
-(function(){const cols=[0,1,2].map(c=>PH.map((_,i)=>i).filter(i=>i%3===c));
-  $('#mosaic').innerHTML=cols.map(c=>{const l=[...c,...c].map(i=>`<img src="${img(PH[i][0],420,560)}" alt="" loading="lazy" decoding="async">`).join('');return `<div class="mcol">${l}</div>`}).join('')})();
-// people reel
-$('#reel').innerHTML=PH.slice(0,12).map(p=>`<figure><img src="${img(p[0],640,800)}" alt="${p[3]}" loading="lazy" decoding="async"><figcaption>${bi(p[3],p[4])}<small>Foto · ${p[2]}</small></figcaption></figure>`).join('');
-(function(){const r=$('#reel'),step=()=>Math.min(336,r.clientWidth*.8);let auto=0,hold=false;
-  $('#reelPrev').onclick=()=>r.scrollBy({left:-step(),behavior:'smooth'});$('#reelNext').onclick=()=>r.scrollBy({left:step(),behavior:'smooth'});
-  ['pointerenter','touchstart','focusin'].forEach(e=>r.addEventListener(e,()=>{hold=true},{passive:true}));
-  ['pointerleave','touchend'].forEach(e=>r.addEventListener(e,()=>{setTimeout(()=>hold=false,2500)},{passive:true}));
-  if(!RM)auto=setInterval(()=>{if(hold||document.hidden)return;const end=r.scrollLeft+r.clientWidth>=r.scrollWidth-8;r.scrollTo({left:end?0:r.scrollLeft+step(),behavior:'smooth'})},3800)})();
+
+const img=(p,w,h)=>`https://images.unsplash.com/photo-${p}?w=${w}&h=${h}&fit=crop&crop=faces,entropy&auto=format&q=72`;
+const fig=(i,w,h)=>{const p=PH[i];return `<figure><img class="ph" src="${img(p[0],w,h)}" alt="${p[3]}" loading="lazy" decoding="async"><figcaption>${bi(p[3],p[4])}<small>${p[2]}</small></figcaption></figure>`};
+$('#heroPh').innerHTML=fig(0,640,940)+fig(1,480,480)+fig(3,480,480);
+$('#grid6').innerHTML=[2,4,5,6,7,8].map((i,k)=>fig(i,[700,560,460,460,760,600][k],[875,746,690,460,523,450][k])).join('');
 $('#credits').innerHTML=bi('Fotos tomadas en El Salvador, vía Unsplash: ','Photos taken in El Salvador, via Unsplash: ')+
   [...new Map(PH.map(p=>[p[2],p[1]])).entries()].map(([n,id])=>`<a href="https://unsplash.com/photos/${id}" target="_blank" rel="noopener">${n}</a>`).join(' · ');
 
-/* ═════════ CONTENT ═════════ */
-const STAGES=[['Descubrimiento','Discovery','324,031','en el portal','on the portal','done'],['Acceso','Access','2 de 5','fuentes con acceso','sources with access','run'],
- ['Descarga','Download','63,014','guardados','stored','run'],['Extracción','Extract','52,722','medidos','measured','run'],['Limpieza','Clean','63,014','etiquetados','labeled','run'],
- ['Selección','Select','62,509','seleccionados','selected','run'],['Corpus piloto','Pilot corpus','366 M','tokens','tokens','run']];
-$('#pipe').innerHTML=STAGES.map(s=>`<div class="${s[5]}"><span>${bi(s[0],s[1])}</span><b>${s[2]}</b><span>${bi(s[3],s[4])}</span></div>`).join('');
-const STEPS=[['Identificar fuentes públicas y culturales','Identify public and cultural sources','Portales oficiales, diarios oficiales, universidades, bibliotecas, medios y academias.','Official portals, gazettes, universities, libraries, media and academies.'],
- ['Registrar acceso, permiso, licencia y procedencia','Record access, permission, license and provenance','Cada fuente recibe nivel de acceso, licencia y responsable antes de copiar nada.','Each source gets an access level, a license and an owner before anything is copied.'],
- ['Descargar y conservar los originales','Download and preserve the originals','Se guarda el archivo intacto, identificado por su huella.','Keep the untouched file, identified by its content hash.'],
- ['Extraer y limpiar el texto','Extract and clean the text','Contar páginas y tokens, marcar escaneos, quitar duplicados y fallas.','Count pages and tokens, flag scans, drop duplicates and failures.'],
- ['Medir cobertura, calidad y representación','Measure coverage, quality and representation','Documentos, tokens e instituciones por fuente, y quién falta.','Documents, tokens and institutions per source, and who is missing.'],
- ['Construir el corpus piloto','Build the pilot corpus','Fijar un subconjunto, correrlo de punta a punta y revisar una muestra a mano.','Fix a subset, run it end to end, review a sample by hand.'],
- ['Preparar evaluación y entrenamiento','Prepare evaluation and training','Tamaño del modelo, y entrenar desde cero o desde un modelo base.','Model size, and training from scratch or from a base model.']];
-$('#steps').innerHTML=STEPS.map((s,i)=>`<div class="step"><span class="k">${String(i+1).padStart(2,'0')}</span><h3>${bi(s[0],s[1])}</h3><p>${bi(s[2],s[3])}</p></div>`).join('')+
-  `<div class="step last" style="display:flex;flex-direction:column;justify-content:flex-end"><h3>${bi('El resultado: un modelo que entiende El Salvador.','The result: a model that understands El Salvador.')}</h3></div>`;
+/* náhuat: tap to translate */
+$$('.flip').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{const o=b.classList.toggle('on');b.setAttribute('aria-pressed',o)}});
+
+/* ═════════ PROGRESS (discreet detail) ═════════ */
 const INST=[['Instituto Salvadoreño del Seguro Social',19816],['Ministerio de Salud',19292],['Presidencia de la República',13819],['Centro Nacional de Registros',12484],['Defensoría del Consumidor',9306],['Fondo Social para la Vivienda',7675],['Ministerio de Medio Ambiente y Recursos Naturales',7567],['Tribunal de Ética Gubernamental',6469],['Ministerio de Obras Públicas y de Transporte',6450],['Autoridad Salvadoreña del Agua',6259]];
-$('#inst').innerHTML=INST.map((s,i)=>`<div><span class="k">${String(i+1).padStart(2,'0')}</span><span>${s[0]}</span><span class="v">${fmt(s[1])}</span><span class="w"><i style="--w:${(s[1]/INST[0][1]*100).toFixed(1)}%"></i></span></div>`).join('');
 const ROOTS=[['Escrituras','Scripture'],['Diccionarios','Dictionaries'],['Libros escolares','Textbooks'],['Gramáticas','Grammars'],['Proyectos abiertos','Open projects']];
+const STAGES=[['Descubrimiento','Discovery','324,031','documentos en el portal','documents on the portal'],['Acceso','Access','2 de 5','fuentes con acceso · 94,557 docs en el piloto','sources with access · 94,557 docs in the pilot'],
+ ['Descarga','Download','63,014','documentos guardados · 66.6 % del piloto','documents stored · 66.6 % of pilot'],['Extracción','Extract','52,722','documentos medidos','documents measured'],
+ ['Limpieza','Clean','63,014','documentos etiquetados','documents labeled'],['Selección','Select','62,509','documentos seleccionados','documents selected'],['Corpus piloto','Pilot corpus','366 M','tokens de los documentos medidos','tokens from measured documents']];
+const row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+$('#av').innerHTML=
+ `<div><h4>${bi('Dónde está cada documento','Where every document stands')}</h4><table>${STAGES.map(s=>row(`${bi(s[0],s[1])}<small>${bi(s[3],s[4])}</small>`,s[2])).join('')}</table></div>`+
+ `<div><h4>${bi('Tokens por fuente · 2.37 B','Tokens by source · 2.37 B')}</h4><table>${row(bi('Corpus legal','Legal corpus')+`<small>${bi('Cargado · cifra de la fuente','Loaded · source figure')}</small>`,'2.00 B · 84.5 %')+row(bi('Portal de transparencia','Transparency portal')+`<small>${bi('En curso · medido','In progress · measured')}</small>`,'366 M · 15.5 %')}</table>
+   <h4 style="margin-top:28px">${bi('Pendiente','Open items')}</h4><ul><li>${bi('Cerca del 7 % de los PDF son escaneos y necesitan OCR.','About 7 % of PDFs are scans that need OCR.')}</li><li>${bi('Los convenios con socios aún no están firmados.','Partner agreements are not signed yet.')}</li><li>${bi('El portal completo necesita unos 700 GB.','The full portal needs about 700 GB.')}</li></ul></div>`+
+ `<div style="grid-column:1/-1"><h4>${bi('Instituciones con más documentos en el portal','Institutions with the most documents on the portal')}</h4><table>${INST.map(s=>row(s[0],fmt(s[1]))).join('')}</table></div>`;
 
 /* ═════════ LIBRARY → CORE ═════════ */
 const SHELVES=[
@@ -557,7 +548,7 @@ const SHELVES=[
  {es:'Náhuat',en:'Nawat',items:ROOTS.map(r=>[T(r[0],r[1]),T('Textos en náhuat','Nawat texts')])},
  {es:'Universidades',en:'Universities',items:[],open:true},
  {es:'Medios',en:'Media',items:[],open:true}];
-const PAL={};(function(){const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim().split(',').map(Number);
+const PAL={};(function(){const cs=getComputedStyle($('.night')),v=n=>cs.getPropertyValue(n).trim().split(',').map(Number);
   PAL.ink=v('--ink-rgb');PAL.acc=v('--acc-rgb');PAL.acc2=v('--acc2-rgb');PAL.b1=v('--book1-rgb');PAL.b2=v('--book2-rgb');PAL.inkS=PAL.ink.join(',');PAL.accS=PAL.acc.join(',')})();
 const mix=(a,b,t)=>[0,1,2].map(i=>Math.round(a[i]+(b[i]-a[i])*t));
 function mkGlow(c){const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d');const gr=x.createRadialGradient(32,32,0,32,32,32);
@@ -636,15 +627,17 @@ const Lib=(function(){
   return{size};
 })();
 
+
+
 /* ═════════ NAV + REVEALS ═════════ */
 const navLinks=$$('#nav a');
 const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 $$('main section[id]').forEach(s=>secIO.observe(s));
-function countUp(el){const to=+el.dataset.count,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'',T0=performance.now();
-  (function t(n){const p=RM?1:clamp((n-T0)/1400,0,1),v=to*ease(p);el.textContent=(dec?v.toFixed(dec):fmt(Math.round(v)))+suf;if(p<1)requestAnimationFrame(t)})(T0)}
+function countUp(el){const to=+el.dataset.count,T0=performance.now();
+  (function t(n){const p=RM?1:clamp((n-T0)/1600,0,1);el.textContent=fmt(Math.round(to*ease(p)));if(p<1)requestAnimationFrame(t)})(T0)}
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');rvIO.unobserve(el);
-  $$('[data-count]',el).forEach(countUp);$$('.bar i',el).forEach(i=>i.style.width=i.dataset.w+'%')}),{threshold:.12});
-function startPage(){$$('.reveal').forEach(el=>rvIO.observe(el));$$('.corpus .bar i').forEach(()=>{})}
+  $$('[data-count]',el).forEach(countUp)}),{threshold:.12});
+function startPage(){$$('.reveal').forEach(el=>rvIO.observe(el))}
 
 /* ═════════ INTRO sequence: corpus tunnel ═════════ */
 const intro=$('#intro');

@@ -6,15 +6,13 @@ Single-page site (HTML, CSS and JavaScript, no build step). Open `index.html` in
 
 ## How it works
 
-Spanish first, with an English toggle.
+Spanish first, with an English toggle. A story in three chapters instead of a dashboard.
 
 - **Intro**: a tunnel of photos of Salvadoran people and places, LatamGPT-SV · ANIA, then a sphere of photos among stars: El Salvador enters AI.
-- **Home**: the message, key figures and a drifting photo mosaic.
-- **Our people**: a photo carousel and why a Salvadoran corpus matters.
-- **The corpus**: a library of five shelves feeding a dotted core, with the live pipeline figures.
-- **How it's built**: the seven steps.
-- **Nawat**: what the language is, what the model does, and a voice-to-text example.
-- **Sources**: who feeds the corpus and who can join.
+- **1 · Who we are**: why a country AI doesn't know needs its own corpus, with photos.
+- **2 · What AI is reading**: one number, real examples of what the model learns (a law, a Nawat word, a health report…), three verbs (gather, care, teach) and the library feeding the core.
+- **3 · What comes next**: Nawat explained, tap-to-translate words, and the open shelves for new sources.
+- **Project progress**: the full figures, folded away for anyone who wants the detail.
 
 Photos: taken in El Salvador, from Unsplash; photographers are credited in the footer.
 
