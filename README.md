@@ -6,8 +6,16 @@ Single-page site (HTML, CSS and JavaScript, no build step). Open `index.html` in
 
 ## How it works
 
-- **Intro**: a corridor of corpus pages flies past, LatamGPT-SV · ANIA appears, then a circle opens onto the 324,031 documents.
-- **The library**: a dotted sphere (the core) stands inside a circular library of five shelves. Light runs along strings from the books into the core, and the core brightens as it absorbs. Touch a book to send its light; touch the core to wake every shelf.
-- **Chapters**: scroll through Core, Live, Blueprint, Nawat, Network and Sources, or jump with the library map. Each chapter turns its shelf to the front.
+Spanish first, with an English toggle.
+
+- **Intro**: a tunnel of photos of Salvadoran people and places, LatamGPT-SV · ANIA, then a sphere of photos among stars: El Salvador enters AI.
+- **Home**: the message, key figures and a drifting photo mosaic.
+- **Our people**: a photo carousel and why a Salvadoran corpus matters.
+- **The corpus**: a library of five shelves feeding a dotted core, with the live pipeline figures.
+- **How it's built**: the seven steps.
+- **Nawat**: what the language is, what the model does, and a voice-to-text example.
+- **Sources**: who feeds the corpus and who can join.
+
+Photos: taken in El Salvador, from Unsplash; photographers are credited in the footer.
 
 Design: Juan José Barrera Montano · [jsnk07](https://github.com/jsnk07)
