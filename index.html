@@ -54,41 +54,6 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:.98}
 .btn.solid:hover{background:#fff;box-shadow:0 0 40px rgba(255,255,255,.25)}
 .btn .arr{transition:transform .3s var(--ease)}.btn:hover .arr{transform:translateX(3px)}
 
-/* ── floor / stage atmosphere (from the video) ── */
-.stage{position:relative;isolation:isolate}
-.stage::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
-  background:radial-gradient(60% 50% at 70% 30%,rgba(255,255,255,.06),transparent 70%),radial-gradient(80% 40% at 50% 100%,rgba(255,255,255,.05),transparent 70%)}
-.rails{position:absolute;left:-10%;right:-10%;bottom:0;height:42%;z-index:-1;pointer-events:none;perspective:600px;overflow:hidden;
-  -webkit-mask:linear-gradient(to top,#000 10%,transparent 95%);mask:linear-gradient(to top,#000 10%,transparent 95%)}
-.rails i{position:absolute;inset:-40% 0 0;transform:rotateX(72deg);transform-origin:50% 100%;
-  background:repeating-linear-gradient(to bottom,transparent 0 46px,rgba(255,255,255,.07) 46px 47px),
-             radial-gradient(40% 60% at 62% 100%,rgba(255,255,255,.12),transparent 70%)}
-.rails b{position:absolute;bottom:6%;left:52%;width:340px;height:120px;transform:translateX(-50%);border-radius:50%;
-  background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent);filter:blur(10px)}
-
-/* ── top bar ── */
-.top{position:fixed;inset:0 0 auto;z-index:50;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px;
-  background:linear-gradient(to bottom,rgba(5,5,5,.92),rgba(5,5,5,.6));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.brandmark{display:flex;align-items:center;gap:14px;min-width:0}
-.brandmark svg{height:15px;width:auto;flex:none}
-.stamp{font:500 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stamp .dot{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff;animation:pulse 2.4s infinite;flex:none}
-@keyframes pulse{50%{opacity:.25;box-shadow:0 0 0 #fff}}
-.tabs{display:flex;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{font-size:13.5px;padding:8px 14px;border-radius:999px;color:var(--dim);white-space:nowrap;transition:color .25s,background .25s}
-.tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected=true]{background:#f3f3f3;color:#050505}
-@media(max-width:980px){.stamp{display:none}}
-@media(max-width:640px){.top{padding:0 12px}.brandmark{display:none}.tabs{flex:1}}
-
-main{padding-top:64px}
-.view{display:none}
-.view.on{display:block;animation:viewIn .7s var(--ease)}
-@keyframes viewIn{from{opacity:0;transform:translateY(14px)}}
-section.block{padding:96px 0;position:relative}
-.sec-head{display:grid;gap:22px;margin-bottom:48px}
-.sec-head h2{font-size:clamp(36px,5vw,64px)}
 
 /* ═════════ INTRO: corpus tunnel ═════════ */
 #intro{position:fixed;inset:0;z-index:100;background:#000;overflow:hidden;transition:opacity .45s ease,visibility .45s}
@@ -121,285 +86,107 @@ section.block{padding:96px 0;position:relative}
 .skip:hover{color:#fff;border-color:#555}
 #intro.t4 .skip{color:#666;border-color:#cfcfcf;background:transparent}
 
-/* ═════════ HOME ═════════ */
-.hero{min-height:calc(100vh - 64px);display:grid;align-items:center;padding:56px 0 64px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:24px}
-.hero h1{font-size:clamp(52px,7.2vw,112px);white-space:nowrap;margin:28px 0 26px}
-.hero h1 span{color:#6f6f6f}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.hero-map{position:relative;aspect-ratio:1.25;min-height:320px}
-.hero-map canvas{position:absolute;inset:-12% -18% -6% 0;width:118%;height:118%;-webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent)}
-.map-tag{position:absolute;font:500 10px var(--mono);letter-spacing:.2em;color:var(--dim);text-transform:uppercase;display:flex;gap:8px;align-items:center}
-.map-tag::before{content:"";width:28px;height:1px;background:var(--dim)}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-map{order:-1;min-height:260px;margin-bottom:-40px}}
+
+/* ═════════ LIBRARY → CORE ═════════ */
+#lib{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;touch-action:pan-y}
+.shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,5,.92) 0%,rgba(5,5,5,.7) 30%,rgba(5,5,5,0) 52%)}
+.tip{position:fixed;z-index:30;pointer-events:none;padding:10px 12px;border-radius:12px;background:rgba(12,12,12,.9);border:1px solid var(--line2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;max-width:260px}
+.tip.on{opacity:1;transform:none}
+.tip small{display:block;font:500 9.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.tip b{display:block;font-weight:500;font-size:14px;letter-spacing:-.01em}
+.tip span{display:block;font-size:12.5px;color:var(--ink2);margin-top:3px}
+.corelabel{position:fixed;z-index:2;pointer-events:none;transform:translate(-50%,0);text-align:center;font:500 10px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.corelabel b{color:var(--ink);font-weight:500;letter-spacing:.1em}
+
+/* header + library map */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,3.4vw);background:linear-gradient(180deg,rgba(5,5,5,.85),rgba(5,5,5,0))}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand svg{height:14px;width:auto;display:block}
+.brand i{width:1px;height:16px;background:var(--line2)}
+.brand span{font-weight:500;font-size:15px;letter-spacing:-.02em}
+.brand span em{font-style:normal;color:var(--dim)}
+.stamp{font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:8px}
+.stamp .dot{width:6px;height:6px;border-radius:50%;background:#bdbdbd;box-shadow:0 0 10px rgba(255,255,255,.6);animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.35}}
+.map{position:fixed;z-index:20;right:max(20px,2.4vw);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px}
+.map button{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:7px 0;font:500 10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+.map button::after{content:"";width:14px;height:1px;background:currentColor;transition:width .4s var(--ease)}
+.map button:hover{color:var(--ink2)}
+.map button[aria-current="true"]{color:var(--ink)}
+.map button[aria-current="true"]::after{width:34px}
+.map .lbl{opacity:0;transform:translateX(6px);transition:opacity .3s,transform .3s}
+.map:hover .lbl,.map button[aria-current="true"] .lbl{opacity:1;transform:none}
+
+/* chapters */
+main{position:relative;z-index:3;pointer-events:none}
+.ch{min-height:100vh;display:flex;align-items:center;padding:110px 0 90px}
+.panel{pointer-events:auto;width:min(560px,44vw);margin-left:max(24px,4.4vw)}
+.panel>*+*{margin-top:22px}
+.ch h1{font-size:clamp(56px,7vw,112px);font-weight:500;letter-spacing:-.05em;line-height:.9;white-space:nowrap}
+.ch h1 span,.ch h2 span{color:var(--mute)}
+.ch h2{font-size:clamp(34px,3.6vw,54px)}
+.hint{font:500 11px/1.7 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.hint b{color:var(--ink2);font-weight:500}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
 
 .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stat{padding:44px 28px 40px;border-right:1px solid var(--line)}
-.stat:last-child{border-right:0}
-.stat .n{font-size:clamp(48px,6.5vw,92px);font-weight:500;letter-spacing:-.045em;line-height:.9;font-variant-numeric:tabular-nums}
-.stat .l{margin-top:16px;font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
-@media(max-width:760px){.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}}
+.stat{padding:20px 14px 18px 0}
+.stat+.stat{padding-left:16px;border-left:1px solid var(--line)}
+.stat .n{font-size:clamp(28px,2.7vw,40px);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.stat .l{margin-top:10px;font:500 9.5px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.why h3{font-size:15px;letter-spacing:-.01em;line-height:1.25;margin-bottom:6px}
+.why p{font-size:13.5px;line-height:1.5;color:var(--dim)}
 
-.why{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.why article{background:var(--bg);padding:40px 36px 44px;min-height:240px;display:flex;flex-direction:column;gap:18px;transition:background .4s}
-.why article:hover{background:#0b0b0b}
-.why .k{font:500 11px var(--mono);letter-spacing:.2em;color:var(--mute)}
-.why h3{font-size:26px;letter-spacing:-.02em;line-height:1.1}
-.why p{color:var(--dim);line-height:1.6;font-size:16px;max-width:46ch}
-@media(max-width:760px){.why{grid-template-columns:1fr}}
+.lineup{display:grid}
+.lineup>*{display:grid;grid-template-columns:22px 1fr auto;align-items:baseline;gap:12px;padding:11px 0;border-top:1px solid var(--line);cursor:default;transition:background .25s,padding .25s}
+.lineup>*:last-child{border-bottom:1px solid var(--line)}
+.lineup>*:hover{background:linear-gradient(90deg,rgba(255,255,255,.05),transparent);padding-left:8px}
+.lineup .k{font:500 10px var(--mono);color:var(--mute)}
+.lineup .t{font-weight:500;font-size:15px;letter-spacing:-.01em}
+.lineup .t small{display:block;font-weight:400;font-size:13px;color:var(--dim);margin-top:3px;letter-spacing:0;line-height:1.45}
+.lineup .v{font:500 12px var(--mono);color:var(--ink2);text-align:right;white-space:nowrap}
+.lineup .v small{display:block;color:var(--mute);font-size:10px;margin-top:3px}
 
-/* ═════════ LIVE ═════════ */
-.live-head h1{font-size:clamp(38px,5.4vw,72px);max-width:17ch}
-.brief{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:48px}
-.brief>div{background:var(--bg);padding:26px 24px 28px}
-.brief .k{font:500 10px var(--mono);letter-spacing:.2em;color:var(--mute);text-transform:uppercase;margin-bottom:14px}
-.brief .v{font-size:16px;font-weight:500;line-height:1.35}
-.brief .s{font-size:13.5px;color:var(--dim);line-height:1.5;margin-top:10px}
-.brief dl{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:13px;line-height:1.4}
-.brief dt{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);padding-top:2px}
-.brief dd{color:var(--dim)}
-@media(max-width:1000px){.brief{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.brief{grid-template-columns:1fr}}
+.meter{display:grid;gap:10px}
+.meter .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.meter .row b{font-size:clamp(26px,2.4vw,34px);font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.meter .row span{font:500 10.5px var(--mono);white-space:nowrap;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden;display:flex;gap:2px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#8a8a8a,#f3f3f3);border-radius:9px;width:0;transition:width 1.4s var(--ease)}
+.bar i.b2{background:#5a5a5a}
+.legend{display:flex;justify-content:space-between;gap:12px;font:500 10.5px var(--mono);letter-spacing:.08em;color:var(--dim)}
+.legend b{color:var(--ink);font-weight:500}
+.label{font:500 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.note{font-size:13px;line-height:1.55;color:var(--mute)}
 
-.funnel{position:relative;margin-top:28px;border:1px solid var(--line);border-radius:22px;background:
-  radial-gradient(70% 60% at 50% 50%,rgba(255,255,255,.035),transparent 70%),var(--bg2);overflow:hidden}
-.funnel-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px 0;flex-wrap:wrap}
-.legend{display:flex;gap:18px;font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-.legend span{display:flex;align-items:center;gap:8px}
-.legend i{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff}
-.legend i.o{background:transparent;border:1px solid #9a9a9a;box-shadow:none}
-.legend i.f{width:3px;height:3px;background:#555;box-shadow:none}
-.funnel-scroll{overflow-x:auto;scrollbar-width:thin}
-.funnel-inner{position:relative;min-width:980px;height:520px}
-.funnel canvas{position:absolute;inset:0;width:100%;height:100%}
-.fcol{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;padding:26px 0 24px;text-align:center;cursor:default}
-.fcol::after{content:"";position:absolute;top:84px;bottom:110px;left:0;border-left:1px dashed rgba(255,255,255,.07)}
-.fcol:first-child::after{display:none}
-.fcol .hd{display:grid;gap:8px;justify-items:center}
-.pill{font:500 9.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--dim)}
-.pill.done{background:#f3f3f3;color:#050505;border-color:#f3f3f3}
-.fcol .nm{font-size:15px;font-weight:500}
-.fcol .nm b{font:500 10px var(--mono);color:var(--mute);margin-right:6px;letter-spacing:.1em}
-.fcol .ft{display:grid;gap:6px;justify-items:center}
-.fcol .big{font-size:26px;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.fcol .unit{font-size:12px;color:var(--dim);max-width:13ch;line-height:1.3}
-.fcol .rate{font:500 10px var(--mono);letter-spacing:.1em;color:var(--ink2);display:flex;gap:6px;align-items:center}
-.fcol .rate em{font-style:normal;color:var(--mute)}
-.fcol.hot .big{text-shadow:0 0 24px rgba(255,255,255,.6)}
-.funnel-note{padding:0 26px 22px;font-size:13px;color:var(--dim)}
-.funnel-note b{color:var(--ink);font-weight:500}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair{border:1px solid var(--line);border-radius:16px;padding:16px}
+.pair small{font:500 9.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.pair p{margin-top:8px;font-size:20px;font-weight:500;letter-spacing:-.02em}
+.pair p span{color:var(--mute)}
+.voice{display:grid;gap:0;border-left:1px solid var(--line2);padding-left:18px}
+.voice>div{position:relative;padding:8px 0 14px}
+.voice>div::before{content:"";position:absolute;left:-22px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--ink);box-shadow:0 0 12px rgba(255,255,255,.6)}
+.voice small{font:500 9.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.voice p{margin-top:5px;font:500 17px var(--mono);letter-spacing:-.01em}
+.voice p em{font-style:normal;color:var(--mute);font-size:13px;font-family:var(--sans)}
 
-/* folder cards */
-.folders{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
-@media(max-width:1100px){.folders{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:640px){.folders{grid-template-columns:repeat(2,1fr);gap:12px}}
-.folder{position:relative;aspect-ratio:1/.86;text-align:left;perspective:900px;transition:transform .5s var(--ease)}
-.folder:hover{transform:translateY(-6px)}
-.folder .back{position:absolute;inset:0;border-radius:6px 18px 18px 18px;background:linear-gradient(160deg,#2a2a2a,#151515);border:1px solid rgba(255,255,255,.1)}
-.folder .back::before{content:"";position:absolute;left:-1px;top:-14px;width:44%;height:22px;border-radius:12px 14px 0 0;background:#262626;border:1px solid rgba(255,255,255,.1);border-bottom:0;
-  clip-path:polygon(0 0,82% 0,100% 100%,0 100%)}
-.folder .peek{position:absolute;left:10%;right:10%;top:8%;height:50%;border-radius:8px;background:linear-gradient(#9a9a9a,#5a5a5a);transform:translateY(10%);transition:transform .5s var(--ease);box-shadow:0 -2px 10px rgba(0,0,0,.4)}
-.folder .peek:nth-child(3){left:16%;right:4%;transform:translateY(16%) rotate(4deg);background:linear-gradient(#6e6e6e,#3e3e3e)}
-.folder:hover .peek{transform:translateY(-4%) rotate(-3deg)}
-.folder:hover .peek:nth-child(3){transform:translateY(-1%) rotate(6deg)}
-.folder .front{position:absolute;left:0;right:0;bottom:0;height:72%;border-radius:14px 14px 18px 18px;padding:16px 18px;display:flex;flex-direction:column;justify-content:flex-end;
-  background:linear-gradient(170deg,rgba(60,60,60,.72),rgba(22,22,22,.82));border:1px solid rgba(255,255,255,.18);
-  backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);transform-origin:50% 100%;transition:transform .55s var(--ease);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 40px rgba(0,0,0,.45)}
-.folder:hover .front{transform:rotateX(-14deg)}
-.folder .v{font-size:clamp(24px,2.5vw,34px);font-weight:500;letter-spacing:-.035em;line-height:1}
-.folder .l{font-size:12.5px;color:#c4c4c4;margin-top:8px;line-height:1.3}
-.folder .t{font:500 9.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#8f8f8f;margin-top:10px}
+.sources{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.src{border:1px solid var(--line2);border-radius:18px;padding:18px;background:rgba(255,255,255,.025)}
+.src b{display:block;font-size:24px;font-weight:500;letter-spacing:-.03em}
+.src span{display:block;margin-top:4px;font-size:14px;font-weight:500}
+.src small{display:block;margin-top:10px;font:500 10px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.src.open{border-style:dashed;border-color:var(--line);background:none;color:var(--mute)}
+.src.open b{font-size:15px;color:var(--dim)}
 
-/* opened folder overlay */
-.fo{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(0,0,0,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
-.fo.on{opacity:1;visibility:visible}
-.fo-box{position:relative;width:min(1040px,100% - 32px);height:min(760px,100% - 40px);display:flex;flex-direction:column}
-.fo-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:4px 4px 18px}
-.fo-head h3{font-size:clamp(26px,3vw,40px)}
-.fo-head p{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:10px}
-.fo-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;flex:none;font-size:18px;transition:background .3s}
-.fo-x:hover{background:#fff;color:#000}
-.fo-stage{position:relative;flex:1;min-height:0}
-.fo-sheets{position:absolute;inset:0 0 150px;overflow:auto;padding:12px 6px 30px;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-content:flex-start;scrollbar-width:thin}
-.sheet{width:186px;min-height:116px;padding:14px 15px;border-radius:12px;background:linear-gradient(170deg,#f4f4f4,#d6d6d6);color:#0b0b0b;box-shadow:0 18px 40px rgba(0,0,0,.5);
-  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
-  opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(.4);transition:transform .75s var(--ease),opacity .5s}
-.fo.open .sheet{opacity:1;transform:rotate(var(--rr)) translateY(0)}
-.fo.open .sheet:hover{transform:rotate(0) translateY(-6px) scale(1.03);transition-duration:.3s}
-.sheet .sn{font-size:13px;font-weight:500;line-height:1.25}
-.sheet .sv{font-size:22px;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.sheet .ss{font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#555}
-.sheet .bar{height:3px;border-radius:2px;background:rgba(0,0,0,.12);overflow:hidden}
-.sheet .bar i{display:block;height:100%;background:#0b0b0b;width:0;transition:width 1s .5s var(--ease)}
-.fo.open .sheet .bar i{width:var(--w)}
-.sheet.wide{width:280px}
-.fo-folder{position:absolute;left:50%;bottom:0;width:min(560px,92%);height:170px;transform:translateX(-50%)}
-.fo-folder .back{position:absolute;inset:0;border-radius:8px 22px 22px 22px;background:linear-gradient(160deg,#2c2c2c,#141414);border:1px solid rgba(255,255,255,.12)}
-.fo-folder .back::before{content:"";position:absolute;left:-1px;top:-18px;width:36%;height:26px;border-radius:14px 16px 0 0;background:#282828;border:1px solid rgba(255,255,255,.12);border-bottom:0;clip-path:polygon(0 0,84% 0,100% 100%,0 100%)}
-.fo-folder .front{position:absolute;inset:26px 0 0;border-radius:16px 16px 22px 22px;background:linear-gradient(170deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.2);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transform-origin:50% 100%;transform:perspective(900px) rotateX(0);transition:transform .8s var(--ease);
-  display:flex;align-items:flex-end;justify-content:space-between;padding:18px 22px;gap:20px}
-.fo.open .fo-folder .front{transform:perspective(900px) rotateX(-38deg)}
-.fo-folder .fv{font-size:40px;font-weight:500;letter-spacing:-.04em}
-.fo-folder .fn{font-size:13px;color:#c4c4c4;max-width:46ch;line-height:1.5;text-align:right}
+.inst>*{grid-template-columns:22px 1fr 68px}
+.inst .w{display:block;height:3px;margin-top:8px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.inst .w i{display:block;height:100%;background:#cfcfcf;width:0;transition:width 1.2s var(--ease)}
+.reveal.in .inst .w i{width:var(--w)}
 
-/* composition */
-.comp{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.card{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:28px}
-.card h4{font:500 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:22px;display:flex;justify-content:space-between}
-.stack{display:flex;height:64px;border-radius:12px;overflow:hidden;gap:3px}
-.stack div{position:relative;display:flex;align-items:flex-end;padding:10px 12px;font:500 11px var(--mono);letter-spacing:.06em;min-width:0;transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease)}
-.in .stack div{transform:none}
-.stack .a{background:repeating-linear-gradient(135deg,#bdbdbd 0 2px,#9b9b9b 2px 6px);color:#000}
-.stack .b{background:#f1f1f1;color:#000}
-.kv{display:grid;gap:14px;margin-top:22px}
-.kv>div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
-.kv b{font-weight:500;font-variant-numeric:tabular-nums}
-.big-total{font-size:56px;font-weight:500;letter-spacing:-.04em;line-height:1;margin:0 0 18px}
-.inst{display:grid;gap:11px}
-.inst .r{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:6px 14px;font-size:13px;align-items:center}
-.inst .r .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}
-.inst .r .num{text-align:right;font:500 11.5px var(--mono);color:var(--dim)}
-.inst .r .tr{grid-column:1/-1;height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
-.inst .r .tr i{display:block;height:100%;background:linear-gradient(90deg,#777,#fff);width:0;transition:width 1.1s var(--ease)}
-.in .inst .r .tr i{width:var(--w)}
-.inst .r.other .tr i{background:repeating-linear-gradient(90deg,#444 0 3px,transparent 3px 6px)}
-@media(max-width:900px){.comp{grid-template-columns:1fr}}
-
-/* ═════════ BLUEPRINT ═════════ */
-.bp{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-@media(max-width:960px){.bp{grid-template-columns:1fr}}
-.shelf-wrap{position:relative;height:560px;perspective:1300px;perspective-origin:40% 30%}
-#pageFx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
-#glitch{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:90;display:none}
-#glitch.on{display:block}
-.shelfunit{position:absolute;left:50%;top:52%;width:560px;height:400px;margin:-200px 0 0 -280px;transform-style:preserve-3d;transform:rotateX(-10deg) rotateY(-24deg);transition:transform 1.2s var(--ease)}
-.shelfunit .f{position:absolute;transform-style:preserve-3d}
-.shelfunit .backp{inset:0;transform:translateZ(-70px);background:linear-gradient(#141414,#0b0b0b);border:1px solid #1f1f1f}
-.post{position:absolute;top:-6px;width:14px;height:412px;transform-style:preserve-3d}
-.post i{position:absolute;inset:0;background:linear-gradient(90deg,#4a4a4a,#2a2a2a)}
-.post i:nth-child(2){width:140px;transform:rotateY(90deg) translateZ(7px);transform-origin:0 0;left:7px;background:linear-gradient(90deg,#1b1b1b,#303030)}
-.board{position:absolute;left:0;width:560px;height:140px;transform-origin:0 0;transform:rotateX(90deg);background:linear-gradient(#3a3a3a,#232323);border:1px solid #444}
-.board-edge{position:absolute;left:0;width:560px;height:10px;transform:translateZ(70px);background:linear-gradient(#5a5a5a,#2e2e2e)}
-.boxf{position:absolute;width:52px;height:150px;transform-style:preserve-3d;transition:transform .9s var(--ease);cursor:pointer}
-.boxf>i{position:absolute;display:block;backface-visibility:hidden}
-.boxf .fr{inset:0;transform:translateZ(60px);background:linear-gradient(180deg,#dedede,#a9a9a9);border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 0 10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
-.boxf .fr .lb{font:500 11px var(--mono);color:#111;letter-spacing:.1em}
-.boxf .fr .hole{width:14px;height:14px;border-radius:50%;background:#2a2a2a;box-shadow:inset 0 2px 3px #000}
-.boxf .fr .ln{width:60%;height:46px;background:repeating-linear-gradient(#0003 0 1px,transparent 1px 7px)}
-.boxf .sd{width:120px;height:150px;left:0;top:0;transform-origin:0 0;transform:rotateY(90deg) translateZ(52px) translateX(-60px);background:linear-gradient(90deg,#8a8a8a,#5a5a5a)}
-.boxf .tp{width:52px;height:120px;left:0;top:0;transform-origin:0 0;transform:rotateX(90deg) translateY(-60px);background:#cfcfcf}
-.boxf.blank .fr{background:linear-gradient(180deg,#3a3a3a,#252525)}
-.boxf.blank .sd{background:linear-gradient(90deg,#262626,#1a1a1a)}
-.boxf.blank .tp{background:#3d3d3d}
-.boxf.blank .fr .lb{color:#555}
-.boxf.on{transform:var(--base) translateZ(78px)}
-.boxf.on .fr{background:linear-gradient(180deg,#fff,#d9d9d9);box-shadow:0 0 50px rgba(255,255,255,.55),inset 0 0 0 1px rgba(0,0,0,.2)}
-.shelf-glow{position:absolute;left:40%;bottom:2%;width:420px;height:120px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.14),transparent);filter:blur(8px);pointer-events:none}
-.steps{display:grid;border-top:1px solid var(--line)}
-.step{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;text-align:left;padding:16px 4px;border-bottom:1px solid var(--line);color:var(--mute);transition:color .3s}
-.step .no{font:500 11px var(--mono);letter-spacing:.1em;padding-top:5px}
-.step .tt{font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.25}
-.step .dd{grid-column:2;color:var(--dim);font-size:15px;line-height:1.55;max-height:0;overflow:hidden;transition:max-height .6s var(--ease),margin .4s;margin-top:0}
-.step:hover{color:var(--ink2)}
-.step.on{color:var(--ink)}
-.step.on .dd{max-height:120px;margin-top:8px}
-.step .prog{grid-column:2;height:1px;background:var(--line);margin-top:10px;display:none}
-.step.on .prog{display:block}
-.step .prog i{display:block;height:100%;background:#fff;width:0}
-.step.on.auto .prog i{animation:prog var(--dur,6s) linear forwards}
-@keyframes prog{to{width:100%}}
-@media(max-width:600px){.shelf-wrap{height:420px}.shelfunit{transform:translateX(-14%) scale(.6) rotateX(-10deg) rotateY(-24deg)}}
-
-/* ═════════ NAWAT ═════════ */
-.nw-hero{min-height:calc(100vh - 64px);display:grid;align-items:center;overflow:hidden;padding:40px 0}
-.nw-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:center}
-@media(max-width:900px){.nw-grid{grid-template-columns:1fr}}
-.nw-hero h1{font-size:clamp(60px,9vw,128px);margin:26px 0 24px;background:linear-gradient(180deg,#fff 30%,#6c6c6c);-webkit-background-clip:text;background-clip:text;color:transparent}
-.maize{width:100%;height:auto;display:block;overflow:visible}
-.maize .w{font:500 13px var(--mono);fill:#9a9a9a;opacity:0;transition:opacity .8s,fill .4s}
-.maize .w.on{opacity:1}
-.maize .w.hot{fill:#fff;filter:url(#gl)}
-.maize .root{fill:none;stroke:rgba(255,255,255,.18);stroke-width:1}
-.maize .pulse{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:14 400;filter:url(#gl)}
-.maize .kern{fill:#fff}
-.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center}
-@media(max-width:900px){.flow{grid-template-columns:1fr}}
-.srcs{display:grid;gap:10px}
-.src{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:border-color .4s,background .4s}
-.src b{font-weight:500;font-size:16px}
-.src span{font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.src.hot{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.07)}
-.core{width:220px;height:220px;border-radius:50%;display:grid;place-items:center;text-align:center;position:relative;margin:auto}
-.core::before,.core::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.18)}
-.core::after{inset:-22px;border-style:dashed;border-color:rgba(255,255,255,.1);animation:spin 40s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.core .in{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#bdbdbd 40%,#3b3b3b 100%);box-shadow:0 0 60px rgba(255,255,255,.25);display:grid;place-items:center;color:#000}
-.core .in b{font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1}
-.core .in small{display:block;font:500 9px var(--mono);letter-spacing:.18em;text-transform:uppercase;margin-top:6px}
-.pairs{display:grid;gap:14px}
-.pair{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--panel)}
-.pair .dir{font:500 10px var(--mono);letter-spacing:.2em;color:var(--dim);margin-bottom:14px}
-.pair .ex{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:500;letter-spacing:-.02em;flex-wrap:wrap}
-.pair .ex i{font-style:normal;color:var(--mute);font-size:22px}
-.pair .gl{color:var(--dim);margin-top:8px;font-size:14px}
-.pair .typed::after{content:"";display:inline-block;width:2px;height:.9em;background:#fff;margin-left:3px;vertical-align:-2px;animation:pulse 1s steps(1) infinite}
-.voice{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg2)}
-.vsteps{display:grid;grid-template-columns:repeat(4,1fr)}
-@media(max-width:900px){.vsteps{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.vsteps{grid-template-columns:1fr}}
-.vs{padding:26px 24px 30px;border-right:1px solid var(--line);opacity:.28;transition:opacity .6s;min-height:300px;display:flex;flex-direction:column;gap:14px}
-.vs:last-child{border-right:0}
-.vs.on{opacity:1}
-.vs .k{font:500 10px var(--mono);letter-spacing:.2em;color:var(--dim)}
-.vs h4{font-size:17px;font-weight:500;line-height:1.25}
-.vs .sub{font-size:13px;color:var(--dim)}
-.wave{height:46px;display:flex;align-items:center;gap:2px}
-.wave i{flex:1;background:#fff;border-radius:2px;height:10%;opacity:.8}
-.vs.on .wave i{animation:wv 1.1s ease-in-out infinite alternate}
-@keyframes wv{to{height:var(--h)}}
-.heard{font:500 20px var(--mono);letter-spacing:.02em}
-.cands{display:grid;gap:8px}
-.cand{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.chip{font:500 12px var(--mono);padding:5px 9px;border-radius:8px;border:1px solid var(--line2);color:var(--dim);transition:all .5s}
-.chip.pick{background:#f3f3f3;color:#000;border-color:#fff}
-.chip.src{border-style:dashed}
-.ordered{font-size:22px;font-weight:500;letter-spacing:-.01em;line-height:1.35}
-.ordered mark{background:none;color:#fff;border-bottom:1px solid #fff}
-.mean{font-size:30px;font-weight:500;letter-spacing:-.02em}
-.conf{display:inline-block;font:500 9.5px var(--mono);letter-spacing:.18em;padding:5px 9px;border:1px solid var(--line2);border-radius:999px;color:var(--ink2)}
-.vctl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
-.vctl .bt{display:flex;gap:8px}
-.vctl button{height:36px;min-width:36px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;font-size:13px}
-.vctl button:hover{background:#fff;color:#000}
-.vctl p{font-size:12.5px;color:var(--mute);max-width:70ch}
-.team{display:grid;grid-template-columns:1fr 2fr;gap:40px;border-top:1px solid var(--line);padding-top:48px}
-@media(max-width:800px){.team{grid-template-columns:1fr}}
-.team h3{font-size:30px}
-.people{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-@media(max-width:700px){.people{grid-template-columns:1fr 1fr}}
-.people>div{background:var(--bg);padding:20px}
-.people .g{grid-column:1/-1;font:500 10px var(--mono);letter-spacing:.2em;color:var(--mute);padding:14px 20px}
-.people b{display:block;font-weight:500;font-size:16px}
-.people span{font-size:13px;color:var(--dim)}
-
-/* ═════════ NETWORK / SOURCES ═════════ */
-.net{width:100%;height:auto;display:block}
-.net .n circle.body{fill:url(#srcFill);stroke:rgba(255,255,255,.85);stroke-width:1.4}
-.net .n circle.tex{fill:url(#dotTex);stroke:none}
-.net .n.main circle{fill:#f3f3f3;stroke:none;filter:url(#nglow)}
-.net .n.main circle.halo{fill:none;stroke:rgba(255,255,255,.35);stroke-dasharray:2 4;filter:none}
-.net .n.ghost circle{fill:rgba(255,255,255,.03);stroke:rgba(255,255,255,.55);stroke-dasharray:4 5;stroke-width:1.2}
-.net .n.ghost text.plus{font:400 26px var(--sans);fill:#9a9a9a}
-.net text{fill:#f3f3f3;font:500 17px var(--sans)}
-.net .lbl{font:500 11px var(--mono);letter-spacing:.14em;fill:#b3b3b3}
-.net .edge{stroke:rgba(255,255,255,.55);stroke-width:1.2}
-.net .edge.g{stroke:rgba(255,255,255,.3);stroke-dasharray:3 6}
-@keyframes dash{to{stroke-dashoffset:-48}}
-.placeholder{border:1px dashed var(--line2);border-radius:20px;padding:60px 32px;text-align:center;color:var(--dim)}
-
-/* footer */
-footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:40px}
+footer{position:relative;z-index:3;border-top:1px solid var(--line);padding:40px 0 48px;background:rgba(5,5,5,.9)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 footer svg.logo{height:16px;width:auto}
 .foot-sign{display:flex;align-items:center;gap:18px;font-size:12.5px;color:var(--mute)}
@@ -409,8 +196,24 @@ footer svg.logo{height:16px;width:auto}
 .jjb.jjb-ready.jjb-drawn .jjb-d{animation:jjb-draw .7s ease-out var(--t,0s) forwards}
 @keyframes jjb-draw{to{stroke-dashoffset:0}}
 
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){
+  .shade{display:none}
+  .stamp{display:none}
+  .ch{display:block;min-height:0;padding:58vh 14px 0}
+  .ch:first-child{padding-top:50vh}
+  .ch:last-of-type{padding-bottom:28vh}
+  .panel{width:auto;margin:0;background:rgba(9,9,9,.8);border:1px solid var(--line);border-radius:22px;padding:24px 20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .ch h1{font-size:clamp(44px,13vw,64px)}
+  .why{grid-template-columns:1fr}
+  .map{top:auto;bottom:14px;left:50%;right:auto;transform:translateX(-50%);flex-direction:row;gap:2px;padding:4px;border-radius:999px;background:rgba(12,12,12,.85);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
+  .map button{padding:8px 11px;border-radius:999px;font-size:9.5px;letter-spacing:.12em}
+  .map button::after{display:none}
+  .map .num{display:none}
+  .map .lbl{opacity:1;transform:none}
+  .map button[aria-current="true"]{background:#f3f3f3;color:#050505}
+  footer{padding-bottom:90px}
+}
+@media(max-width:420px){.stats{grid-template-columns:1fr}.stat+.stat{padding-left:0;border-left:0;border-top:1px solid var(--line)}.sources,.pairs{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .jjb.jjb-ready .jjb-d{stroke-dasharray:none!important;stroke-dashoffset:0!important}
@@ -438,227 +241,125 @@ footer svg.logo{height:16px;width:auto}
   <button class="skip" id="skip">Skip intro →</button>
 </div>
 
+<canvas id="lib" aria-label="A circular library of documents feeding a dotted sphere: the national corpus"></canvas>
+<div class="shade"></div>
+<div class="corelabel" id="coreLabel">The core · <b>2.37 B</b> tokens</div>
+<div class="tip" id="tip" role="status"></div>
+
 <header class="top">
-  <div class="brandmark">
-    <svg viewBox="0 0 999 190" aria-label="ANIA"><path fill="#f3f3f3" d="M739,188 L795,189 L865,53 L870,51 L942,189 L998,189 L900,0 L837,0Z M620,0 L620,189 L670,189 L670,0Z M321,0 L321,189 L370,189 L371,71 L374,71 L492,189 L545,189 L545,0 L496,0 L495,119 L493,119 L374,0Z M0,188 L56,189 L126,53 L131,51 L202,188 L259,189 L161,0 L97,1Z"/></svg>
-    <span class="stamp"><span class="dot"></span>Last update Oct 20, 4:33 PM · waiting for the next one</span>
-  </div>
-  <nav class="tabs" role="tablist" aria-label="Sections">
-    <button role="tab" data-v="home">Home</button>
-    <button role="tab" data-v="live">Live</button>
-    <button role="tab" data-v="blueprint">Corpus Blueprint</button>
-    <button role="tab" data-v="nawat">Nawat</button>
-    <button role="tab" data-v="network">Network</button>
-    <button role="tab" data-v="sources">Sources</button>
-  </nav>
+  <a class="brand" href="#core" aria-label="LatamGPT-SV · ANIA">
+    <svg viewBox="0 0 999 190" aria-hidden="true"><path fill="#f3f3f3" id="brandAnia"/></svg><i></i><span>LatamGPT<em>-SV</em></span>
+  </a>
+  <span class="stamp"><span class="dot"></span>Last update Oct 20, 4:33 PM · waiting for the next one</span>
 </header>
 
+<nav class="map" id="map" aria-label="Library map">
+  <button data-to="core"><span class="lbl">Core</span><span class="num">00</span></button>
+  <button data-to="live"><span class="lbl">Live</span><span class="num">01</span></button>
+  <button data-to="blueprint"><span class="lbl">Blueprint</span><span class="num">02</span></button>
+  <button data-to="nawat"><span class="lbl">Nawat</span><span class="num">03</span></button>
+  <button data-to="network"><span class="lbl">Network</span><span class="num">04</span></button>
+  <button data-to="sources"><span class="lbl">Sources</span><span class="num">05</span></button>
+</nav>
+
 <main>
-<!-- ═════════ HOME ═════════ -->
-<div class="view" id="v-home">
-  <section class="hero stage">
-    <div class="rails"><i></i><b></b></div>
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">01 / National corpus</p>
-        <h1>LatamGPT<span>-SV</span></h1>
-        <p class="lede">El Salvador's contribution to a language model made in Latin America, for Latin America.</p>
-        <div class="cta">
-          <button class="btn solid" data-go="live">See the corpus live <span class="arr">→</span></button>
-          <button class="btn" data-go="blueprint">How it is built</button>
-        </div>
+  <section class="ch" id="core" data-shelf="-1">
+    <div class="panel reveal">
+      <p class="eyebrow">National corpus · El Salvador</p>
+      <h1>LatamGPT<span>-SV</span></h1>
+      <p class="lede">El Salvador's contribution to a language model made in Latin America, for Latin America.</p>
+      <p class="hint">A library feeding a core. <b>Every light is a document</b> reaching the corpus. Touch a book.</p>
+      <div class="stats">
+        <div class="stat"><div class="n" data-count="63014">0</div><div class="l">documents downloaded</div></div>
+        <div class="stat"><div class="n" data-count="2.37" data-dec="2" data-suf=" B">0</div><div class="l">tokens recorded</div></div>
+        <div class="stat"><div class="n" data-count="360">0</div><div class="l">institutions on the portal</div></div>
       </div>
-      <div class="hero-map">
-        <canvas id="homeMap"></canvas>
-        <span class="map-tag" style="right:4%;top:8%">13.7° N · 89.2° W</span>
-        <span class="map-tag" style="left:6%;bottom:10%">Every light, a document</span>
+      <div class="why">
+        <div><h3>A stronger national presence in AI</h3><p>Data that reflects our language, institutions, events, culture and national context.</p></div>
+        <div><h3>Models that understand the country</h3><p>A broad Salvadoran corpus secures our place in regional initiatives such as LatamGPT.</p></div>
+        <div><h3>One file, one hash</h3><p>Every file is stored once by its SHA-256 hash. Our figures are counted from those files.</p></div>
+        <div><h3>Open to contributors</h3><p>Institutions, media, universities and academies can contribute, under agreed terms.</p></div>
       </div>
+      <a class="btn solid" href="#live">Enter the library <span class="arr">↓</span></a>
     </div>
   </section>
 
-  <section class="wrap">
-    <div class="stats reveal">
-      <div class="stat"><div class="n" data-count="63014">0</div><div class="l">documents downloaded</div></div>
-      <div class="stat"><div class="n" data-count="2.37" data-dec="2" data-suf=" B">0</div><div class="l">tokens recorded</div></div>
-      <div class="stat"><div class="n" data-count="360">0</div><div class="l">institutions with documents on the portal</div></div>
-    </div>
-  </section>
-
-  <section class="block wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">02 / An opportunity for El Salvador</p>
-      <h2>Data that reflects our language,<br>institutions and culture.</h2>
-    </div>
-    <div class="why reveal">
-      <article><span class="k">01 — AN OPPORTUNITY</span><h3>A stronger national presence in AI</h3><p>LatamGPT-SV strengthens El Salvador's presence in artificial intelligence with data that reflects our language, institutions, events, culture and national context.</p></article>
-      <article><span class="k">02 — WHY IT MATTERS</span><h3>Models that understand the country</h3><p>A broad, high-quality Salvadoran corpus makes it possible to develop models that understand the country better and to secure its presence in regional initiatives such as LatamGPT.</p></article>
-      <article><span class="k">03 — HOW WE KNOW IT IS REAL</span><h3>One file, one hash</h3><p>Every file is stored once, identified by its SHA-256 hash. Figures from our own downloads are counted from those files; figures reported by partner sources are labeled as such.</p></article>
-      <article><span class="k">04 — WHO CAN JOIN</span><h3>Open to contributors</h3><p>Institutions, media, universities and academies can contribute content, under terms of use agreed beforehand and respecting applicable rights.</p></article>
-    </div>
-  </section>
-</div>
-
-<!-- ═════════ LIVE ═════════ -->
-<div class="view" id="v-live">
-  <section class="block wrap live-head" style="padding-bottom:40px">
-    <p class="eyebrow">02 / Live</p>
-    <h1 style="margin-top:24px">How El Salvador is building its national corpus.</h1>
-    <p class="lede" style="margin-top:22px">Public information and institutional partnerships, turned into an auditable corpus. Figures from our own downloads are counted from the stored files.</p>
-    <div class="brief">
-      <div><p class="k">Current stage</p><p class="v">Pilot download complete; labeling and text extraction under way</p><p class="s">Running now: Access, Download, Extract, Clean, Select, Pilot corpus</p></div>
-      <div><p class="k">This week</p><p class="v" style="color:var(--dim);font-weight:400">No tasks closed in the last 7 days.</p></div>
-      <div><p class="k">Next milestone</p><p class="v">Extract text and measure tokens for the downloaded documents</p><p class="s">Pilot download: 63,014 of 94,557 documents (66.6 %) · full portal: 19.4 %</p></div>
-      <div><p class="k">Risks &amp; blockers</p><dl><dt>Compute</dt><dd>Rules label a document in milliseconds; the model is not needed for classification</dd><dt>OCR</dt><dd>About 7% of PDFs are scanned and need OCR</dd><dt>Access</dt><dd>Partner agreements are not signed yet</dd><dt>Storage</dt><dd>The full portal needs about 700 GB</dd></dl></div>
-    </div>
-
-    <div class="funnel reveal">
-      <div class="funnel-top">
-        <p class="eyebrow">Pipeline · where every document stands today</p>
-        <div class="legend"><span><i></i>Processed</span><span><i class="o"></i>Pending in the pilot</span><span><i class="f"></i>Not requested yet</span></div>
+  <section class="ch" id="live" data-shelf="0">
+    <div class="panel reveal">
+      <p class="eyebrow">01 / Live</p>
+      <h2>How El Salvador is building its national corpus</h2>
+      <p class="lede">Pilot download complete; labeling and text extraction under way.</p>
+      <div class="meter">
+        <div class="row"><b>63,014 <span style="font-size:.5em;color:var(--mute);letter-spacing:0">/ 94,557</span></b><span>Pilot download · 66.6 %</span></div>
+        <div class="bar"><i data-w="66.6"></i></div>
+        <p class="note">Full portal: 19.4 % of 324,031 documents. Next: extract text and measure tokens for the downloaded documents.</p>
       </div>
-      <div class="funnel-scroll"><div class="funnel-inner" id="funnel"><canvas id="funnelCv"></canvas></div></div>
-      <p class="funnel-note">Each dot is about <b>1,000 documents</b> of the 324,031 on the portal. The pilot covers <b>94,557</b> of them; the rest is not requested yet. Stages run side by side, so a later stage can hold more than an earlier one. Tokens ≈ characters ÷ 4.</p>
-    </div>
-  </section>
-
-  <section class="block wrap" style="padding-top:40px">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Corpus accumulation</p>
-      <h2>Open a folder to see where<br>each number came from.</h2>
-    </div>
-    <div class="folders reveal" id="folders"></div>
-  </section>
-
-  <section class="block wrap" style="padding-top:20px">
-    <div class="sec-head reveal"><p class="eyebrow">What the corpus is made of</p></div>
-    <div class="comp reveal">
-      <div class="card">
-        <h4><span>By source · tokens</span><span>Total</span></h4>
-        <p class="big-total">2.37 B</p>
-        <div class="stack"><div class="a" style="flex:15.5">15.5%</div><div class="b" style="flex:84.5">84.5%</div></div>
-        <div class="kv">
-          <div><span>Transparency portal</span><b>366 M · 15.5%</b></div>
-          <div><span>Legal corpus</span><b>2.00 B · 84.5%</b></div>
-        </div>
+      <p class="label">Pipeline · where every document stands</p>
+      <div class="lineup" id="stages"></div>
+      <div class="meter">
+        <div class="row"><b>2.37 B</b><span>tokens · by source</span></div>
+        <div class="bar"><i data-w="15.5"></i><i class="b2" data-w="84.5"></i></div>
+        <div class="legend"><span><b>Transparency portal</b> 366 M · 15.5 %</span><span><b>Legal corpus</b> 2.00 B · 84.5 %</span></div>
       </div>
-      <div class="card">
-        <h4><span>Transparency portal by institution</span><span>declared documents</span></h4>
-        <div class="inst" id="instList"></div>
-        <p style="margin-top:18px;font:500 10.5px var(--mono);letter-spacing:.12em;color:var(--mute)">TOTAL · 324,031</p>
-      </div>
+      <p class="note">Open risks: about 7 % of PDFs are scans that need OCR · partner agreements are not signed yet · the full portal needs about 700 GB.</p>
     </div>
   </section>
-</div>
 
-<!-- ═════════ BLUEPRINT ═════════ -->
-<div class="view" id="v-blueprint">
-  <section class="block wrap stage">
-    <div class="sec-head">
-      <p class="eyebrow">03 / Corpus blueprint</p>
-      <h2>How to build your<br>national corpus</h2>
+  <section class="ch" id="blueprint" data-shelf="1">
+    <div class="panel reveal">
+      <p class="eyebrow">02 / Corpus blueprint</p>
+      <h2>How to build your national corpus</h2>
       <p class="lede">The same seven steps work for any country.</p>
-    </div>
-    <div class="bp">
-      <div class="shelf-wrap" id="shelfWrap"><div class="shelfunit" id="unit"></div><div class="shelf-glow"></div></div>
-      <div class="steps" id="steps"></div>
-    </div>
-  </section>
-</div>
-
-<!-- ═════════ NAWAT ═════════ -->
-<div class="view" id="v-nawat">
-  <section class="nw-hero stage">
-    <div class="rails"><i></i><b></b></div>
-    <div class="wrap nw-grid">
-      <div>
-        <p class="eyebrow">04 / Nawat</p>
-        <h1>Roots that<br>speak</h1>
-        <p class="lede">We are teaching a small open model to read, write and translate Nawat, a language of the Salvadoran people.</p>
-        <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px">
-          <a class="btn solid" href="#nw-translate">See it translate <span class="arr">→</span></a>
-          <a class="btn" href="#nw-voice">From voice to text</a>
-        </div>
-      </div>
-      <svg class="maize" id="maize" viewBox="0 0 640 600" aria-label="Nawat words as the roots of a corn plant feeding the E2B model"></svg>
+      <div class="lineup" id="steps"></div>
     </div>
   </section>
 
-  <section class="block wrap" id="nw-translate">
-    <div class="sec-head reveal">
-      <p class="eyebrow">The corpus</p>
-      <h2>Every text is a root</h2>
-      <p class="lede">We gather the written Nawat that exists and arrange it into sentence pairs: one in Spanish, one in Nawat. The model learns from those roots.</p>
-    </div>
-    <div class="flow reveal">
-      <div class="srcs" id="srcs">
-        <div class="src"><b>Scripture</b><span>translated verses</span></div>
-        <div class="src"><b>Dictionaries</b><span>words and meanings</span></div>
-        <div class="src"><b>Textbooks</b><span>school lessons</span></div>
-        <div class="src"><b>Grammars</b><span>how the language works</span></div>
-        <div class="src"><b>Open projects</b><span>community sentences</span></div>
-      </div>
-      <div class="core"><div class="in"><div><b>E2B</b><small>small and open</small></div></div></div>
+  <section class="ch" id="nawat" data-shelf="2">
+    <div class="panel reveal">
+      <p class="eyebrow">03 / Nawat</p>
+      <h2>Roots that <span>speak</span></h2>
+      <p class="lede">We are teaching a small open model to read, write and translate Nawat, a language of the Salvadoran people.</p>
+      <p class="label">Every text is a root</p>
+      <div class="lineup" id="roots"></div>
       <div class="pairs">
-        <div class="pair"><p class="dir">NAWAT → SPANISH</p><div class="ex"><span>takat</span><i>→</i><span class="typed" data-t="hombre"></span></div><p class="gl">man</p></div>
-        <div class="pair"><p class="dir">SPANISH → NAWAT</p><div class="ex"><span>casa</span><i>→</i><span class="typed" data-t="kal"></span></div><p class="gl">house</p></div>
+        <div class="pair"><small>Nawat → Spanish</small><p>takat <span>→</span> hombre</p></div>
+        <div class="pair"><small>Spanish → Nawat</small><p>casa <span>→</span> kal</p></div>
       </div>
+      <p class="label">From voice to text</p>
+      <div class="voice">
+        <div><small>Heard</small><p>yektiutak kujkunpawan</p></div>
+        <div><small>Checked against the dictionary</small><p>yek tiutak kujkunpawan</p></div>
+        <div><small>May mean · medium confidence</small><p>Buenas tardes <em>· Good afternoon</em></p></div>
+      </div>
+      <p class="note">Lab model: not released. The examples are real model outputs.</p>
     </div>
   </section>
 
-  <section class="block wrap" id="nw-voice" style="padding-top:20px">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Voice</p>
-      <h2>From voice to text</h2>
-      <p class="lede">A phonetic model trained on Nawat writes down what it hears. Then a language model checks each word against the corpus dictionary and puts it in order.</p>
-    </div>
-    <div class="voice reveal">
-      <div class="vsteps" id="vsteps">
-        <div class="vs"><span class="k">01</span><h4>What the phonetic model heard</h4><p class="sub">voice turned into letters, as is</p><div class="wave" id="wave"></div><p class="heard">yektiutak kujkunpawan</p></div>
-        <div class="vs"><span class="k">02</span><h4>Checked against the dictionary</h4><p class="sub">each word, compared with the words in the corpus</p>
-          <div class="cands">
-            <div class="cand"><span class="chip src">yektiutak</span><span class="chip pick" data-p>yek tiutak</span><span class="chip">yektiak</span><span class="chip">tiutak</span></div>
-            <div class="cand"><span class="chip src">kujkunpawan</span><span class="chip">ikujkunpawan</span><span class="chip">mukunpawan</span><span style="color:var(--mute)">→</span><span class="chip pick" data-p>kujkunpawan</span></div>
-          </div></div>
-        <div class="vs"><span class="k">03</span><h4>Text in order</h4><p class="sub">what changed is marked</p><p class="ordered"><mark>yek tiutak</mark> kujkunpawan</p></div>
-        <div class="vs"><span class="k">04</span><h4>What it may mean</h4><p class="sub">a suggestion from the model, not yet reviewed by speakers</p><p class="mean">Buenas tardes.</p><span class="conf">Medium confidence</span><p class="sub">In English: Good afternoon.</p></div>
+  <section class="ch" id="network" data-shelf="3">
+    <div class="panel reveal">
+      <p class="eyebrow">04 / Network</p>
+      <h2>Who feeds the corpus</h2>
+      <p class="lede">Two sources today, and empty shelves for the ones that join next.</p>
+      <div class="sources">
+        <div class="src" data-book="3,0"><b>366 M</b><span>Transparency portal</span><small>Open · government portal<br>In progress · measured</small></div>
+        <div class="src" data-book="3,1"><b>2.00 B</b><span>Legal corpus</span><small>Loaded<br>Reported by the source</small></div>
+        <div class="src open"><b>Open shelf</b><small>Institutions · media</small></div>
+        <div class="src open"><b>Open shelf</b><small>Universities · academies</small></div>
       </div>
-      <div class="vctl">
-        <div class="bt"><button id="vPrev" aria-label="Previous step">←</button><button id="vPlay">Pause</button><button id="vNext" aria-label="Next step">→</button></div>
-        <p>Lab model: it is not released. The examples are real model outputs; long answers are trimmed.</p>
-      </div>
+      <p class="note">Contributions come in under terms of use agreed beforehand, respecting applicable rights.</p>
     </div>
   </section>
 
-</div>
-
-<!-- ═════════ NETWORK ═════════ -->
-<div class="view" id="v-network">
-  <section class="block wrap stage">
-    <div class="sec-head"><p class="eyebrow">05 / Network</p><h2>Who feeds the corpus</h2><p class="lede">Contributing data today, and room for more sources to join. Circle size = tokens (log scale).</p></div>
-    <svg class="net" viewBox="0 0 1000 520" id="net"></svg>
+  <section class="ch" id="sources" data-shelf="4">
+    <div class="panel reveal">
+      <p class="eyebrow">05 / Sources</p>
+      <h2>Sources explorer</h2>
+      <p class="lede">The ten institutions with the most documents declared on the transparency portal.</p>
+      <div class="lineup inst" id="inst"></div>
+      <p class="note">360 institutions declare 324,031 documents in total. The full explorer connects to the corpus service and opens in a later pass.</p>
+    </div>
   </section>
-</div>
-
-<!-- ═════════ SOURCES ═════════ -->
-<div class="view" id="v-sources">
-  <section class="block wrap">
-    <div class="sec-head"><p class="eyebrow">06 / Sources</p><h2>Sources explorer</h2><p class="lede">The live explorer and graph connect to the corpus service and will keep their current behaviour; this pass only restyles them.</p></div>
-    <div class="placeholder">Sources explorer · styled in the next pass</div>
-  </section>
-</div>
 </main>
-
-<div class="fo" id="fo" role="dialog" aria-modal="true" aria-labelledby="foTitle">
-  <div class="fo-box">
-    <div class="fo-head"><div><h3 id="foTitle"></h3><p id="foSrc"></p></div><button class="fo-x" id="foX" aria-label="Close">×</button></div>
-    <div class="fo-stage">
-      <div class="fo-sheets" id="foSheets"></div>
-      <div class="fo-folder"><div class="back"></div><div class="front"><span class="fv" id="foV"></span><span class="fn" id="foNote"></span></div></div>
-    </div>
-  </div>
-</div>
-<canvas id="pageFx"></canvas>
-<canvas id="glitch" aria-hidden="true"></canvas>
 
 <footer>
   <div class="wrap">
@@ -695,343 +396,183 @@ const fmt=n=>n.toLocaleString('en-US');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ease=t=>1-Math.pow(1-t,3);
 
-/* ───────── glow sprite ───────── */
-function sprite(r,inner){const c=document.createElement('canvas');c.width=c.height=r*2;const g=c.getContext('2d');const gr=g.createRadialGradient(r,r,0,r,r,r);
-  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(inner,'rgba(255,255,255,.55)');gr.addColorStop(.45,'rgba(255,255,255,.12)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,r*2,r*2);return c}
-const GLOW=sprite(32,.06);
 
-/* ───────── El Salvador light map (intro + home) ───────── */
-function inPoly(x,y,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[xi,yi]=poly[i],[xj,yj]=poly[j];if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
-const ASPECT=0.5466;
-const DOTS=(()=>{const pts=[];const step=0.0112;for(let y=0;y<ASPECT;y+=step*0.86)for(let x=0;x<1;x+=step){const jx=x+(Math.random()-.5)*step*.7,jy=y+(Math.random()-.5)*step*.7;if(SV.some(p=>inPoly(jx,jy,p)))pts.push({x:jx,y:jy,s:Math.random(),tw:Math.random()*6.28})}return pts})();
-
-function MapLights(cv,opt){
-  const ctx=cv.getContext('2d');let W,H,dpr;const o=Object.assign({tilt:.95,scale:.8,cy:.5,lightDur:2600,start:performance.now(),yaw:0,idle:false},opt);
-  let mx=0,my=0,tmx=0,tmy=0,running=false,raf;
-  function size(){dpr=Math.min(devicePixelRatio||1,2);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-  // each dot gets a light-up time: west→east sweep + noise, like the video
-  DOTS.forEach(d=>{d.t0=(d.x*.75+d.s*.35)});
-  function proj(x,y,z,S,tilt,yaw){ // ground plane x,y (0..1), z = height
-    let X=(x-.5)*S,Y=(y-ASPECT/2)*S;const cy=Math.cos(yaw),sy=Math.sin(yaw);const X2=X*cy-Y*sy,Y2=X*sy+Y*cy;
-    const f=S*1.6;const zc=Y2*Math.sin(tilt)+f;const sx=W/2+X2*f/zc;const syy=H*o.cy+(Y2*Math.cos(tilt)-z)*f/zc;return[sx,syy]}
-  function outline(S,tilt,yaw,z){ctx.beginPath();SV.forEach(p=>{p.forEach(([x,y],i)=>{const[a,b]=proj(x,y,z,S,tilt,yaw);i?ctx.lineTo(a,b):ctx.moveTo(a,b)});ctx.closePath()})}
-  function frame(now){
-    if(!running)return;raf=requestAnimationFrame(frame);
-    mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
-    const t=(now-o.start)/1000;const S=Math.min(W*o.scale,H*1.9);const tilt=o.tilt+my*.08;const yaw=o.yaw+mx*.12+(o.idle?Math.sin(t*.15)*.04:0);
-    ctx.clearRect(0,0,W,H);
-    // pool of light on the floor
-    const[px,py]=proj(.5,ASPECT/2,0,S,tilt,yaw);const prog=o.idle?1:clamp((now-o.start)/o.lightDur,0,1);
-    const g=ctx.createRadialGradient(px,py+S*.06,0,px,py+S*.06,S*.7);g.addColorStop(0,`rgba(255,255,255,${o.idle?.05:.06+.08*prog})`);g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-    // slab sides
-    const th=S*.022;for(let k=8;k>=1;k--){outline(S,tilt,yaw,-th*k/8);ctx.fillStyle=`rgb(${14+k},${14+k},${14+k})`;ctx.fill()}
-    outline(S,tilt,yaw,0);const tg=ctx.createLinearGradient(0,py-S*.3,0,py+S*.3);tg.addColorStop(0,'#1d1d1d');tg.addColorStop(1,'#101010');ctx.fillStyle=tg;ctx.fill();
-    ctx.strokeStyle=`rgba(255,255,255,${.08+.25*prog})`;ctx.lineWidth=1;ctx.stroke();
-    // dots
-    ctx.globalCompositeOperation='lighter';
-    const r0=Math.max(1,S/520);
-    for(const d of DOTS){
-      let b=o.idle?1:clamp((prog*1.25-d.t0*.95)*5,0,1);
-      if(b<=0){ // unlit: faint grey speck
-        const[a,c]=proj(d.x,d.y,0,S,tilt,yaw);ctx.fillStyle='rgba(255,255,255,.07)';ctx.fillRect(a-r0*.5,c-r0*.5,r0,r0);continue}
-      const flick=.72+.28*Math.sin(t*2+d.tw);const pop=b<1?1+(1-b)*1.5:1;const z=b<1?(1-b)*S*.02:0;
-      const[a,c]=proj(d.x,d.y,z,S,tilt,yaw);const a1=b*flick;
-      const gs=r0*5*pop;ctx.globalAlpha=a1*.3;ctx.drawImage(GLOW,a-gs,c-gs,gs*2,gs*2);
-      ctx.globalAlpha=a1;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(a,c,r0*.9,0,6.283);ctx.fill();
-    }
-    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
-  }
-  function start(){if(running)return;running=true;size();raf=requestAnimationFrame(frame)}
-  function stop(){running=false;cancelAnimationFrame(raf)}
-  addEventListener('resize',()=>running&&size());
-  cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();tmx=(e.clientX-r.left)/r.width-.5;tmy=(e.clientY-r.top)/r.height-.5});
-  cv.addEventListener('pointerleave',()=>{tmx=tmy=0});
-  return{start,stop,o};
-}
-
-/* ───────── router ───────── */
-const views=['home','live','blueprint','nawat','network','sources'];
-const hooks={};
-let curView=null;
-function show(v){if(!views.includes(v))v='home';curView=v;
-  $$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
-  $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
-  Object.entries(hooks).forEach(([k,h])=>k===v?h.on&&h.on():h.off&&h.off());
-  scrollTo({top:0,behavior:'instant'});requestAnimationFrame(observeReveals);
-}
-$$('.tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.v});
-$$('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
-addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(views.includes(v))go(v)});
-
-/* reveal on scroll */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.dispatchEvent(new Event('revealed'))}}),{threshold:.18});
-function observeReveals(){$$('.view.on .reveal:not(.in)').forEach(e=>io.observe(e))}
-
-/* count-up */
-function countUp(el){const to=+el.dataset.count,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';const t0=performance.now(),D=1600;
-  (function f(n){const p=ease(clamp((n-t0)/D,0,1));const v=to*p;el.textContent=(dec?v.toFixed(dec):fmt(Math.round(v)))+suf;if(p<1)requestAnimationFrame(f)})(t0)}
-$('.stats').addEventListener('revealed',()=>$$('[data-count]').forEach(countUp));
-
-/* ═════════ HOME ═════════ */
-const homeMap=MapLights($('#homeMap'),{idle:true,tilt:1.0,scale:.8,cy:.52,yaw:-.12});
-hooks.home={on:()=>homeMap.start(),off:()=>homeMap.stop()};
-
-/* ═════════ LIVE: funnel ═════════ */
-const PILOT=94557;
+/* ═════════ CONTENT ═════════ */
 const STAGES=[
-  {n:'Discovery',v:324031,big:'324,031',unit:'documents on the portal',st:'done',rate:'Census',rk:'complete'},
-  {n:'Access',v:94557,big:'2 of 5',unit:'sources with access · 94,557 docs in the pilot',st:'in progress',rate:'29.2%',rk:'of portal'},
-  {n:'Download',v:63014,big:'63,014',unit:'documents stored',st:'in progress',rate:'66.6%',rk:'of pilot'},
-  {n:'Extract',v:52722,big:'52,722',unit:'documents measured',st:'in progress',rate:'55.8%',rk:'of pilot'},
-  {n:'Clean',v:63014,big:'63,014',unit:'documents labeled',st:'in progress',rate:'66.6%',rk:'of pilot'},
-  {n:'Select',v:62509,big:'62,509',unit:'documents selected',st:'in progress',rate:'66.1%',rk:'of pilot'},
-  {n:'Pilot corpus',v:52722,big:'366 M',unit:'tokens in the bucket, from the measured documents',st:'in progress',rate:'≈6,933',rk:'tokens / doc'}
-];
-/* Dot ledger: one dot ≈ 1,000 portal documents. Nothing moves between stages —
-   it lights once to show where things stand, and only the pending edge breathes. */
-const Funnel=(function(){
-  const host=$('#funnel'),cv=$('#funnelCv'),ctx=cv.getContext('2d');let W,H,dpr,cols=[],running=false,raf,hot=-1,t0=0,played=false;
-  const GX=12,GY=27,TOTAL=GX*GY;
-  const order=[...Array(TOTAL).keys()].map(i=>({i,r:Math.floor(i/GX),c:i%GX})).sort((a,b)=>(Math.abs(a.r-13)*100+Math.abs(a.c-5.5))-(Math.abs(b.r-13)*100+Math.abs(b.c-5.5)));
-  STAGES.forEach((s,i)=>{s.lit=Math.round(s.v/1000);s.pend=i===0?0:i===1?0:Math.max(0,Math.round(PILOT/1000)-s.lit);
-    const d=document.createElement('div');d.className='fcol';d.innerHTML=
-    `<div class="hd"><span class="pill ${s.st==='done'?'done':''}">${s.st}</span><span class="nm"><b>0${i+1}</b>${s.n}</span></div><div class="ft"><span class="big">${s.big}</span><span class="unit">${s.unit}</span><span class="rate">${s.rate} <em>${s.rk}</em></span></div>`;
-    d.onmouseenter=()=>{hot=i;d.classList.add('hot')};d.onmouseleave=()=>{hot=-1;d.classList.remove('hot')};host.appendChild(d);cols.push(d)});
-  function size(){dpr=Math.min(devicePixelRatio||1,2);W=host.clientWidth;H=host.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    const cw=W/STAGES.length;cols.forEach((c,i)=>{c.style.left=i*cw+'px';c.style.width=cw+'px'})}
-  function frame(now){if(!running)return;raf=requestAnimationFrame(frame);
-    const t=(now-t0)/1000;ctx.clearRect(0,0,W,H);const cw=W/STAGES.length;
-    const top=96,bot=H-132,p=Math.min((cw-34)/GX,(bot-top)/GY),gw=p*(GX-1),gh=p*(GY-1),y0=top+((bot-top)-gh)/2;
-    // faint centre axis tying the stages together
-    ctx.strokeStyle='rgba(255,255,255,.06)';ctx.setLineDash([2,6]);ctx.beginPath();ctx.moveTo(0,y0+gh/2);ctx.lineTo(W,y0+gh/2);ctx.stroke();ctx.setLineDash([]);
-    STAGES.forEach((s,si)=>{const x0=si*cw+(cw-gw)/2;const st=played?99:(t-si*.28)/1.1;const boost=si===hot?1:0;
-      if(si===hot){const g=ctx.createRadialGradient(x0+gw/2,y0+gh/2,0,x0+gw/2,y0+gh/2,gh*.7);g.addColorStop(0,'rgba(255,255,255,.07)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(si*cw,0,cw,H)}
-      for(let k=0;k<TOTAL;k++){const {r,c}=order[k];const x=x0+c*p,y=y0+r*p;
-        const appear=clamp(st*TOTAL*1.15-k,0,1);
-        if(k<s.lit){ if(appear<=0){ctx.fillStyle='rgba(255,255,255,.07)';ctx.fillRect(x-.5,y-.5,1,1);continue}
-          ctx.globalCompositeOperation='lighter';ctx.globalAlpha=appear*(.16+boost*.12);ctx.drawImage(GLOW,x-p*.9,y-p*.9,p*1.8,p*1.8);
-          ctx.globalAlpha=appear;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,p*.24+(1-appear)*p*.3,0,6.283);ctx.fill();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1}
-        else if(k<s.lit+s.pend){ // pending in the pilot: hollow; the edge nearest the processed core breathes gently
-          const edge=k-s.lit<GX*2;const br=edge&&s.st!=='done'?.5+.3*Math.sin(t*1.6+c*.5):.38;
-          ctx.globalAlpha=clamp(st*1.5-.3,0,1)*(br+boost*.2);ctx.strokeStyle='#cfcfcf';ctx.lineWidth=.9;ctx.beginPath();ctx.arc(x,y,p*.24,0,6.283);ctx.stroke();ctx.globalAlpha=1}
-        else{ctx.fillStyle=`rgba(255,255,255,${.07+boost*.05})`;ctx.fillRect(x-.6,y-.6,1.2,1.2)}
-      }
-    });
-    if(!played&&t>STAGES.length*.28+1.4)played=true;
-  }
-  return{start(){if(running)return;running=true;size();t0=performance.now();raf=requestAnimationFrame(frame)},stop(){running=false;cancelAnimationFrame(raf)},size};
-})();
-addEventListener('resize',()=>{if($('#v-live').classList.contains('on'))Funnel.size()});
-
-/* ═════════ LIVE: folders ═════════ */
-const INST=[['Instituto Salvadoreño del Seguro Social',19816],['Ministerio de Salud',19292],['Presidencia de la República',13819],['Centro Nacional de Registros',12484],['Defensoría del Consumidor',9306],['Fondo Social para la Vivienda',7675],['Ministerio de Medio Ambiente y Recursos Naturales',7567],['Tribunal de Ética Gubernamental',6469],['Ministerio de Obras Públicas y de Transporte',6450],['Autoridad Salvadoreña del Agua',6259]];
-const DL=[['Instituto Salvadoreño del Seguro Social',320,19816],['Ministerio de Salud',296,19292],['Presidencia de la República',13730,13819],['Centro Nacional de Registros',329,12484],['Defensoría del Consumidor',334,9306],['Fondo Social para la Vivienda',292,7675],['Ministerio de Medio Ambiente y Recursos Naturales',344,7567],['Tribunal de Ética Gubernamental',307,6469],['Ministerio de Obras Públicas y de Transporte',248,6450],['Autoridad Salvadoreña del Agua',244,6259],['Ministerio de Educación, Ciencia y Tecnología',314,6203],['Administración Nacional de Acueductos y Alcantarillados',344,6083],['Superintendencia General de Telecomunicaciones',315,5075],['Ministerio de Agricultura y Ganadería',322,5002],['Dirección Nacional de Medicamentos',270,4937]];
-const FOLDERS=[
- {k:'urls',v:'324,031',l:'documents published on the portal',t:'Where from',title:'Documents published on the portal',src:"Source: the portal's own document census",
-  note:'Declared by 360 institutions: 324,031 documents in total.',sheets:INST.map(([n,c])=>({n,v:fmt(c),s:'declared',w:c/INST[0][1]}))},
- {k:'docs',v:'63,014',l:'documents downloaded',t:'Where from',title:'Documents downloaded',src:'Source: stored files, one record per document',
-  note:'63,014 of 324,031 declared documents (19.45 %). Each file is counted once, even if the portal lists it twice. The pilot covers 94,557 documents of the portal; the rest is not requested yet.',
-  sheets:DL.map(([n,a,b])=>({n,v:fmt(a),s:'of '+fmt(b),w:a/b}))},
- {k:'gb',v:'140.3 GB',l:'raw data stored',t:'What is in it',title:'Raw data stored',src:'Source: size of each original stored by hash',
-  note:'Originals are stored once per SHA-256 hash, so duplicates add nothing.',sheets:[{n:'Average file',v:'2.2 MB',s:'per original',wide:1},{n:'Scanned PDFs',v:'14.4 %',s:'need OCR',w:.144,wide:1}]},
- {k:'tok',v:'366 M',l:'tokens in portal documents',t:'Where from',title:'Tokens by source',src:'Source: count over the stored text. Tokens = characters ÷ 4 (approximate).',
-  note:'Portal average: 6,933 tokens per document (measured on 52,722 documents). The portal figure is measured on the downloaded documents; figures from other sources are reported by each source.',
-  sheets:[{n:'Transparency portal',v:'366 M',s:'15% · measured',w:.15,wide:1},{n:'Legal corpus',v:'2.00 B',s:'85% · reported',w:.85,wide:1}]},
- {k:'inst',v:'2',l:'sources feeding the corpus',t:'Who',title:'Sources feeding the corpus',src:'Sources, access and license as recorded',
-  note:'More sources can join the corpus over time.',sheets:[{n:'Transparency portal',v:'In progress',s:'open · government portal',wide:1},{n:'Legal corpus',v:'Loaded',s:'to be defined · to be defined',wide:1}]}
-];
-const fh=$('#folders');
-FOLDERS.forEach((f,i)=>{const b=document.createElement('button');b.className='folder';b.type='button';b.setAttribute('aria-haspopup','dialog');
-  b.innerHTML=`<div class="back"></div><div class="peek"></div><div class="peek"></div><div class="front"><div class="v">${f.v}</div><div class="l">${f.l}</div><div class="t">${f.t} →</div></div>`;
-  b.onclick=()=>openFolder(f,b);fh.appendChild(b)});
-const fo=$('#fo');let lastFolder=null;
-function openFolder(f,btn){lastFolder=btn;$('#foTitle').textContent=f.title;$('#foSrc').textContent=f.src;$('#foV').textContent=f.v;$('#foNote').textContent=f.note;
-  const sh=$('#foSheets');sh.innerHTML='';
-  f.sheets.forEach((s,i)=>{const d=document.createElement('div');d.className='sheet'+(s.wide?' wide':'');
-    const rr=((i*37)%9-4)*.7;d.style.cssText=`--fx:0px;--fy:320px;--fr:${rr*3}deg;--rr:${rr}deg;--w:${Math.round((s.w||0)*100)}%;transition-delay:${120+i*45}ms`;
-    d.innerHTML=`<span class="sn">${s.n}</span><div><div class="sv">${s.v}</div><div class="ss">${s.s}</div></div>${s.w!=null?'<div class="bar"><i></i></div>':''}`;sh.appendChild(d)});
-  fo.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>fo.classList.add('open')));$('#foX').focus()}
-function closeFolder(){fo.classList.remove('open');setTimeout(()=>{fo.classList.remove('on');lastFolder&&lastFolder.focus()},280)}
-$('#foX').onclick=closeFolder;fo.addEventListener('click',e=>{if(e.target===fo)closeFolder()});addEventListener('keydown',e=>{if(e.key==='Escape'&&fo.classList.contains('on'))closeFolder()});
-
-/* composition list */
-(function(){const rows=[...INST.slice(0,8),['All other institutions',227603]];const max=19816;
-  $('#instList').innerHTML=rows.map(([n,c],i)=>`<div class="r ${i===8?'other':''}"><span class="nm">${n}</span><span class="num">${fmt(c)} · ${(c/324031*100).toFixed(1)}%</span><span class="tr"><i style="--w:${i===8?100:c/max*100}%;transition-delay:${i*60}ms"></i></span></div>`).join('')})();
-
-hooks.live={on:()=>Funnel.start(),off:()=>Funnel.stop()};
-
-/* ═════════ BLUEPRINT: archive shelf ═════════ */
+  ['Discovery','324,031','documents on the portal','Census · complete'],
+  ['Access','2 of 5','sources with access · 94,557 docs in the pilot','29.2 % of portal'],
+  ['Download','63,014','documents stored','66.6 % of pilot'],
+  ['Extract','52,722','documents measured','55.8 % of pilot'],
+  ['Clean','63,014','documents labeled','66.6 % of pilot'],
+  ['Select','62,509','documents selected','66.1 % of pilot'],
+  ['Pilot corpus','366 M','tokens, from the measured documents','≈6,933 tokens / doc']];
 const STEPS=[
- ['Identify public and cultural sources','Start from the official portals, gazettes, universities, libraries, media and academies of the country.'],
- ['Record access, permission, license and provenance','Each source gets an access level, a license and an owner before anything is copied.'],
- ['Download and preserve the originals','Keep the untouched file, identified by its content hash, so nothing is lost or duplicated.'],
- ['Extract and clean the text','Read each file, count pages and tokens, flag scans, drop duplicates and failures.'],
- ['Measure coverage, quality and representation','Count documents, tokens and institutions per source, and show who is missing.'],
- ['Build the pilot corpus','Fix a subset, run it end to end, and review a sample by hand.'],
- ['Prepare evaluation and training','Decide model size and whether to train from scratch or continue a base model.']];
-const Shelf=(function(){
-  const u=$('#unit');let h='<div class="f backp"></div>';
-  // posts
-  [0,546].forEach(x=>{h+=`<div class="post" style="left:${x}px;transform:translateZ(70px)"><i></i><i></i></div>`});
-  // boards at y=0,200,400 (top surfaces)
-  [0,200,400].forEach(y=>{h+=`<div class="board" style="top:${y}px;transform:translateZ(-70px) rotateX(90deg)"></div><div class="board-edge" style="top:${y-5}px"></div>`});
-  // box files: row 1 (top shelf) 4 labeled + blanks, row 2: 3 labeled + blanks
-  const layout=[[-1,0,1,-1,2,3,-1,-1],[ -1,4,-1,5,6,-1,-1,-1]];let boxes=[];
-  layout.forEach((row,r)=>{row.forEach((idx,c)=>{const x=24+c*64,y=r*200+48;const base=`translate3d(${x}px,${y}px,-60px)`;
-    h+=`<div class="boxf ${idx<0?'blank':''}" data-i="${idx}" style="--base:${base};transform:${base}"><i class="sd"></i><i class="tp"></i><i class="fr"><span class="hole"></span><span class="ln"></span><span class="lb">${idx<0?'··':'0'+(idx+1)}</span></i></div>`})});
-  u.innerHTML=h;
-  const list=$('#steps');list.innerHTML=STEPS.map(([t,d],i)=>`<button class="step" data-i="${i}"><span class="no">0${i+1}</span><span class="tt">${t}</span><span class="dd">${d}</span><span class="prog"><i></i></span></button>`).join('');
-  let cur=-1,auto=true,timer,running=false;
-  const fx=$('#pageFx'),fctx=fx.getContext('2d');let pages=[],fraf,fdpr=1;
-  function fsize(){fdpr=Math.min(devicePixelRatio||1,2);fx.width=innerWidth*fdpr;fx.height=innerHeight*fdpr;fctx.setTransform(fdpr,0,0,fdpr,0,0)}
-  function burst(el){const r=el.getBoundingClientRect();for(let i=0;i<70;i++){pages.push({x:r.left+r.width*Math.random(),y:r.top+r.height*(.1+Math.random()*.5),vx:(Math.random()-.25)*3.2,vy:-(1.5+Math.random()*4.5),
-      rot:Math.random()*6.28,vr:(Math.random()-.5)*.2,w:6+Math.random()*9,life:1,delay:i*14,ph:Math.random()*6})}
-    if(!fraf)fraf=requestAnimationFrame(ftick)}
-  let fl=0;function ftick(now){const dt=Math.min(40,now-(fl||now))/16.67;fl=now;fctx.clearRect(0,0,innerWidth,innerHeight);
-    for(let i=pages.length-1;i>=0;i--){const p=pages[i];if(p.delay>0){p.delay-=dt*16.67;continue}
-      p.vy+=.035*dt;p.vx*=.995;p.x+=(p.vx+Math.sin(now/300+p.ph)*.6)*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;p.life-=.0075*dt;if(p.life<=0){pages.splice(i,1);continue}
-      fctx.save();fctx.translate(p.x,p.y);fctx.rotate(p.rot);fctx.globalAlpha=p.life*.35;fctx.drawImage(GLOW,-p.w*1.8,-p.w*1.8,p.w*3.6,p.w*3.6);
-      fctx.globalAlpha=p.life;fctx.fillStyle='#f4f4f4';const sx=Math.abs(Math.cos(now/250+p.ph))*.6+.4;fctx.fillRect(-p.w/2*sx,-p.w*.65,p.w*sx,p.w*1.3);fctx.restore()}
-    if(pages.length){fraf=requestAnimationFrame(ftick)}else{fraf=0;fl=0;fctx.clearRect(0,0,innerWidth,innerHeight)}}
-  addEventListener('resize',fsize);fsize();
-  function select(i,user){if(user){auto=false}cur=i;
-    $$('.boxf',u).forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
-    $$('.step',list).forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('auto',auto&&j===i)});
-    const box=$(`.boxf[data-i="${i}"] .fr`,u);if(!RM)setTimeout(()=>burst(box),380);
-    clearTimeout(timer);if(auto&&running)timer=setTimeout(()=>select((cur+1)%STEPS.length),6000)}
-  list.addEventListener('click',e=>{const s=e.target.closest('.step');if(s)select(+s.dataset.i,true)});
-  u.addEventListener('click',e=>{const b=e.target.closest('.boxf');if(b&&+b.dataset.i>=0)select(+b.dataset.i,true)});
-  const wrap=$('#shelfWrap');wrap.addEventListener('pointermove',e=>{const r=wrap.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    u.style.transform=`${innerWidth<600?'translateX(-14%) scale(.6) ':''}rotateX(${-10-y*6}deg) rotateY(${-24+x*10}deg)`});
-  return{on(){running=true;setTimeout(()=>select(cur<0?0:cur),500)},off(){running=false;clearTimeout(timer);pages=[]}};
-})();
-hooks.blueprint=Shelf;
+  ['Identify public and cultural sources','Official portals, gazettes, universities, libraries, media and academies.'],
+  ['Record access, permission, license and provenance','Each source gets an access level, a license and an owner before anything is copied.'],
+  ['Download and preserve the originals','Keep the untouched file, identified by its content hash.'],
+  ['Extract and clean the text','Count pages and tokens, flag scans, drop duplicates and failures.'],
+  ['Measure coverage, quality and representation','Documents, tokens and institutions per source, and who is missing.'],
+  ['Build the pilot corpus','Fix a subset, run it end to end, review a sample by hand.'],
+  ['Prepare evaluation and training','Model size, and training from scratch or from a base model.']];
+const ROOTS=[['Scripture','translated verses'],['Dictionaries','words and meanings'],['Textbooks','school lessons'],['Grammars','how the language works'],['Open projects','community sentences']];
+const INST=[['Instituto Salvadoreño del Seguro Social',19816],['Ministerio de Salud',19292],['Presidencia de la República',13819],['Centro Nacional de Registros',12484],['Defensoría del Consumidor',9306],['Fondo Social para la Vivienda',7675],['Ministerio de Medio Ambiente y Recursos Naturales',7567],['Tribunal de Ética Gubernamental',6469],['Ministerio de Obras Públicas y de Transporte',6450],['Autoridad Salvadoreña del Agua',6259]];
+const pad=n=>String(n).padStart(2,'0');
+$('#stages').innerHTML=STAGES.map((s,i)=>`<div data-book="0,${i}"><span class="k">${pad(i+1)}</span><span class="t">${s[0]}<small>${s[2]}</small></span><span class="v">${s[1]}<small>${s[3]}</small></span></div>`).join('');
+$('#steps').innerHTML=STEPS.map((s,i)=>`<div data-book="1,${i}"><span class="k">${pad(i+1)}</span><span class="t">${s[0]}<small>${s[1]}</small></span><span class="v"></span></div>`).join('');
+$('#roots').innerHTML=ROOTS.map((s,i)=>`<div data-book="2,${i}"><span class="k">${pad(i+1)}</span><span class="t">${s[0]}</span><span class="v">${s[1]}</span></div>`).join('');
+$('#inst').innerHTML=INST.map((s,i)=>`<div data-book="4,${i}"><span class="k">${pad(i+1)}</span><span class="t">${s[0]}<span class="w"><i style="--w:${(s[1]/INST[0][1]*100).toFixed(1)}%"></i></span></span><span class="v">${fmt(s[1])}</span></div>`).join('');
+$('#brandAnia').setAttribute('d',ANIA_D);
 
-/* ═════════ NAWAT: corn plant fed by word-roots ═════════ */
-const Maize=(function(){
-  const svg=$('#maize');const words=['ne takat','ne kujkunet','ka tapuyawa','yek tiutak','ne kal','ne tepet','má shimajmawi','ne tumat','nawi pual ume','tunal','metzti','at'];
-  const gx=330,gy=372; // ground point under the stalk
-  let h='<defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
-   '<radialGradient id="pool"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>';
-  h+=`<ellipse cx="${gx}" cy="${gy}" rx="280" ry="38" fill="url(#pool)"/>`;
-  h+=`<line x1="20" x2="620" y1="${gy}" y2="${gy}" stroke="rgba(255,255,255,.25)" stroke-dasharray="1 5"/>`;
-  // roots + words (below ground)
-  const pos=[];words.forEach((w,i)=>{const side=i%2?1:-1;const k=Math.floor(i/2);const x=gx+side*(70+((k*53)%150)+k*14),y=gy+42+k*30+(i%3)*6;pos.push([x,y])});
-  pos.forEach(([x,y],i)=>{const d=`M${x} ${y-6} C ${x} ${gy+18}, ${gx+(x-gx)*.25} ${gy+30}, ${gx} ${gy}`;h+=`<path class="root" d="${d}"/><path class="pulse" d="${d}" style="stroke-dashoffset:${-i*40};animation:none"/>`;
-    h+=`<text class="w" x="${x}" y="${y+8}" text-anchor="middle">${words[i]}</text>`});
-  // stalk + leaves
-  h+=`<path d="M${gx} ${gy} C ${gx-4} 300, ${gx+6} 200, ${gx} 70" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none"/>`;
-  const leaves=[[300,-1,150],[262,1,170],[222,-1,140],[180,1,120],[140,-1,96]];
-  leaves.forEach(([y,s,L])=>{h+=`<path d="M${gx} ${y} q ${s*L*.45} ${-L*.45} ${s*L} ${L*.05} q ${-s*L*.45} ${-L*.25} ${-s*L} ${-L*.05}" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.4)" stroke-width="1"/>`});
-  // tassel
-  for(let i=-3;i<=3;i++)h+=`<path d="M${gx} 72 q ${i*6} -20 ${i*12} -34" stroke="rgba(255,255,255,.4)" fill="none"/>`;
-  // cob = the model, made of kernels that light up (echo of the map dots)
-  const cx=gx+22,cy=218;h+=`<g id="cob" transform="rotate(14 ${cx} ${cy})">`;let kid=0;
-  for(let r=0;r<18;r++){const yy=cy-62+r*7.3;const wv=Math.sin((r+1)/19*Math.PI)*17;for(let c=-3;c<=3;c++){const xx=cx+c*wv/3.3;h+=`<circle class="kern" id="k${kid++}" cx="${xx.toFixed(1)}" cy="${yy.toFixed(1)}" r="2.1" opacity=".12"/>`}}
-  h+=`</g><text x="${cx+40}" y="${cy-40}" class="w on" style="font-size:11px;letter-spacing:.18em;fill:#777">E2B MODEL</text><line x1="${cx+16}" y1="${cy-44}" x2="${cx+36}" y2="${cy-44}" stroke="#555"/>`;
-  svg.innerHTML=h;
-  const ks=$$('.kern',svg),ws=$$('.w:not(.on)',svg),ps=$$('.pulse',svg);let timers=[],running=false,raf,lit=0;
-  function on(){if(running)return;running=true;lit=0;ks.forEach(k=>k.setAttribute('opacity',.12));ws.forEach(w=>w.classList.remove('on','hot'));
-    ws.forEach((w,i)=>timers.push(setTimeout(()=>w.classList.add('on'),300+i*120)));
-    const t0=performance.now();(function f(n){if(!running)return;raf=requestAnimationFrame(f);const t=(n-t0)/1000;
-      ps.forEach((p,i)=>{const off=((t*90+i*61)%460);p.style.strokeDashoffset=-off;p.style.opacity=t>1.2?1:0;
-        if(off>400&&off<408){ws[i].classList.add('hot');setTimeout(()=>ws[i].classList.remove('hot'),500);if(lit<ks.length){for(let j=0;j<4;j++){const k=ks[(lit*7+j*31)%ks.length];k.setAttribute('opacity',1);k.style.filter='url(#gl)'}lit++}}});
-      ks.forEach((k,i)=>{if(+k.getAttribute('opacity')>.5)k.setAttribute('opacity',(.7+.3*Math.sin(t*2+i)).toFixed(2))})})(t0)}
-  function off(){running=false;cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[]}
-  return{on,off};
+/* shelves of the library: what each book is */
+const SHELVES=[
+  {name:'01 · Live',ch:'live',items:STAGES.map(s=>[s[0],s[1]+' '+s[2]])},
+  {name:'02 · Blueprint',ch:'blueprint',items:STEPS.map((s,i)=>['Step '+(i+1),s[0]])},
+  {name:'03 · Nawat',ch:'nawat',items:ROOTS},
+  {name:'04 · Network',ch:'network',items:[['Transparency portal','366 M tokens · in progress'],['Legal corpus','2.00 B tokens · loaded']],open:true},
+  {name:'05 · Sources',ch:'sources',items:INST.map(s=>[s[0],fmt(s[1])+' documents declared'])}];
+
+/* ═════════ THE SCENE ═════════ */
+const Lib=(function(){
+  const cv=$('#lib'),g=cv.getContext('2d'),tip=$('#tip'),coreLabel=$('#coreLabel');
+  let W=0,H=0,dpr=1,cx=0,cy=0,Rpx=100,f=800,mobile=false;
+  const D=8,RR=2.3,YB=-1.28;
+  let rot=0,rotT=0,spin=0,pitch=.24,pitchT=.24,yawOff=0,active=-1,last=0,acc=0,L=.12,E=0,absorbed=0;
+  let hover=null,focus=null,mx=.5,my=.5,raf=0,running=false;
+  let r=7;const rnd=()=>((r=(r*16807)%2147483647)/2147483647);
+  // dotted sphere
+  const NP=innerWidth<700?560:960,P=[];
+  for(let i=0;i<NP;i++){const y=1-2*(i+.5)/NP,rr=Math.sqrt(1-y*y),th=i*2.399963;P.push({x:Math.cos(th)*rr,y,z:Math.sin(th)*rr,j:rnd()})}
+  // books on a ring of five shelves
+  const B=[];
+  SHELVES.forEach((sh,s)=>{
+    const c=s*Math.PI*2/5,span=Math.PI*2/5*.8;let a=c-span/2;const row=[];
+    while(a<c+span/2-.02){const w=(.018+rnd()*.016);row.push({s,th:a+w/2,w,h:.38+rnd()*.4,shade:.25+rnd()*.5,idx:-1,ghost:false,e:0});a+=w+.004+(rnd()<.12?.02:0)}
+    const n=sh.items.length;
+    for(let k=0;k<n;k++){const b=row[Math.min(row.length-1,Math.floor((k+.5)*row.length/n))];b.idx=k;b.h=Math.max(b.h,.62)+rnd()*.12;b.shade=.62+rnd()*.25}
+    if(sh.open)row.forEach(b=>{if(b.idx<0){b.ghost=true;b.h=.55+rnd()*.25}});
+    row.forEach(b=>{const bx=Math.sin(b.th),bz=Math.cos(b.th);
+      let tx=bx*.62+(rnd()-.5)*.5,ty=.55+rnd()*.7,tz=bz*.62+(rnd()-.5)*.5;const l=Math.hypot(tx,ty,tz);b.t=[tx/l,ty/l,tz/l];
+      b.a=[bx*RR,YB+b.h,bz*RR];b.c=[(b.a[0]+b.t[0])*.42,b.a[1]+1.15+rnd()*.35,(b.a[2]+b.t[2])*.42];B.push(b)});
+  });
+  const pulses=[],hits=[];
+  const glow=(function(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const gr=x.createRadialGradient(32,32,0,32,32,32);
+    gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,255,255,.45)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);return c})();
+
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;mobile=W<=900;
+    if(mobile){cx=W/2;cy=H*.27;Rpx=Math.min(W*.2,H*.12)}else{cx=W*.63;cy=H*.42;Rpx=Math.min(H*.17,W*.1)}
+    f=Rpx*D;coreLabel.style.left=cx+'px';coreLabel.style.top=(cy-Rpx*1.62)+'px'}
+  // ring frame → world (rotate about Y), then camera pitch, then perspective
+  const ringW=(p,o)=>{const c=Math.cos(rot),s=Math.sin(rot);o[0]=p[0]*c+p[2]*s;o[1]=p[1];o[2]=-p[0]*s+p[2]*c;return o};
+  function proj(x,y,z,o){const c=Math.cos(pitch),s=Math.sin(pitch);const y2=y*c-z*s,z2=y*s+z*c;const k=f/(D-z2);o[0]=cx+x*k;o[1]=cy-y2*k;o[2]=z2;o[3]=k;return o}
+  const bez=(b,t,o)=>{const u=1-t;for(let i=0;i<3;i++)o[i]=u*u*b.a[i]+2*u*t*b.c[i]+t*t*b.t[i];return o};
+  const tmp=[0,0,0],tw=[0,0,0],pr=[0,0,0,0];
+  function sp(b,t,o){bez(b,t,tmp);ringW(tmp,tw);return proj(tw[0],tw[1],tw[2],o)}
+
+  function emit(b,bright=1){if(!b||b.ghost)return;if(pulses.length>90)pulses.shift();pulses.push({b,t:0,d:1.25+rnd()*.8,br:bright});b.e=Math.max(b.e,.6*bright)}
+  function pick(s){const pool=B.filter(b=>!b.ghost&&(s<0||b.s===s));return pool[Math.floor(rnd()*pool.length)]}
+  function burst(b,n=6){emit(b,1.6);const near=B.filter(o=>o.s===b.s&&!o.ghost&&o!==b).sort((p,q)=>Math.abs(p.th-b.th)-Math.abs(q.th-b.th)).slice(0,n);near.forEach((o,i)=>setTimeout(()=>emit(o,1.1),70*(i+1)))}
+
+  function drawBook(b){const q=b.q;const hl=b===hover||b===focus;
+    g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(q[2],q[3]);g.lineTo(q[4],q[5]);g.lineTo(q[6],q[7]);g.closePath();
+    const depth=clamp((b.z+RR)/(2*RR),0,1),lum=.18+.82*depth;
+    if(b.ghost){g.setLineDash([3*dpr,3*dpr]);g.strokeStyle=`rgba(255,255,255,${.12+.18*depth+(hl?.3:0)})`;g.lineWidth=dpr;g.stroke();g.setLineDash([]);return}
+    const v=Math.round(40+b.shade*150*lum+b.e*90+(hl?60:0));g.fillStyle=`rgb(${v},${v},${v})`;g.fill();
+    g.strokeStyle=`rgba(0,0,0,.55)`;g.lineWidth=dpr;g.stroke();
+    // spine bands
+    const k1=.16,k2=.22;g.strokeStyle=`rgba(0,0,0,${b.idx>=0?.5:.28})`;g.beginPath();
+    g.moveTo(q[6]+(q[0]-q[6])*k1,q[7]+(q[1]-q[7])*k1);g.lineTo(q[4]+(q[2]-q[4])*k1,q[5]+(q[3]-q[5])*k1);
+    if(b.idx>=0){g.moveTo(q[6]+(q[0]-q[6])*k2,q[7]+(q[1]-q[7])*k2);g.lineTo(q[4]+(q[2]-q[4])*k2,q[5]+(q[3]-q[5])*k2)}g.stroke();
+    if(b.e>.05||hl){g.globalCompositeOperation='lighter';const s=Rpx*.5*(b.e+(hl?.5:0));g.globalAlpha=.5;g.drawImage(glow,b.top[0]-s,b.top[1]-s,s*2,s*2);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+  }
+  function drawString(b){const hl=b===hover||b===focus;let a=b.ghost?0:(b.s===active?.14:.06)+(hl?.3:0)+b.e*.15;if(a<.01)return;
+    g.strokeStyle=`rgba(255,255,255,${a})`;g.lineWidth=dpr*(hl?1.1:.7);g.beginPath();
+    for(let i=0;i<=18;i++){sp(b,i/18,pr);i?g.lineTo(pr[0]*dpr,pr[1]*dpr):g.moveTo(pr[0]*dpr,pr[1]*dpr)}g.stroke()}
+  function drawPulse(p){const t=Math.min(p.t,1);g.globalCompositeOperation='lighter';
+    let px=0,py=0;for(let k=0;k<9;k++){const tt=t-k*.022;if(tt<0)break;sp(p.b,tt,pr);const x=pr[0]*dpr,y=pr[1]*dpr;
+      if(k){g.strokeStyle=`rgba(255,255,255,${(1-k/9)*.75*p.br})`;g.lineWidth=dpr*(2.2-k*.2);g.beginPath();g.moveTo(px,py);g.lineTo(x,y);g.stroke()}px=x;py=y;
+      if(!k){const s=(5+4*p.br)*dpr;g.drawImage(glow,x-s,y-s,s*2,s*2)}}
+    g.globalCompositeOperation='source-over'}
+
+  function frame(now){
+    const dt=Math.min((now-(last||now))/1000,.05);last=now;
+    // motion
+    if(active<0)rotT+=dt*.06;
+    let d=rotT-rot;d=Math.atan2(Math.sin(d),Math.cos(d));rot+=d*Math.min(1,dt*2.4);
+    pitch+=((.24+(my-.5)*.1)-pitch)*Math.min(1,dt*3);spin+=dt*.12;
+    if(!RM){acc+=dt;const every=active<0?.16:.12;while(acc>every){acc-=every;emit(pick(rnd()<.7?active:-1),.8+rnd()*.4)}}
+    for(const b of B)b.e*=Math.exp(-dt*2.2);
+    E*=Math.exp(-dt*1.5);L+=((.12+.3*(1-Math.exp(-absorbed/160)))-L)*Math.min(1,dt);
+    for(let i=pulses.length-1;i>=0;i--){const p=pulses[i];p.t+=dt/p.d*(.7+p.t*.9);
+      if(p.t>=1){const w=ringW(p.b.t,[0,0,0]);hits.push({x:w[0],y:w[1],z:w[2],e:.9*p.br});E=Math.min(1.4,E+.035*p.br);absorbed++;pulses.splice(i,1)}}
+    for(let i=hits.length-1;i>=0;i--){hits[i].e*=Math.exp(-dt*1.4);if(hits[i].e<.03)hits.splice(i,1)}
+    // geometry of the books for this frame
+    for(const b of B){const pts=[[b.th-b.w/2,YB],[b.th+b.w/2,YB],[b.th+b.w/2,YB+b.h],[b.th-b.w/2,YB+b.h]];b.q=[];let zs=0;
+      for(const [a,y] of pts){ringW([Math.sin(a)*RR,y,Math.cos(a)*RR],tw);proj(tw[0],tw[1],tw[2],pr);b.q.push(pr[0]*dpr,pr[1]*dpr);zs+=pr[2]}
+      b.z=zs/4;ringW(b.a,tw);proj(tw[0],tw[1],tw[2],pr);b.top=[pr[0]*dpr,pr[1]*dpr]}
+    // draw
+    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
+    const back=B.filter(b=>b.z<0).sort((a,b)=>a.z-b.z),front=B.filter(b=>b.z>=0).sort((a,b)=>a.z-b.z);
+    back.forEach(drawString);back.forEach(drawBook);
+    // core
+    g.globalCompositeOperation='lighter';const gs=Rpx*dpr*(2.6+E*.6);g.globalAlpha=Math.min(1,.06+L*.35+E*.3);g.drawImage(glow,cx*dpr-gs,cy*dpr-gs,gs*2,gs*2);g.globalAlpha=1;
+    const cs=Math.cos(spin),sn=Math.sin(spin),ct=Math.cos(.35),st=Math.sin(.35);
+    for(const p of P){let x=p.x*cs+p.z*sn,z=-p.x*sn+p.z*cs,y=p.y;const y1=y*ct-z*st;z=y*st+z*ct;y=y1;
+      let loc=0;for(const h of hits){const dx=x-h.x,dy=y-h.y,dz=z-h.z;loc+=h.e*Math.exp(-(dx*dx+dy*dy+dz*dz)/.05)}
+      proj(x,y,z,pr);const dep=(pr[2]+1)/2;
+      const a=Math.min(1,.05+dep*.55*(.4+L)+loc*.9+E*.22+Math.sin(spin*6+p.j*20)*.03);
+      const rad=(.55+dep*.75+loc*.8)*dpr*Math.max(.75,Rpx/150);
+      g.fillStyle=`rgba(255,255,255,${a})`;g.fillRect(pr[0]*dpr-rad,pr[1]*dpr-rad,rad*2,rad*2)}
+    g.globalCompositeOperation='source-over';
+    front.forEach(drawString);
+    for(const p of pulses)drawPulse(p);
+    front.forEach(drawBook);
+    // shelf names on the floor
+    g.font=`500 ${9.5*dpr}px GeistMono, monospace`;g.textAlign='center';
+    SHELVES.forEach((sh,s)=>{ringW([Math.sin(s*Math.PI*2/5)*(RR+.22),YB-.12,Math.cos(s*Math.PI*2/5)*(RR+.22)],tw);proj(tw[0],tw[1],tw[2],pr);
+      const dep=clamp((pr[2]+RR)/(2*RR),0,1);g.fillStyle=`rgba(255,255,255,${(s===active?.85:.25)*(.25+.75*dep)})`;sh.lx=pr[0];sh.ly=pr[1];g.fillText(sh.name.toUpperCase(),pr[0]*dpr,pr[1]*dpr)});
+    if(running)raf=requestAnimationFrame(frame)}
+
+  // pointer
+  function inQuad(q,x,y){let s=0;for(let i=0;i<4;i++){const ax=q[i*2],ay=q[i*2+1],bx=q[(i*2+2)%8],by=q[(i*2+3)%8];const c=(bx-ax)*(y-ay)-(by-ay)*(x-ax);if(c!==0){if(s&&Math.sign(c)!==s)return false;s=Math.sign(c)}}return true}
+  function bookAt(x,y){x*=dpr;y*=dpr;const list=B.filter(b=>b.q).sort((a,b)=>b.z-a.z);
+    for(const b of list){const q=b.q,pad=4*dpr;const qq=[q[0]-pad,q[1]+pad,q[2]+pad,q[3]+pad,q[4]+pad,q[5]-pad,q[6]-pad,q[7]-pad];if(inQuad(qq,x,y))return b}return null}
+  function shelfAt(x,y){return SHELVES.findIndex(sh=>sh.lx&&Math.abs(sh.lx-x)<60&&Math.abs(sh.ly-y)<12)}
+  function showTip(b,x,y){if(!b){tip.classList.remove('on');return}const sh=SHELVES[b.s];
+    const it=b.ghost?['Open shelf','More sources can join the corpus']:b.idx>=0?sh.items[b.idx]:['A volume of the shelf','Documents waiting to reach the core'];
+    tip.innerHTML=`<small>${sh.name}</small><b>${it[0]}</b><span>${it[1]}</span>`;
+    tip.style.left=Math.min(x+16,innerWidth-270)+'px';tip.style.top=Math.max(70,y-70)+'px';tip.classList.add('on')}
+  cv.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight;if(e.pointerType!=='mouse')return;
+    const b=bookAt(e.clientX,e.clientY);if(b!==hover){hover=b;showTip(b,e.clientX,e.clientY);if(b)emit(b,1.2)}else if(b)showTip(b,e.clientX,e.clientY);
+    cv.style.cursor=b||shelfAt(e.clientX,e.clientY)>=0||Math.hypot(e.clientX-cx,e.clientY-cy)<Rpx?'pointer':''});
+  cv.addEventListener('pointerleave',()=>{hover=null;showTip(null)});
+  let tipT=0;
+  cv.addEventListener('click',e=>{const b=bookAt(e.clientX,e.clientY);
+    if(b){burst(b);if(e.pointerType!=='mouse'){showTip(b,e.clientX,e.clientY);clearTimeout(tipT);tipT=setTimeout(()=>showTip(null),1800)}return}
+    const s=shelfAt(e.clientX,e.clientY);if(s>=0){document.getElementById(SHELVES[s].ch).scrollIntoView({behavior:RM?'auto':'smooth'});return}
+    if(Math.hypot(e.clientX-cx,e.clientY-cy)<Rpx*1.1){for(let i=0;i<14;i++)setTimeout(()=>emit(pick(-1),1.3),i*45)}});
+  addEventListener('resize',size);size();
+  return{
+    start(){if(running)return;running=true;last=0;raf=requestAnimationFrame(frame)},
+    setShelf(s){if(s===active)return;active=s;if(s>=0){rotT=-s*Math.PI*2/5;for(let i=0;i<5;i++)setTimeout(()=>emit(pick(s),1.2),i*90)}},
+    focus(s,i){const b=B.find(o=>o.s===s&&o.idx===i)||null;focus=b;if(b)burst(b,3)},
+    blur(){focus=null}};
 })();
 
-/* sources light up in turn; translation pairs type themselves */
-const Nawat=(function(){let t1,running=false;const srcs=$$('#srcs .src');let i=0;
-  function cycle(){srcs.forEach((s,j)=>s.classList.toggle('hot',j===i%srcs.length));i++;t1=setTimeout(cycle,1100)}
-  function type(){$$('.typed').forEach((el,k)=>{const s=el.dataset.t;el.textContent='';let n=0;setTimeout(function f(){if(!running)return;el.textContent=s.slice(0,++n);if(n<s.length)setTimeout(f,140);else setTimeout(()=>{if(running){n=0;el.textContent='';setTimeout(f,900)}},2600)},600+k*900)})}
-  return{on(){running=true;cycle();type();Maize.on();Voice.play()},off(){running=false;clearTimeout(t1);Maize.off();Voice.stop()}};
-})();
-const Voice=(function(){const vs=$$('#vsteps .vs');let cur=0,playing=true,t;
-  $('#wave').innerHTML=Array.from({length:42},(_,i)=>`<i style="--h:${(20+Math.abs(Math.sin(i*1.7))*80).toFixed(0)}%;animation-delay:${(i%7)*.08}s"></i>`).join('');
-  function go(i){cur=(i+vs.length)%vs.length;vs.forEach((v,j)=>v.classList.toggle('on',j<=cur));clearTimeout(t);if(playing)t=setTimeout(()=>go(cur+1>=vs.length?0:cur+1),cur===vs.length-1?4200:2600)}
-  $('#vPrev').onclick=()=>go(cur-1);$('#vNext').onclick=()=>go(cur+1);
-  $('#vPlay').onclick=()=>{playing=!playing;$('#vPlay').textContent=playing?'Pause':'Play';go(cur)};
-  return{play(){go(0)},stop(){clearTimeout(t)}};
-})();
-hooks.nawat=Nawat;
-
-/* ═════════ NETWORK ═════════ */
-(function(){const s=$('#net');const C=[500,262];const r=t=>(Math.log10(t)-7)*30+16;
-  const nodes=[{x:240,y:170,t:366e6,n:'Transparency portal',l:'366 M TOKENS · CONTRIBUTING'},{x:770,y:310,t:2e9,n:'Legal corpus',l:'2.00 B TOKENS · CONTRIBUTING'}];
-  const ghosts=[[180,420],[850,105],[530,455]];
-  const edge=(x,y,rr)=>{const dx=x-C[0],dy=y-C[1],d=Math.hypot(dx,dy);return[C[0]+dx/d*58,C[1]+dy/d*58,x-dx/d*rr,y-dy/d*rr]};
-  let h=`<defs><radialGradient id="srcFill" cx=".35" cy=".3"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#121212"/></radialGradient>
-    <pattern id="dotTex" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.1" fill="#fff" fill-opacity=".55"/></pattern>
-    <filter id="nglow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <radialGradient id="pool2"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-    <ellipse cx="${C[0]}" cy="${C[1]}" rx="420" ry="230" fill="url(#pool2)"/>`;
-  nodes.forEach(n=>{const[a,b,c,d]=edge(n.x,n.y,r(n.t));h+=`<line class="edge" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`});
-  ghosts.forEach(([x,y])=>{const[a,b,c,d]=edge(x,y,28);h+=`<line class="edge g" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`});
-  h+=`<g class="n main"><circle class="halo" cx="${C[0]}" cy="${C[1]}" r="60"/><circle cx="${C[0]}" cy="${C[1]}" r="48"/><text x="${C[0]}" y="${C[1]+6}" text-anchor="middle" style="fill:#050505;font-size:14px">LatamGPT-SV</text></g>`;
-  nodes.forEach(n=>{const R=r(n.t);h+=`<g class="n"><circle class="body" cx="${n.x}" cy="${n.y}" r="${R}"/><circle class="tex" cx="${n.x}" cy="${n.y}" r="${R-6}"/><text x="${n.x}" y="${n.y+R+30}" text-anchor="middle">${n.n}</text><text class="lbl" x="${n.x}" y="${n.y+R+50}" text-anchor="middle">${n.l}</text></g>`});
-  ghosts.forEach(([x,y])=>h+=`<g class="n ghost"><circle cx="${x}" cy="${y}" r="28"/><text class="plus" x="${x}" y="${y+9}" text-anchor="middle">+</text><text class="lbl" x="${x}" y="${y+52}" text-anchor="middle">MORE SOURCES CAN JOIN</text></g>`);
-  s.innerHTML=h})();
-
-/* ═════════ SECTION TRANSITION: human → machine → human ═════════
-   The page breaks into rows of scrambled mono glyphs, the raw text of the
-   section shows underneath, re-types itself into the next section, and the
-   new page resolves back in, row by row. */
-const MD={
- home:['# LatamGPT-SV',"> El Salvador's contribution to a language model made in Latin America, for Latin America.",'','- 63,014 documents downloaded','- 2.37 B tokens recorded','- 360 institutions with documents on the portal','','## An opportunity for El Salvador','Data that reflects our language, institutions and culture.'],
- live:['# Live','## How El Salvador is building its national corpus.','','| stage        | documents    | status      |','| ------------ | ------------ | ----------- |','| Discovery    | 324,031      | done        |','| Download     | 63,014       | in progress |','| Extract      | 52,722       | in progress |','| Pilot corpus | 366 M tokens | in progress |'],
- blueprint:['# Corpus blueprint','## How to build your national corpus','','1. Identify public and cultural sources','2. Record access, permission, license and provenance','3. Download and preserve the originals','4. Extract and clean the text','5. Measure coverage, quality and representation','6. Build the pilot corpus','7. Prepare evaluation and training'],
- nawat:['# Nawat','## Roots that speak','','> We are teaching a small open model to read, write and translate Nawat.','','takat → hombre','casa  → kal','','- Scripture · Dictionaries · Textbooks · Grammars · Open projects'],
- network:['# Network','## Who feeds the corpus','','- Transparency portal · 366 M tokens · contributing','- Legal corpus · 2.00 B tokens · contributing','- [ ] more sources can join'],
- sources:['# Sources','## Sources explorer','','- live explorer and graph','- connects to the corpus service']
-};
-const GLY='#*-_=|/\\[]{}<>()01:;.~+%$&?abcdefghijklmnopqrstuvwxyz';
-const rg=()=>GLY[(Math.random()*GLY.length)|0];
-function scrambleIn(el,dur=400){ if(!el)return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];let n;while(n=w.nextNode())if(n.nodeValue.trim())nodes.push([n,n.nodeValue]);
-  const t0=performance.now();(function f(now){const q=clamp((now-t0)/dur,0,1);let done=true;
-    nodes.forEach(([nd,s])=>{let o='';for(let i=0;i<s.length;i++){const ch=s[i];const at=(i/s.length)*.7;o+=(ch===' '||q>at+.3)?ch:(q>at?rg():ch===' '?' ':' ');if(q<=at+.3&&ch!==' ')done=false}nd.nodeValue=o});
-    if(q<1)requestAnimationFrame(f);else nodes.forEach(([nd,s])=>nd.nodeValue=s)})(t0)}
-const Glitch=(function(){
-  const cv=$('#glitch'),ctx=cv.getContext('2d'),md=document.createElement('canvas'),mctx=md.getContext('2d');
-  let W,H,dpr,rows=[],busy=false;const RH=16;
-  function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);md.width=W*dpr;md.height=H*dpr;mctx.setTransform(dpr,0,0,dpr,0,0);
-    rows=[];let d=Math.random()*.35,k=0;for(let y=0;y<H;y+=RH){if(k--<=0){d=Math.random()*.35;k=1+(Math.random()*5|0)} rows.push({y,d,off:0})}}
-  function drawMd(lines){mctx.fillStyle='#050505';mctx.fillRect(0,0,W,H);const x0=Math.max(24,W*.08),y0=Math.max(110,H*.2),lh=W<600?22:26;
-    mctx.font=`500 ${W<600?12:14}px GeistMono, ui-monospace, monospace`;mctx.textBaseline='top';
-    lines.forEach((l,i)=>{const head=/^#/.test(l);mctx.fillStyle=head?'#ffffff':/^[|>\-0-9]/.test(l)?'#bdbdbd':'#9a9a9a';
-      if(head)mctx.font=`500 ${W<600?14:(l.startsWith('# ')?20:16)}px GeistMono, ui-monospace, monospace`;mctx.fillText(l,x0,y0+i*lh);
-      if(head)mctx.font=`500 ${W<600?12:14}px GeistMono, ui-monospace, monospace`});
-    mctx.fillStyle='#3a3a3a';mctx.font='500 11px GeistMono, ui-monospace, monospace';mctx.fillText('raw · '+lines[0].replace('# ','').toLowerCase()+'.md',x0,y0-34)}
-  function mix(a,b,q){const n=Math.max(a.length,b.length),out=[];for(let i=0;i<n;i++){const s=a[i]||'',t=b[i]||'',L=Math.max(s.length,t.length);let o='';
-      for(let j=0;j<L;j++){const r=((j*7+i*13)%29)/29*.6;o+=q>r+.4?(t[j]||''):q>r?((s[j]||t[j])&&(s[j]!==' '||t[j]!==' ')?rg():' '):(s[j]||'')}out.push(o.replace(/\s+$/,''))}return out}
-  // coverage per row: out phase grows the cover from the right; in phase withdraws it to the right
-  function frame(p,phase){ctx.clearRect(0,0,W,H);
-    for(const r of rows){const local=clamp((p-r.d)/.65,0,1);const e=local*local*(3-2*local);
-      const xf=phase==='out'?W*(1-e):phase==='in'?W*e:0;if(xf>=W)continue;
-      if(Math.random()<.06)r.off=(Math.random()-.5)*18;else r.off*=.7;
-      const sx=Math.max(0,xf),sw=W-sx;ctx.drawImage(md,sx*dpr,r.y*dpr,sw*dpr,RH*dpr,sx+r.off,r.y,sw,RH);
-      // the glitch edge: a streak of scrambled glyphs riding the front
-      if(phase!=='hold'){const len=60+Math.random()*180;ctx.font='500 12px GeistMono, ui-monospace, monospace';ctx.textBaseline='middle';
-        for(let x=xf-len*(phase==='out'?.3:.7);x<xf+len;x+=8){if(Math.random()<.45)continue;const a=1-Math.abs(x-xf)/len;ctx.fillStyle=Math.random()<.08?'#fff':`rgba(210,210,210,${(.25+.6*a*Math.random()).toFixed(2)})`;ctx.fillText(rg(),x,r.y+RH/2)}
-        if(Math.random()<.04){ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(xf-40,r.y,120+Math.random()*200,RH)}}
-      else if(Math.random()<.025){ctx.font='500 12px GeistMono, ui-monospace, monospace';ctx.fillStyle='rgba(200,200,200,.35)';const x=Math.random()*W;for(let i=0;i<8;i++)ctx.fillText(rg(),x+i*8,r.y+RH/2)}
-    }}
-  function anim(dur,fn){return new Promise(res=>{const t0=performance.now();(function f(n){const p=clamp((n-t0)/dur,0,1);fn(p);if(p<1)requestAnimationFrame(f);else res()})(t0)})}
-  async function run(from,to,swap){busy=true;size();cv.classList.add('on');const A=MD[from]||[''],B=MD[to]||[''];
-    drawMd(A);await anim(340,p=>frame(p,'out'));
-    swap();
-    await anim(240,p=>{drawMd(mix(A,B,p));frame(1,'hold')});
-    drawMd(B);await anim(420,p=>frame(p,'in'));
-    cv.classList.remove('on');ctx.clearRect(0,0,W,H);busy=false;
-    scrambleIn($('#v-'+to+' h1, #v-'+to+' h2'));}
-  return{run,get busy(){return busy}};
-})();
-let pendingView=null;
-async function go(v){if(!views.includes(v))v='home';if(v===curView)return;
-  if(RM||!curView||v!=='nawat'){show(v);return}
-  if(Glitch.busy){pendingView=v;return}
-  await Glitch.run(curView,v,()=>show(v));
-  if(pendingView&&pendingView!==curView){const n=pendingView;pendingView=null;go(n)}else pendingView=null}
+/* ═════════ STORY: chapters, map, reveals ═════════ */
+const chapters=$$('.ch'),mapBtns=$$('#map button');
+function setChapter(sec){mapBtns.forEach(b=>b.setAttribute('aria-current',b.dataset.to===sec.id));Lib.setShelf(+sec.dataset.shelf);
+  const cur=$('#map [aria-current="true"]');if(cur&&innerWidth<=900)cur.scrollIntoView({inline:'center',block:'nearest'})}
+const chIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setChapter(e.target)}),{rootMargin:'-48% 0px -48% 0px'});
+chapters.forEach(c=>chIO.observe(c));
+mapBtns.forEach(b=>b.onclick=()=>document.getElementById(b.dataset.to).scrollIntoView({behavior:RM?'auto':'smooth'}));
+$$('[data-book]').forEach(el=>{const [s,i]=el.dataset.book.split(',').map(Number);
+  el.addEventListener('mouseenter',()=>Lib.focus(s,i));el.addEventListener('mouseleave',()=>Lib.blur());
+  el.addEventListener('click',()=>Lib.focus(s,i))});
+function countUp(el){const to=+el.dataset.count,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'',T0=performance.now();
+  (function t(n){const p=RM?1:clamp((n-T0)/1400,0,1),v=to*ease(p);el.textContent=(dec?v.toFixed(dec):fmt(Math.round(v)))+suf;if(p<1)requestAnimationFrame(t)})(T0)}
+const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');rvIO.unobserve(el);
+  $$('[data-count]',el).forEach(countUp);$$('.bar i',el).forEach(i=>i.style.width=i.dataset.w+'%')}),{threshold:.15});
+function startPage(){Lib.start();$$('.reveal').forEach(el=>rvIO.observe(el))}
 
 /* ═════════ INTRO sequence: corpus tunnel ═════════ */
 const intro=$('#intro');
@@ -1116,9 +657,9 @@ const Tunnel=(function(){
 })();
 const timers=[];
 function endIntro(){if(intro.classList.contains('done'))return;timers.forEach(clearTimeout);intro.classList.add('done');setTimeout(()=>Tunnel.stop(),500);try{sessionStorage.setItem('ania-intro','1')}catch(e){}
-  show(location.hash.slice(1)||'home')}
+  startPage()}
 let seen=false;try{seen=sessionStorage.getItem('ania-intro')==='1'}catch(e){}
-if(RM||seen){intro.classList.add('done');show(location.hash.slice(1)||'home')}
+if(RM||seen){intro.classList.add('done');startPage()}
 else{
   const at=(ms,f)=>timers.push(setTimeout(f,ms)),cls=c=>()=>intro.classList.add(c);
   const fontsOk=Promise.race([document.fonts?document.fonts.load('700 20px Satoshi'):0,new Promise(r=>setTimeout(r,350))]);
