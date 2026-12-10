@@ -14,6 +14,6 @@ Spanish first, with an English toggle. A story in three chapters instead of a da
 - **3 · What comes next**: Nawat explained, tap-to-translate words, and the open shelves for new sources.
 - **Project progress**: the full figures, folded away for anyone who wants the detail.
 
-Photos: taken in El Salvador, from Unsplash; photographers are credited in the footer.
+Photos: taken in El Salvador, from Unsplash.
 
 Design: Juan José Barrera Montano · [jsnk07](https://github.com/jsnk07)

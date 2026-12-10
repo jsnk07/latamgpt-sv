@@ -504,7 +504,6 @@ footer svg.logo path{fill:var(--ink)}
         </svg>
       </a>
     </div>
-    <p class="credits" id="credits"></p>
   </div>
 </footer>
 
@@ -548,11 +547,9 @@ const PH=[
  ['1718913988427-0bccb71908fc','9OgZPvMjYoI','Devin Santiago','Una calle de Santiago Texacuangos','A street in Santiago Texacuangos']];
 
 const img=(p,w,h)=>`https://images.unsplash.com/photo-${p}?w=${w}&h=${h}&fit=crop&crop=faces,entropy&auto=format&q=72`;
-const fig=(i,w,h)=>{const p=PH[i];return `<figure><img class="ph" src="${img(p[0],w,h)}" alt="${p[3]}" loading="lazy" decoding="async"><figcaption>${bi(p[3],p[4])}<small>${p[2]}</small></figcaption></figure>`};
+const fig=(i,w,h)=>{const p=PH[i];return `<figure><img class="ph" src="${img(p[0],w,h)}" alt="${p[3]}" loading="lazy" decoding="async"><figcaption>${bi(p[3],p[4])}</figcaption></figure>`};
 $('#heroPh').innerHTML=fig(0,640,940)+fig(1,480,480)+fig(3,480,480);
 $('#grid6').innerHTML=[2,4,5,6,7,8].map((i,k)=>fig(i,600,[750,800,450,600,750,800][k])).join('');
-$('#credits').innerHTML=bi('Fotos tomadas en El Salvador, vía Unsplash: ','Photos taken in El Salvador, via Unsplash: ')+
-  [...new Map(PH.map(p=>[p[2],p[1]])).entries()].map(([n,id])=>`<a href="https://unsplash.com/photos/${id}" target="_blank" rel="noopener">${n}</a>`).join(' · ');
 
 /* knowledge panel tiles (halftone icons) */
 (function(){
