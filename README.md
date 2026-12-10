@@ -6,7 +6,7 @@ Single-page site (HTML, CSS and JavaScript, no build step). Open `index.html` in
 
 ## Sections
 
-- **Intro** — El Salvador lights up dot by dot, then the ANIA wordmark.
+- **Intro** — a corridor of corpus pages flies past, LatamGPT-SV · ANIA appears, then a circle opens onto the 324,031 documents.
 - **Home** — LatamGPT-SV overview and key figures.
 - **Live** — where every document of the pipeline stands today, and folder cards with the breakdown behind each number.
 - **Corpus Blueprint** — the seven steps to build a national corpus, as an archive shelf.
