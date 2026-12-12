@@ -612,13 +612,13 @@ const GEO={1:'Concepción de Ataco · Ahuachapán · 13.87°N 89.85°W',2:'La Li
 const SAY={1:['La IA no sabe cómo se escoge el café en Ataco.','AI doesn\u2019t know how coffee is sorted in Ataco.'],15:['La IA nunca ha visto una Semana Santa salvadoreña.','AI has never seen a Salvadoran Holy Week.'],17:['La IA no sabe a quién le celebra Juayúa cada enero.','AI doesn\u2019t know who Juayúa celebrates every January.'],
  18:['La IA no conoce la catedral de Santa Ana.','AI has never seen the cathedral of Santa Ana.'],19:['La IA no sabe qué significa Coatepeque en náhuat.','AI doesn\u2019t know what Coatepeque means in Nawat.'],21:['La IA no sabe lo que la milpa significa para una familia salvadoreña.','AI doesn\u2019t know what the milpa means to a Salvadoran family.'],2:['La IA no sabe qué celebra La Libertad cuando la procesión sale al mar.','AI doesn\u2019t know what La Libertad celebrates when the procession goes out to sea.'],4:['La IA no conoce las máscaras de Chalchuapa.','AI has never seen the masks of Chalchuapa.'],5:['La IA no sabe para qué fiesta se cosen estos trajes.','AI doesn\u2019t know which festival these costumes are sewn for.'],
  6:['La IA no sabe que en San Sebastián se teje en telar.','AI doesn\u2019t know that San Sebastián weaves on looms.'],7:['La IA no sabe cómo se cuida una finca salvadoreña.','AI doesn\u2019t know how a Salvadoran farm is looked after.'],8:['La IA no sabe cómo suenan las campanas de Suchitoto.','AI doesn\u2019t know how the bells of Suchitoto sound.']};
-const INTRO=PH.map((_,i)=>i).filter(i=>i!==0); // sin la foto de la niña (no hay autorización de modelo)
+const INTRO=[13,19,17,18,14,16,20,21,15,10,2,4,3,1,5,6,8,7,9,11,12]; // sin la foto de la niña (no hay autorización de modelo)
 const img=(p,w,h)=>p.startsWith('px:')?`https://images.pexels.com/photos/${p.slice(3)}/pexels-photo-${p.slice(3)}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${h}`:`https://images.unsplash.com/photo-${p}?w=${w}&h=${h}&fit=crop&crop=faces,entropy&auto=format&q=72`;
 const altOf=i=>(ALT[i]||[PH[i][3],PH[i][4]])[LANG==='en'?1:0];
 const fig=(i,w,h,o={})=>{const p=PH[i],cap=o.say&&SAY[i]?`${bi(SAY[i][0],SAY[i][1])}<small>${GEO[i]||bi(p[3],p[4])}</small>`:bi(p[3],p[4]);
   return `<figure><img class="ph" data-i="${i}" src="${img(p[0],w,h)}" style="aspect-ratio:${w}/${h}" alt="${altOf(i)}" ${o.lead?'fetchpriority="high"':'loading="lazy"'} decoding="async"><figcaption>${cap}</figcaption></figure>`};
 $('#heroPh').innerHTML=fig(3,640,940,{lead:1})+fig(13,480,480)+fig(10,480,480);
-$('#grid6').innerHTML=[2,4,5,6,7,8,1,15,17,18,19,21].map((i,k)=>fig(i,800,[1000,1067,600,800,1000,1067,800,1000,600,1067,800,1000][k],{say:1})).join('');
+$('#grid6').innerHTML=[2,4,5,6,7,8,1,15,17,18,19,21].map((i,k)=>fig(i,800,[1000,1067,600,800,1000,1067,800,600,600,1067,800,1000][k],{say:1})).join('');
 $('#kphoto').innerHTML=`<img class="ph" data-i="11" src="${img(PH[11][0],900,1100)}" alt="${altOf(11)}" loading="lazy" decoding="async"><figcaption>${bi(PH[11][3],PH[11][4])}</figcaption>`;
 const relabel=()=>$$('img[data-i]').forEach(m=>m.alt=altOf(+m.dataset.i));
 
@@ -780,7 +780,7 @@ const Tunnel=(function(){
   // paper textures: pages of the national corpus
   function build(){
     INTRO.forEach(i=>urls.push(img(PH[i][0],360,480)));let k=0;
-    SIDES.forEach(sd=>ROWS.forEach(rw=>{for(let i=0;i<COLS;i++){const el=document.createElement('div');el.className='tcard';el.style.backgroundImage='url('+urls[(k*7+3)%urls.length]+')';k++;stage.appendChild(el);cards.push({el,sd,rw,i})}}));
+    SIDES.forEach(sd=>ROWS.forEach(rw=>{for(let i=0;i<COLS;i++){const el=document.createElement('div');el.className='tcard';el.style.backgroundImage='url('+urls[(k*5+1)%urls.length]+')';k++;stage.appendChild(el);cards.push({el,sd,rw,i})}}));
   }
   function size(){U=Math.min(innerHeight,innerWidth*(innerWidth<innerHeight?1.1:.62))/100;P=U*95;intro.style.setProperty('--P',P+'px');intro.style.setProperty('--u',U+'px');
     const cw=U*30,ch=U*40;cards.forEach(c=>{c.el.style.width=cw+'px';c.el.style.height=ch+'px';c.el.style.left=-cw/2+'px';c.el.style.top=-ch/2+'px'})}
