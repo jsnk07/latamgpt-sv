@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://jsnk07.github.io/latamgpt-sv/og.jpg">
 <meta name="description" content="Nuestra gente, nuestra lengua y nuestra historia, dentro de un modelo de lenguaje hecho en Latinoamérica, para Latinoamérica.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121a33'/%3E%3Cpath d='M32 16l18 30H14z' fill='%23e8a93a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121a33'/%3E%3Cpath d='M32 16l18 30H14z' fill='%23e8441a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://images.unsplash.com">
 <meta name="author" content="Juan José Barrera Montano">
 <meta name="designer" content="jsnk07">
@@ -35,8 +35,8 @@
   --mono:GeistMono,ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease:cubic-bezier(.2,.7,.1,1);
   /* day: paper, navy ink, flag blue, maize */
-  --bg:#f5f0e6;--bg-rgb:245,240,230;--paper2:#fbf8f2;--ink:#121a33;--ink-rgb:18,26,51;--ink2:#2e3756;--dim:#5b6380;--mute:#666b82;
-  --acc:#1e4fd1;--acc-rgb:30,79,209;--acc2:#e8a93a;--acc2-rgb:232,169,58;
+  --bg:#ecebe6;--bg-rgb:236,235,230;--paper2:#f6f5f1;--ink:#16181d;--ink-rgb:22,24,29;--ink2:#33363d;--dim:#5d6068;--mute:#63666e;
+  --acc:#c23a12;--acc-rgb:194,58,18;--acc2:#e8441a;--acc2-rgb:232,68,26;
   --line:rgba(var(--ink-rgb),.12);--line2:rgba(var(--ink-rgb),.22);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -115,8 +115,8 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:.98}
 
 
 /* ═════════ NIGHT SCOPES (intro + library): same tokens, night values ═════════ */
-#intro,.night{--bg:#0a1024;--bg-rgb:10,16,36;--ink:#f2eee4;--ink-rgb:242,238,228;--ink2:#c9ccd8;--dim:#8c93ad;--mute:#7a84a6;
-  --acc:#f2b33d;--acc-rgb:242,179,61;--acc2:#3d6bff;--acc2-rgb:61,107,255;--book1-rgb:24,34,68;--book2-rgb:132,150,200;
+#intro,.night{--bg:#111216;--bg-rgb:17,18,22;--ink:#ecebe6;--ink-rgb:236,235,230;--ink2:#c4c3bd;--dim:#8e8d88;--mute:#85847f;
+  --acc:#ff5a26;--acc-rgb:255,90,38;--acc2:#ff9a5c;--acc2-rgb:255,154,92;--book1-rgb:34,35,40;--book2-rgb:150,146,138;
   --line:rgba(var(--ink-rgb),.1);--line2:rgba(var(--ink-rgb),.2);color:var(--ink)}
 html[data-lang="es"] [lang="en"],html[data-lang="en"] [lang="es"]{display:none!important}
 ::selection{background:var(--acc2);color:#121a33}
@@ -289,7 +289,7 @@ figcaption small{display:block;margin-top:4px;font:500 10px var(--mono);letter-s
 .avance summary h2{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em}
 .avance summary p{font-size:14px;color:var(--dim);margin-top:6px}
 .avance summary .plus{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:20px;transition:transform .3s}
-.avance details[open] .plus{transform:rotate(45deg)}
+.avance .plus i{font-style:normal;display:block;transition:transform .3s}.avance details[open] .plus i{transform:rotate(45deg)}
 .av{display:grid;grid-template-columns:repeat(2,1fr);gap:40px;padding:8px 0 40px}
 .av h4{font:500 10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
 .av table{width:100%;border-collapse:collapse;font-size:14px}
@@ -299,6 +299,50 @@ figcaption small{display:block;margin-top:4px;font:500 10px var(--mono);letter-s
 .av ul{list-style:none;display:grid;gap:8px;font-size:14px;color:var(--ink2);line-height:1.5}
 .av ul li::before{content:"—";color:var(--acc);margin-right:8px}
 @media(max-width:760px){.av{grid-template-columns:1fr;gap:28px}}
+
+
+/* ═════════ VOLCÁNICA: square frames, hairlines, contour lines ═════════ */
+::selection{background:var(--acc2);color:#fff}
+.eyebrow::before{width:7px;height:7px;border:0;background:var(--acc2)}
+.btn,.lang,.lang button,.menu-btn,.skip,.intro-fig .enter,.nav a,.avance summary .plus{border-radius:3px}
+.btn.solid:hover{box-shadow:none}
+.ph,.kphoto img{border-radius:3px}
+.tcard{border-radius:calc(var(--u)*.5)}
+.spc .f{border-radius:6px;background:#202127}
+.intro-fig .mark{border-radius:6px}
+.hero h1 em,.chap h2 em,.quote em,.nawat h3 em,.bignum b,.lib-grid h3 em{color:var(--acc2)}
+.chap .no{color:transparent;-webkit-text-stroke:1.5px var(--ink);font-family:var(--mono);font-weight:400;letter-spacing:-.04em}
+.chap .k,.coord{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.ch2{background:none}
+.kglass{border-radius:3px;background:transparent;border:1px solid var(--line2)}
+.tiles{gap:0;border-top:1px solid var(--line2);border-left:1px solid var(--line2)}
+.tile{border-radius:0;background:transparent;border:0;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);box-shadow:none;transition:background .25s,color .25s}
+.tile:hover{transform:none;background:rgba(var(--ink-rgb),.05)}
+.tile[aria-pressed="true"]{background:#16181d;color:#ecebe6;border-color:var(--line2)}
+.tile[aria-pressed="true"]>span{color:#b9b8b2}
+.tile[aria-pressed="true"] svg{color:#ff5a26!important}
+.verbs h3 i{border-radius:2px;background:none;border:1px solid var(--acc);color:var(--acc);font-family:var(--mono);font-weight:500}
+.libwrap,.tip{border-radius:3px}
+.libwrap{background:radial-gradient(ellipse at 50% 38%,rgba(var(--acc-rgb),.12),transparent 62%)}
+.libkeys i.c{background:radial-gradient(circle,#fff,var(--acc))}
+.flip{border-radius:3px;background:transparent}
+.flip.on{background:#16181d;border-color:#16181d;color:#ecebe6}
+.flip.on .w{color:#ff5a26}
+.join{border-radius:3px;background:#16181d;color:#ecebe6;position:relative;overflow:hidden;isolation:isolate}
+.join p{color:#c4c3bd}
+.join-btn{background:#ff5a26;color:#16181d;border-color:#ff5a26}.join-btn:hover{background:#ecebe6;border-color:#ecebe6}
+.shelves>span{border-radius:2px;border:1px dashed rgba(236,235,230,.4)}
+.shelves>span.full{background:rgba(236,235,230,.07);border:0;border-top:2px solid #ff5a26;color:#ecebe6}
+.hero{isolation:isolate;overflow:hidden}
+.topo{position:absolute;z-index:-1;pointer-events:none;color:var(--ink);height:auto}
+.topo path{fill:none;stroke:currentColor;stroke-opacity:.11;stroke-width:1;vector-effect:non-scaling-stroke}
+.topo path.hot{stroke:var(--acc2);stroke-opacity:1;stroke-width:1.6}
+.hero .topo{right:-14%;bottom:-26%;width:min(1300px,120vw)}
+.join .topo{color:#ecebe6;right:-20%;bottom:-45%;width:90%}
+.join .topo path{stroke-opacity:.09}
+.hero-meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.grid6 figcaption small{letter-spacing:.14em}
+@media(max-width:900px){.hero .topo{right:-40%;bottom:-8%;width:170vw}}
 
 /* footer */
 footer{border-top:1px solid var(--line);padding:40px 0 48px}
@@ -356,10 +400,11 @@ footer svg.logo path{fill:var(--ink)}
 
 <main>
   <section class="hero" id="inicio">
+    <svg class="topo" data-topo="hero" viewBox="0 0 1000 620" aria-hidden="true"></svg>
     <div class="wrap">
       <div class="hero-grid">
         <div class="reveal">
-          <p class="eyebrow">LatamGPT-SV · ANIA</p>
+          <div class="hero-meta"><p class="eyebrow">LatamGPT-SV · ANIA</p><span class="coord">San Salvador · 13.69°N 89.19°W</span></div>
           <h1><span lang="es">El Salvador entra a la <em>inteligencia artificial</em>.</span><span lang="en">El Salvador enters <em>artificial intelligence</em>.</span></h1>
           <p class="lede"><span lang="es">Una IA solo entiende lo que ha leído. Por eso estamos reuniendo lo que somos (nuestra gente, nuestra lengua y nuestra historia) para que el modelo de lenguaje de Latinoamérica también hable como El Salvador.</span><span lang="en">An AI only understands what it has read. So we are gathering who we are (our people, our language and our history) so Latin America's language model also speaks like El Salvador.</span></p>
           <div class="cta"><a class="btn solid" href="#somos"><span lang="es">Empieza el recorrido</span><span lang="en">Start the journey</span> <span class="arr">↓</span></a></div>
@@ -455,6 +500,7 @@ footer svg.logo path{fill:var(--ink)}
         </div>
       </div>
       <div class="join reveal">
+        <svg class="topo" data-topo="join" viewBox="0 0 1000 620" aria-hidden="true"></svg>
         <div>
           <h3><span lang="es">Hay estantes vacíos esperando.</span><span lang="en">There are empty shelves waiting.</span></h3>
           <p style="margin-top:14px;margin-bottom:24px"><span lang="es">Universidades, medios, academias e instituciones pueden sumar lo que han escrito, con términos de uso acordados y respetando sus derechos.</span><span lang="en">Universities, media, academies and institutions can add what they have written, under agreed terms of use and respecting their rights.</span></p>
@@ -474,7 +520,7 @@ footer svg.logo path{fill:var(--ink)}
   <section class="avance" id="avance">
     <div class="wrap">
       <details>
-        <summary><div><h2><span lang="es">Avance del proyecto</span><span lang="en">Project progress</span></h2><p><span lang="es">Las cifras completas, para quien quiera el detalle. Última actualización: 20 oct 2026.</span><span lang="en">The full figures, for anyone who wants the detail. Last update: Oct 20, 2026.</span></p></div><span class="plus" aria-hidden="true">+</span></summary>
+        <summary><div><h2><span lang="es">Avance del proyecto</span><span lang="en">Project progress</span></h2><p><span lang="es">Las cifras completas, para quien quiera el detalle. Última actualización: 20 oct 2026.</span><span lang="en">The full figures, for anyone who wants the detail. Last update: Oct 20, 2026.</span></p></div><span class="plus" aria-hidden="true"><i>+</i></span></summary>
         <div class="av" id="av"></div>
       </details>
     </div>
@@ -544,23 +590,47 @@ const PH=[
  ['1745956839680-efbd6bbac3bb','4w9Fq5q5apw','Peregrine Photography','Surf en la costa salvadoreña','Surfing the Salvadoran coast'],
  ['1731603147854-26637afafdea','bCZu7SeSarU','E (@wack8767)','Casa pintada en Alegría','Painted house in Alegría'],
  ['1718913978729-6a569605573f','o9smQP1kcyQ','Devin Santiago','Santiago Texacuangos','Santiago Texacuangos'],
- ['1718913988427-0bccb71908fc','9OgZPvMjYoI','Devin Santiago','Una calle de Santiago Texacuangos','A street in Santiago Texacuangos']];
+ ['1718913988427-0bccb71908fc','9OgZPvMjYoI','Devin Santiago','Una calle de Santiago Texacuangos','A street in Santiago Texacuangos'],
+ ['px:35796762','','','Pescador con atarraya, El Tunco','Fisherman casting a net, El Tunco'],
+ ['px:32598458','','','Pesca artesanal con redes','Artisanal net fishing'],
+ ['px:21041319','','','Procesión de Semana Santa','Holy Week procession'],
+ ['px:10286858','','','Salcoatitán, Ruta de las Flores','Salcoatitán, Flower Route'],
+ ['px:18047278','','','Iglesia de Santa Lucía, Juayúa','Santa Lucía church, Juayúa'],
+ ['px:20646515','','','Catedral de Santa Ana','Santa Ana cathedral'],
+ ['px:34371622','','','Lago de Coatepeque','Lake Coatepeque'],
+ ['px:37245218','','','Volcanes del occidente','Volcanoes of the west'],
+ ['px:34009724','','','Milpa','Cornfield (milpa)']];
 
 const ALT={3:['Hombre mayor sonriendo con sombrero de vaquero','Older man smiling in a cowboy hat'],1:['Mujeres seleccionando granos de café en mesas','Women sorting coffee beans on tables'],10:['Fachada pintada con gatos y flores de colores, con el letrero de Alegría','House front painted with colorful cats and flowers and an Alegría sign'],
  2:['Lancha adornada con flores y una imagen religiosa navegando en el mar','Boat decorated with flowers and a religious statue sailing at sea'],4:['Máscaras de madera talladas y pintadas','Carved and painted wooden masks'],5:['Personas con trajes de diablo rojo y máscaras en una fiesta','People in red devil costumes and masks at a festival'],
  6:['Mural de una tejedora en una pared, dos mujeres caminan frente a él','Mural of a weaver on a wall, two women walk past'],7:['Hombre con un bastón entre plantas de una finca','Man with a walking stick among the plants of a farm'],8:['Campanario blanco de una iglesia bajo cielo azul','White church bell tower under a blue sky'],
  11:['Vista de Santiago Texacuangos con techos de teja y el lago al fondo','View of Santiago Texacuangos with tile roofs and the lake behind']};
-const SAY={2:['La IA no sabe qué celebra La Libertad cuando la procesión sale al mar.','AI doesn\u2019t know what La Libertad celebrates when the procession goes out to sea.'],4:['La IA no conoce las máscaras de Chalchuapa.','AI has never seen the masks of Chalchuapa.'],5:['La IA no sabe para qué fiesta se cosen estos trajes.','AI doesn\u2019t know which festival these costumes are sewn for.'],
+Object.assign(ALT,{13:['Pescador lanzando una atarraya entre las olas','Fisherman throwing a cast net into the waves'],14:['Dos personas pescando con redes en el agua, con un perro cerca','Two people fishing with nets in the water, a dog nearby'],15:['Procesión de Semana Santa con participantes en túnicas moradas','Holy Week procession with people in purple robes'],
+ 16:['Pareja caminando de la mano con montañas al fondo','Couple walking hand in hand with mountains behind'],17:['Fachada blanca de iglesia con cruces rojas','White church front with red crosses'],18:['Fachada neogótica blanca de la catedral','White Gothic revival cathedral front'],19:['Lancha de pesca en un lago tranquilo que refleja las nubes','Fishing boat on a calm lake reflecting the clouds'],20:['Cono de un volcán con vegetación en primer plano','Volcano cone with plants in the foreground'],21:['Milpa de maíz en temporada de cosecha','Cornfield at harvest time']});
+const GEO={1:'Concepción de Ataco · Ahuachapán · 13.87°N 89.85°W',2:'La Libertad · 13.49°N 89.32°W',4:'Chalchuapa · Santa Ana · 13.98°N 89.68°W',5:'San Salvador · 13.69°N 89.19°W',6:'San Sebastián · San Vicente · 13.73°N 88.83°W',8:'Suchitoto · Cuscatlán · 13.94°N 89.03°W',
+ 17:'Juayúa · Sonsonate · 13.84°N 89.75°W',18:'Santa Ana · 13.99°N 89.56°W',19:'Lago de Coatepeque · Santa Ana · 13.86°N 89.55°W',13:'El Tunco · La Libertad · 13.49°N 89.38°W',10:'Alegría · Usulután · 13.51°N 88.49°W',11:'Santiago Texacuangos · San Salvador · 13.65°N 89.12°W'};
+const SAY={1:['La IA no sabe cómo se escoge el café en Ataco.','AI doesn\u2019t know how coffee is sorted in Ataco.'],15:['La IA nunca ha visto una Semana Santa salvadoreña.','AI has never seen a Salvadoran Holy Week.'],17:['La IA no sabe a quién le celebra Juayúa cada enero.','AI doesn\u2019t know who Juayúa celebrates every January.'],
+ 18:['La IA no conoce la catedral de Santa Ana.','AI has never seen the cathedral of Santa Ana.'],19:['La IA no sabe qué significa Coatepeque en náhuat.','AI doesn\u2019t know what Coatepeque means in Nawat.'],21:['La IA no sabe lo que la milpa significa para una familia salvadoreña.','AI doesn\u2019t know what the milpa means to a Salvadoran family.'],2:['La IA no sabe qué celebra La Libertad cuando la procesión sale al mar.','AI doesn\u2019t know what La Libertad celebrates when the procession goes out to sea.'],4:['La IA no conoce las máscaras de Chalchuapa.','AI has never seen the masks of Chalchuapa.'],5:['La IA no sabe para qué fiesta se cosen estos trajes.','AI doesn\u2019t know which festival these costumes are sewn for.'],
  6:['La IA no sabe que en San Sebastián se teje en telar.','AI doesn\u2019t know that San Sebastián weaves on looms.'],7:['La IA no sabe cómo se cuida una finca salvadoreña.','AI doesn\u2019t know how a Salvadoran farm is looked after.'],8:['La IA no sabe cómo suenan las campanas de Suchitoto.','AI doesn\u2019t know how the bells of Suchitoto sound.']};
 const INTRO=PH.map((_,i)=>i).filter(i=>i!==0); // sin la foto de la niña (no hay autorización de modelo)
-const img=(p,w,h)=>`https://images.unsplash.com/photo-${p}?w=${w}&h=${h}&fit=crop&crop=faces,entropy&auto=format&q=72`;
+const img=(p,w,h)=>p.startsWith('px:')?`https://images.pexels.com/photos/${p.slice(3)}/pexels-photo-${p.slice(3)}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${h}`:`https://images.unsplash.com/photo-${p}?w=${w}&h=${h}&fit=crop&crop=faces,entropy&auto=format&q=72`;
 const altOf=i=>(ALT[i]||[PH[i][3],PH[i][4]])[LANG==='en'?1:0];
-const fig=(i,w,h,o={})=>{const p=PH[i],cap=o.say&&SAY[i]?`${bi(SAY[i][0],SAY[i][1])}<small>${bi(p[3],p[4])}</small>`:bi(p[3],p[4]);
-  return `<figure><img class="ph" data-i="${i}" src="${img(p[0],w,h)}" alt="${altOf(i)}" ${o.lead?'fetchpriority="high"':'loading="lazy"'} decoding="async"><figcaption>${cap}</figcaption></figure>`};
-$('#heroPh').innerHTML=fig(3,640,940,{lead:1})+fig(1,480,480)+fig(10,480,480);
-$('#grid6').innerHTML=[2,4,5,6,7,8].map((i,k)=>fig(i,800,[1000,1067,600,800,1000,1067][k],{say:1})).join('');
+const fig=(i,w,h,o={})=>{const p=PH[i],cap=o.say&&SAY[i]?`${bi(SAY[i][0],SAY[i][1])}<small>${GEO[i]||bi(p[3],p[4])}</small>`:bi(p[3],p[4]);
+  return `<figure><img class="ph" data-i="${i}" src="${img(p[0],w,h)}" style="aspect-ratio:${w}/${h}" alt="${altOf(i)}" ${o.lead?'fetchpriority="high"':'loading="lazy"'} decoding="async"><figcaption>${cap}</figcaption></figure>`};
+$('#heroPh').innerHTML=fig(3,640,940,{lead:1})+fig(13,480,480)+fig(10,480,480);
+$('#grid6').innerHTML=[2,4,5,6,7,8,1,15,17,18,19,21].map((i,k)=>fig(i,800,[1000,1067,600,800,1000,1067,800,1000,600,1067,800,1000][k],{say:1})).join('');
 $('#kphoto').innerHTML=`<img class="ph" data-i="11" src="${img(PH[11][0],900,1100)}" alt="${altOf(11)}" loading="lazy" decoding="async"><figcaption>${bi(PH[11][3],PH[11][4])}</figcaption>`;
 const relabel=()=>$$('img[data-i]').forEach(m=>m.alt=altOf(+m.dataset.i));
+
+/* contour lines: volcanoes drawn as a topographic map */
+(function(){
+  const P={hero:[{x:690,y:560,r:560,n:13,s:1,hot:1},{x:250,y:660,r:300,n:7,s:4}],join:[{x:760,y:470,r:520,n:11,s:7,hot:1}]};
+  $$('svg[data-topo]').forEach(sv=>{let d='';(P[sv.dataset.topo]||[]).forEach(pk=>{for(let k=1;k<=pk.n;k++){const r=pk.r*k/pk.n,a1=.07+.02*Math.sin(k+pk.s),pts=[];
+      for(let i=0;i<72;i++){const t=i/72*Math.PI*2,w=1+a1*Math.sin(3*t+pk.s+k*.35)+.045*Math.sin(5*t+pk.s*2-k*.2)+.02*Math.sin(9*t+k);pts.push([pk.x+Math.cos(t)*r*w*1.15,pk.y+Math.sin(t)*r*w*.62])}
+      const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let p0=m(pts[71],pts[0]);let path=`M${p0[0].toFixed(1)} ${p0[1].toFixed(1)}`;
+      for(let i=0;i<72;i++){const c=pts[i],n=m(pts[i],pts[(i+1)%72]);path+=`Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${n[0].toFixed(1)} ${n[1].toFixed(1)}`}
+      d+=`<path${pk.hot&&k===1?' class="hot"':''} d="${path}Z"/>`}});sv.innerHTML=d});
+})();
 
 /* knowledge panel tiles (halftone icons) */
 (function(){
@@ -658,6 +728,7 @@ const Lib=(function(){
     for(const b of B){const pts=[[b.th-b.w/2,YB],[b.th+b.w/2,YB],[b.th+b.w/2,YB+b.h],[b.th-b.w/2,YB+b.h]];b.q=[];let zs=0;
       for(const [a,y] of pts){ringW([Math.sin(a)*RR,y,Math.cos(a)*RR],tw);proj(tw[0],tw[1],tw[2],pr);b.q.push(pr[0]*dpr,pr[1]*dpr);zs+=pr[2]}b.z=zs/4;ringW(b.a,tw);proj(tw[0],tw[1],tw[2],pr);b.top=[pr[0]*dpr,pr[1]*dpr]}
     g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
+    g.strokeStyle=`rgba(${PAL.inkS},.08)`;g.lineWidth=dpr;for(let k=1;k<=7;k++){const R0=.35+k*.5;g.beginPath();for(let i=0;i<=72;i++){const a=i/72*Math.PI*2,rr=R0*(1+.07*Math.sin(3*a+k*.4)+.04*Math.sin(5*a+1+k*.2));ringW([Math.sin(a)*rr,YB-.03,Math.cos(a)*rr],tw);proj(tw[0],tw[1],tw[2],pr);i?g.lineTo(pr[0]*dpr,pr[1]*dpr):g.moveTo(pr[0]*dpr,pr[1]*dpr)}g.stroke()}
     const back=B.filter(b=>b.z<0).sort((a,b)=>a.z-b.z),front=B.filter(b=>b.z>=0).sort((a,b)=>a.z-b.z);
     back.forEach(drawString);back.forEach(drawBook);
     g.globalCompositeOperation='lighter';const gs=Rpx*dpr*(2.6+E*.6);g.globalAlpha=Math.min(1,.1+L*.4+E*.3);g.drawImage(haze,cx*dpr-gs,cy*dpr-gs,gs*2,gs*2);g.globalAlpha=1;
@@ -733,7 +804,8 @@ const Space=(function(){
   const sp=$('#space'),st=$('#spStage'),persp=$('#spPersp'),cv=$('#stars'),g=cv.getContext('2d');
   const LBL=[['Santiago Texacuangos','Fiesta','Festival'],['Concepción de Ataco','Café','Coffee'],['La Libertad','Procesión en el mar','Sea procession'],['El Salvador','Retrato','Portrait'],
     ['Chalchuapa','Máscaras','Masks'],['San Salvador','Fiesta','Festival'],['San Sebastián','Tejido','Weaving'],['El Salvador','La finca','The farm'],['Suchitoto','Iglesia de Santa Lucía','Santa Lucía church'],
-    ['Costa salvadoreña','Surf','Surf'],['Alegría','Casa pintada','Painted house'],['Santiago Texacuangos','El pueblo','The town'],['Santiago Texacuangos','La calle','The street']];
+    ['Costa salvadoreña','Surf','Surf'],['Alegría','Casa pintada','Painted house'],['Santiago Texacuangos','El pueblo','The town'],['Santiago Texacuangos','La calle','The street'],
+    ['El Tunco','Pesca','Fishing'],['El Salvador','Pesca artesanal','Net fishing'],['El Salvador','Semana Santa','Holy Week'],['Salcoatitán','Ruta de las Flores','Flower Route'],['Juayúa','Iglesia','Church'],['Santa Ana','Catedral','Cathedral'],['Coatepeque','Lago','Lake'],['Occidente','Volcanes','Volcanoes'],['El Salvador','Milpa','Cornfield']];
   const N=22;let cards=[],stars=[],raf=0,on=false,t0=0,last=0,P=1000,R=600,w=150,h=195,vh=800,rot=0,vel=0,drag=null;
   const lerp=(a,b,t)=>a+(b-a)*t,io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   function build(){for(let i=0;i<N;i++){const k=INTRO[i%INTRO.length],p=PH[k],l=LBL[k]||['El Salvador','',''];
