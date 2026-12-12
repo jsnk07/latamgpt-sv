@@ -22,6 +22,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://jsnk07.github.io/latamgpt-sv/og.jpg">
 <meta name="description" content="Nuestra gente, nuestra lengua y nuestra historia, dentro de un modelo de lenguaje hecho en Latinoamérica, para Latinoamérica.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121a33'/%3E%3Cpath d='M32 16l18 30H14z' fill='%23e8a93a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://images.unsplash.com">
 <meta name="author" content="Juan José Barrera Montano">
 <meta name="designer" content="jsnk07">
 <style>
@@ -33,7 +35,7 @@
   --mono:GeistMono,ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease:cubic-bezier(.2,.7,.1,1);
   /* day: paper, navy ink, flag blue, maize */
-  --bg:#f5f0e6;--bg-rgb:245,240,230;--paper2:#fbf8f2;--ink:#121a33;--ink-rgb:18,26,51;--ink2:#2e3756;--dim:#5b6380;--mute:#8a8ea0;
+  --bg:#f5f0e6;--bg-rgb:245,240,230;--paper2:#fbf8f2;--ink:#121a33;--ink-rgb:18,26,51;--ink2:#2e3756;--dim:#5b6380;--mute:#666b82;
   --acc:#1e4fd1;--acc-rgb:30,79,209;--acc2:#e8a93a;--acc2-rgb:232,169,58;
   --line:rgba(var(--ink-rgb),.12);--line2:rgba(var(--ink-rgb),.22);
 }
@@ -49,7 +51,7 @@ a{color:inherit}
 .mono{font-family:var(--mono)}
 h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:.98}
 .lede{color:var(--dim);font-size:clamp(16px,1.4vw,19px);line-height:1.55;max-width:56ch}
-.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid var(--line2);transition:background .3s,color .3s,border-color .3s}
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid var(--line2);transition:background .3s,color .3s,border-color .3s}
 .btn:hover{border-color:var(--acc)}
 .btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn.solid:hover{background:var(--acc);border-color:var(--acc);box-shadow:0 0 40px rgba(var(--acc-rgb),.35)}
@@ -113,7 +115,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:.98}
 
 
 /* ═════════ NIGHT SCOPES (intro + library): same tokens, night values ═════════ */
-#intro,.night{--bg:#0a1024;--bg-rgb:10,16,36;--ink:#f2eee4;--ink-rgb:242,238,228;--ink2:#c9ccd8;--dim:#8c93ad;--mute:#566082;
+#intro,.night{--bg:#0a1024;--bg-rgb:10,16,36;--ink:#f2eee4;--ink-rgb:242,238,228;--ink2:#c9ccd8;--dim:#8c93ad;--mute:#7a84a6;
   --acc:#f2b33d;--acc-rgb:242,179,61;--acc2:#3d6bff;--acc2-rgb:61,107,255;--book1-rgb:24,34,68;--book2-rgb:132,150,200;
   --line:rgba(var(--ink-rgb),.1);--line2:rgba(var(--ink-rgb),.2);color:var(--ink)}
 html[data-lang="es"] [lang="en"],html[data-lang="en"] [lang="es"]{display:none!important}
@@ -143,7 +145,8 @@ html[data-lang="es"] [lang="en"],html[data-lang="en"] [lang="es"]{display:none!i
   .nav a{font-size:18px;padding:14px 4px;border-bottom:1px solid var(--line);border-radius:0}
   .menu-btn{display:block;margin-left:auto}
 }
-@media(max-width:420px){.brand span{display:none}}
+.lang-m{display:none}
+@media(max-width:560px){.top>.lang{display:none}.nav .lang-m{display:flex;align-self:flex-start;margin-top:16px}.nav .lang-m button{font-size:13px;padding:8px 16px}}
 
 /* ═════════ BASE PIECES ═════════ */
 section{position:relative;scroll-margin-top:64px}
@@ -154,7 +157,8 @@ section{position:relative;scroll-margin-top:64px}
 figure{margin:0}
 .ph{display:block;width:100%;height:auto;object-fit:cover;border-radius:18px;background:rgba(var(--ink-rgb),.07)}
 figcaption{margin-top:10px;font-size:13px;color:var(--dim);line-height:1.4}
-figcaption small{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-left:6px}
+figcaption small{display:block;margin-top:4px;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.grid6 figcaption{font-size:15px;color:var(--ink2);letter-spacing:-.01em}
 
 /* chapter opener: big number + title, editorial */
 .chap{display:grid;grid-template-columns:minmax(90px,.22fr) 1fr;gap:28px;align-items:start;margin-bottom:56px}
@@ -165,7 +169,7 @@ figcaption small{font:500 10px var(--mono);letter-spacing:.12em;text-transform:u
 @media(max-width:720px){.chap{grid-template-columns:1fr;gap:6px;margin-bottom:36px}}
 
 /* ═════════ HERO ═════════ */
-.hero{padding:132px 0 72px}
+.hero{padding:132px 0 40px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:end}
 .hero h1{font-size:clamp(48px,7vw,116px);letter-spacing:-.055em;line-height:.92;margin:22px 0 26px}
 .hero h1 em{font-style:normal;color:var(--acc)}
@@ -175,8 +179,6 @@ figcaption small{font:500 10px var(--mono);letter-spacing:.12em;text-transform:u
 .hero-ph figure:first-child .ph{aspect-ratio:3/4.4}
 .hero-ph figure .ph{aspect-ratio:1/1}
 .hero-ph figcaption{font-size:12px}
-.ribbon{margin-top:72px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
-.ribbon b{font-size:clamp(26px,2.6vw,36px);font-weight:500;letter-spacing:-.04em;color:var(--ink);margin-right:8px;font-variant-numeric:tabular-nums}
 @media(max-width:900px){.hero{padding-top:104px}.hero-grid{grid-template-columns:1fr;gap:36px}}
 
 /* ═════════ CH 1 · LO QUE SOMOS ═════════ */
@@ -196,18 +198,17 @@ figcaption small{font:500 10px var(--mono);letter-spacing:.12em;text-transform:u
 .bignum p{font-size:clamp(20px,2.1vw,30px);letter-spacing:-.025em;line-height:1.2;max-width:18ch;padding-bottom:10px}
 @media(max-width:760px){.bignum{grid-template-columns:1fr;gap:12px}}
 /* knowledge panel: glass over a blurred Salvadoran photo */
-.kpanel{position:relative;border-radius:36px;padding:clamp(18px,4vw,56px);overflow:hidden;isolation:isolate}
-.kpanel::before{content:"";position:absolute;inset:-40px;z-index:-1;background:var(--kbg) center/cover;filter:blur(28px) saturate(1.25);transform:scale(1.08)}
-.kpanel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,rgba(var(--bg-rgb),.15),rgba(18,26,51,.25))}
-.kglass{border-radius:28px;background:rgba(251,248,242,.78);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.6);box-shadow:0 30px 80px -30px rgba(18,26,51,.45);padding:clamp(20px,3vw,36px)}
+.kpanel{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:16px;align-items:stretch}
+.kphoto{position:relative;min-height:320px}
+.kphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:28px;display:block;background:rgba(var(--ink-rgb),.07)}
+.kphoto figcaption{position:absolute;left:18px;bottom:16px;margin:0;color:#fff;font-size:13px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.kglass{border-radius:28px;background:var(--paper2);border:1px solid var(--line);padding:clamp(20px,3vw,36px)}
 .khead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .khead h3{font-size:clamp(22px,2.2vw,30px);font-weight:700;letter-spacing:-.03em}
 .khead p{margin-top:6px;font-size:14.5px;color:var(--dim)}
 .live{display:flex;align-items:center;gap:8px;font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);white-space:nowrap;padding-top:6px}
-.live i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(var(--acc-rgb),.15);animation:breathe 2.4s ease-in-out infinite}
-@keyframes breathe{50%{opacity:.4}}
-.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:26px}
-.tile{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 10px 16px;border-radius:20px;background:rgba(255,255,255,.75);border:1.5px solid transparent;box-shadow:0 1px 0 rgba(18,26,51,.04),0 8px 24px -14px rgba(18,26,51,.25);text-align:center;transition:border-color .25s,transform .25s,background .25s}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 10px 16px;border-radius:20px;background:#fff;border:1.5px solid var(--line);text-align:center;transition:border-color .25s,transform .25s,background .25s}
 .tile:hover{transform:translateY(-2px)}
 .tile[aria-pressed="true"]{border-color:var(--acc);background:#fff}
 .tile svg{width:64px;height:64px;display:block}
@@ -219,13 +220,13 @@ figcaption small{font:500 10px var(--mono);letter-spacing:.12em;text-transform:u
 .kfoot{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--dim)}
 .kfoot b{color:var(--acc);font-weight:700;margin-right:6px}
 .kfoot svg{width:20px;height:20px;vertical-align:-4px;margin-right:6px;color:var(--acc)}
-@media(max-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:560px){.live{display:none}.tiles{grid-template-columns:repeat(2,1fr)}.kdetail{grid-template-columns:1fr}.kpanel{border-radius:26px}.kglass{border-radius:22px}}
+@media(max-width:1000px){.kpanel{grid-template-columns:1fr}.kphoto{min-height:0;aspect-ratio:16/9}}
+@media(max-width:560px){.live{display:none}.tiles{grid-template-columns:repeat(2,1fr)}.kdetail{grid-template-columns:1fr}.kglass{border-radius:22px}.kphoto img{border-radius:22px}}
 .verbs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:88px 0 0;border-top:1px solid var(--line)}
 .verbs div{padding:26px 24px 30px 0}
 .verbs div+div{padding-left:24px;border-left:1px solid var(--line)}
 .verbs h3{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.045em}
-.verbs h3 i{font-style:normal;color:var(--acc)}
+.verbs h3 i{font-style:normal;display:inline-grid;place-items:center;width:1.15em;height:1.15em;border-radius:50%;background:var(--acc2);color:#121a33;font-size:.55em;font-weight:700;letter-spacing:0;vertical-align:.3em;margin-right:.15em}
 .verbs p{margin-top:10px;font-size:15px;line-height:1.55;color:var(--dim);max-width:34ch}
 @media(max-width:760px){.verbs{grid-template-columns:1fr}.verbs div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
 
@@ -272,9 +273,11 @@ figcaption small{font:500 10px var(--mono);letter-spacing:.12em;text-transform:u
 .join{margin-top:96px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:44px;border-radius:28px;background:var(--acc);color:#fff}
 .join h3{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.045em;line-height:1.02}
 .join p{font-size:16px;line-height:1.6;color:rgba(255,255,255,.85)}
+.join-btn{background:#fff;color:#121a33;border-color:#fff}.join-btn:hover{background:var(--acc2);border-color:var(--acc2)}
+.join-btn[hidden]{display:none}
 .shelves{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .shelves>span{display:flex;flex-direction:column;justify-content:flex-end;min-height:120px;padding:14px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.5);font-size:14px;font-weight:500}
-.shelves>span.full{border:0;background:rgba(255,255,255,.16)}
+.shelves>span.full{border:0;background:var(--acc2);color:#121a33}
 .shelves small{font:500 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
 @media(max-width:900px){.nawat,.join{grid-template-columns:1fr;gap:32px}.join{padding:28px 22px}.shelves{grid-template-columns:1fr 1fr}}
 
@@ -345,6 +348,7 @@ footer svg.logo path{fill:var(--ink)}
     <a href="#lee"><b>2</b><span lang="es">Lo que la IA lee</span><span lang="en">What AI reads</span></a>
     <a href="#viene"><b>3</b><span lang="es">Lo que viene</span><span lang="en">What's next</span></a>
     <a href="#avance"><span lang="es">Avance</span><span lang="en">Progress</span></a>
+    <div class="lang lang-m" role="group" aria-label="Idioma / Language"><button data-l="es" aria-pressed="true">Español</button><button data-l="en" aria-pressed="false">English</button></div>
   </nav>
   <div class="lang" role="group" aria-label="Idioma / Language"><button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button></div>
   <button class="menu-btn" id="menuBtn" aria-expanded="false"><span lang="es">Menú</span><span lang="en">Menu</span></button>
@@ -361,11 +365,6 @@ footer svg.logo path{fill:var(--ink)}
           <div class="cta"><a class="btn solid" href="#somos"><span lang="es">Empieza el recorrido</span><span lang="en">Start the journey</span> <span class="arr">↓</span></a></div>
         </div>
         <div class="hero-ph reveal" id="heroPh"></div>
-      </div>
-      <div class="ribbon reveal">
-        <a href="#somos" style="text-decoration:none;color:inherit"><b>1</b><span lang="es">Lo que somos</span><span lang="en">Who we are</span></a>
-        <a href="#lee" style="text-decoration:none;color:inherit"><b>2</b><span lang="es">Lo que la IA está leyendo</span><span lang="en">What AI is reading</span></a>
-        <a href="#viene" style="text-decoration:none;color:inherit"><b>3</b><span lang="es">Lo que viene</span><span lang="en">What comes next</span></a>
       </div>
     </div>
   </section>
@@ -392,17 +391,18 @@ footer svg.logo path{fill:var(--ink)}
         <div><p class="k"><span lang="es">Lo que la IA está leyendo</span><span lang="en">What AI is reading</span></p>
           <h2><span lang="es">Lo que el modelo <em>aprende de nosotros</em>.</span><span lang="en">What the model <em>learns from us</em>.</span></h2></div>
       </div>
-      <div class="bignum reveal"><b data-count="63014">0</b><p><span lang="es">documentos salvadoreños ya están en el corpus.</span><span lang="en">Salvadoran documents are already in the corpus.</span></p></div>
+      <div class="bignum reveal"><b data-count="63014">63,014</b><p><span lang="es">documentos salvadoreños ya están en el corpus.</span><span lang="en">Salvadoran documents are already in the corpus.</span></p></div>
       <div class="kpanel reveal" id="kpanel">
+        <figure class="kphoto" id="kphoto"></figure>
         <div class="kglass">
           <div class="khead">
-            <div><h3><span lang="es">Lo que la IA está leyendo</span><span lang="en">What AI is reading</span></h3><p><span lang="es">Seis tipos de conocimiento salvadoreño · toca uno</span><span lang="en">Six kinds of Salvadoran knowledge · tap one</span></p></div>
-            <span class="live"><i></i><span lang="es">Corpus nacional</span><span lang="en">National corpus</span></span>
+            <div><h3><span lang="es">Seis tipos de conocimiento</span><span lang="en">Six kinds of knowledge</span></h3><p><span lang="es">Toca uno. «En el portal»: ya lo encontramos y se está descargando.</span><span lang="en">Tap one. "On the portal": found and being downloaded.</span></p></div>
+            <span class="live"><span lang="es">Datos al 20 oct 2026</span><span lang="en">Data as of Oct 20, 2026</span></span>
           </div>
           <div class="tiles" id="tiles" role="group"></div>
           <div class="kdetail" id="kdetail" aria-live="polite"></div>
           <div class="kfoot">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><b>2.37 B</b><span lang="es">tokens registrados hasta hoy</span><span lang="en">tokens recorded so far</span></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><b>2.37 B</b><span lang="es">tokens registrados al 20 oct</span><span lang="en">tokens recorded as of Oct 20</span></span>
             <span><span lang="es">Fuentes: Portal de transparencia · Corpus legal · Corpus náhuat</span><span lang="en">Sources: Transparency portal · Legal corpus · Nawat corpus</span></span>
           </div>
         </div>
@@ -457,7 +457,8 @@ footer svg.logo path{fill:var(--ink)}
       <div class="join reveal">
         <div>
           <h3><span lang="es">Hay estantes vacíos esperando.</span><span lang="en">There are empty shelves waiting.</span></h3>
-          <p style="margin-top:14px"><span lang="es">Universidades, medios, academias e instituciones pueden sumar lo que han escrito, con términos de uso acordados y respetando sus derechos.</span><span lang="en">Universities, media, academies and institutions can add what they have written, under agreed terms of use and respecting their rights.</span></p>
+          <p style="margin-top:14px;margin-bottom:24px"><span lang="es">Universidades, medios, academias e instituciones pueden sumar lo que han escrito, con términos de uso acordados y respetando sus derechos.</span><span lang="en">Universities, media, academies and institutions can add what they have written, under agreed terms of use and respecting their rights.</span></p>
+          <a class="btn join-btn" id="joinBtn" hidden><span lang="es">Sumar mi institución</span><span lang="en">Add my institution</span> <span class="arr">→</span></a>
         </div>
         <div class="shelves">
           <span class="full"><small><span lang="es">Hoy</span><span lang="en">Today</span></small><span lang="es">Portal de transparencia</span><span lang="en">Transparency portal</span></span>
@@ -473,7 +474,7 @@ footer svg.logo path{fill:var(--ink)}
   <section class="avance" id="avance">
     <div class="wrap">
       <details>
-        <summary><div><h2><span lang="es">Avance del proyecto</span><span lang="en">Project progress</span></h2><p><span lang="es">Las cifras completas, para quien quiera el detalle. Última actualización: 20 oct.</span><span lang="en">The full figures, for anyone who wants the detail. Last update: Oct 20.</span></p></div><span class="plus" aria-hidden="true">+</span></summary>
+        <summary><div><h2><span lang="es">Avance del proyecto</span><span lang="en">Project progress</span></h2><p><span lang="es">Las cifras completas, para quien quiera el detalle. Última actualización: 20 oct 2026.</span><span lang="en">The full figures, for anyone who wants the detail. Last update: Oct 20, 2026.</span></p></div><span class="plus" aria-hidden="true">+</span></summary>
         <div class="av" id="av"></div>
       </details>
     </div>
@@ -520,11 +521,13 @@ const T=(es,en)=>LANG==='en'?en:es;
 function setLang(l){LANG=l;document.documentElement.dataset.lang=l;document.documentElement.lang=l;
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('lgsv-lang',l)}catch(e){}}
 setLang(LANG);
-$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$$('.lang button').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);relabel()});
 const menuBtn=$('#menuBtn'),nav=$('#nav');
 menuBtn.onclick=()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)};
 $$('#nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded',false)}));
 $('#brandAnia').setAttribute('d',ANIA_D);
+const JOIN=''; // contacto para sumar instituciones (mailto: o enlace)
+if(JOIN){const j=$('#joinBtn');j.href=JOIN;j.hidden=false}
 const bi=(es,en)=>`<span lang="es">${es}</span><span lang="en">${en}</span>`;
 
 /* ═════════ PHOTOS (Unsplash, all taken in El Salvador) ═════════ */
@@ -543,10 +546,21 @@ const PH=[
  ['1718913978729-6a569605573f','o9smQP1kcyQ','Devin Santiago','Santiago Texacuangos','Santiago Texacuangos'],
  ['1718913988427-0bccb71908fc','9OgZPvMjYoI','Devin Santiago','Una calle de Santiago Texacuangos','A street in Santiago Texacuangos']];
 
+const ALT={3:['Hombre mayor sonriendo con sombrero de vaquero','Older man smiling in a cowboy hat'],1:['Mujeres seleccionando granos de café en mesas','Women sorting coffee beans on tables'],10:['Fachada pintada con gatos y flores de colores, con el letrero de Alegría','House front painted with colorful cats and flowers and an Alegría sign'],
+ 2:['Lancha adornada con flores y una imagen religiosa navegando en el mar','Boat decorated with flowers and a religious statue sailing at sea'],4:['Máscaras de madera talladas y pintadas','Carved and painted wooden masks'],5:['Personas con trajes de diablo rojo y máscaras en una fiesta','People in red devil costumes and masks at a festival'],
+ 6:['Mural de una tejedora en una pared, dos mujeres caminan frente a él','Mural of a weaver on a wall, two women walk past'],7:['Hombre con un bastón entre plantas de una finca','Man with a walking stick among the plants of a farm'],8:['Campanario blanco de una iglesia bajo cielo azul','White church bell tower under a blue sky'],
+ 11:['Vista de Santiago Texacuangos con techos de teja y el lago al fondo','View of Santiago Texacuangos with tile roofs and the lake behind']};
+const SAY={2:['La IA no sabe qué celebra La Libertad cuando la procesión sale al mar.','AI doesn\u2019t know what La Libertad celebrates when the procession goes out to sea.'],4:['La IA no conoce las máscaras de Chalchuapa.','AI has never seen the masks of Chalchuapa.'],5:['La IA no sabe para qué fiesta se cosen estos trajes.','AI doesn\u2019t know which festival these costumes are sewn for.'],
+ 6:['La IA no sabe que en San Sebastián se teje en telar.','AI doesn\u2019t know that San Sebastián weaves on looms.'],7:['La IA no sabe cómo se cuida una finca salvadoreña.','AI doesn\u2019t know how a Salvadoran farm is looked after.'],8:['La IA no sabe cómo suenan las campanas de Suchitoto.','AI doesn\u2019t know how the bells of Suchitoto sound.']};
+const INTRO=PH.map((_,i)=>i).filter(i=>i!==0); // sin la foto de la niña (no hay autorización de modelo)
 const img=(p,w,h)=>`https://images.unsplash.com/photo-${p}?w=${w}&h=${h}&fit=crop&crop=faces,entropy&auto=format&q=72`;
-const fig=(i,w,h)=>{const p=PH[i];return `<figure><img class="ph" src="${img(p[0],w,h)}" alt="${p[3]}" loading="lazy" decoding="async"><figcaption>${bi(p[3],p[4])}</figcaption></figure>`};
-$('#heroPh').innerHTML=fig(0,640,940)+fig(1,480,480)+fig(3,480,480);
-$('#grid6').innerHTML=[2,4,5,6,7,8].map((i,k)=>fig(i,600,[750,800,450,600,750,800][k])).join('');
+const altOf=i=>(ALT[i]||[PH[i][3],PH[i][4]])[LANG==='en'?1:0];
+const fig=(i,w,h,o={})=>{const p=PH[i],cap=o.say&&SAY[i]?`${bi(SAY[i][0],SAY[i][1])}<small>${bi(p[3],p[4])}</small>`:bi(p[3],p[4]);
+  return `<figure><img class="ph" data-i="${i}" src="${img(p[0],w,h)}" alt="${altOf(i)}" ${o.lead?'fetchpriority="high"':'loading="lazy"'} decoding="async"><figcaption>${cap}</figcaption></figure>`};
+$('#heroPh').innerHTML=fig(3,640,940,{lead:1})+fig(1,480,480)+fig(10,480,480);
+$('#grid6').innerHTML=[2,4,5,6,7,8].map((i,k)=>fig(i,800,[1000,1067,600,800,1000,1067][k],{say:1})).join('');
+$('#kphoto').innerHTML=`<img class="ph" data-i="11" src="${img(PH[11][0],900,1100)}" alt="${altOf(11)}" loading="lazy" decoding="async"><figcaption>${bi(PH[11][3],PH[11][4])}</figcaption>`;
+const relabel=()=>$$('img[data-i]').forEach(m=>m.alt=altOf(+m.dataset.i));
 
 /* knowledge panel tiles (halftone icons) */
 (function(){
@@ -560,16 +574,15 @@ $('#grid6').innerHTML=[2,4,5,6,7,8].map((i,k)=>fig(i,600,[750,800,450,600,750,80
    voz:'<path d="M10 28h5v8h-5z M19 20h5v24h-5z M28 12h5v40h-5z M37 18h5v28h-5z M46 25h5v14h-5z"/>'};
   const EX=[
    ['ley','Leyes','Laws','2.00 B tokens','Leyes, decretos y reglamentos de la República. El modelo aprende cómo se escribe y se aplica nuestra ley.','Laws, decrees and regulations of the Republic. The model learns how our law is written and applied.','Corpus legal','Legal corpus'],
-   ['nawat','Náhuat','Nawat','takat · hombre','Diccionarios, gramáticas y libros escolares en náhuat, la lengua originaria que todavía se habla en El Salvador.','Dictionaries, grammars and textbooks in Nawat, the Indigenous language still spoken in El Salvador.','Corpus náhuat · en laboratorio','Nawat corpus · in the lab'],
-   ['salud','Salud','Health','39,108 docs','Informes y documentos públicos del Ministerio de Salud y del Seguro Social: cómo funciona nuestro sistema de salud.','Public reports and documents from the Ministry of Health and Social Security: how our health system works.','Portal de transparencia','Transparency portal'],
-   ['estado','Estado','The State','324,031 docs','Presidencia, ministerios y autónomas publican sus decisiones. El modelo aprende cómo rinde cuentas el Estado.','The Presidency, ministries and autonomous bodies publish their decisions. The model learns how the State is accountable.','360 instituciones','360 institutions'],
-   ['registro','Registros','Registries','12,484 docs','Documentos públicos del Centro Nacional de Registros sobre propiedad, empresas y territorio.','Public documents from the National Registry Center on property, businesses and land.','CNR','CNR'],
-   ['voz','Voz','Voice','yek tiutak','Un modelo escucha náhuat hablado, lo escribe y lo revisa con el diccionario: "yek tiutak kujkunpawan" significa "buenas tardes".','A model listens to spoken Nawat, writes it down and checks it against the dictionary: "yek tiutak kujkunpawan" means "good afternoon".','Modelo de voz · ejemplo real','Voice model · real output']];
+   ['nawat','Náhuat','Nawat',['En laboratorio','In the lab'],'Diccionarios, gramáticas y libros escolares en náhuat, la lengua originaria que todavía se habla en El Salvador.','Dictionaries, grammars and textbooks in Nawat, the Indigenous language still spoken in El Salvador.','Corpus náhuat · en laboratorio','Nawat corpus · in the lab'],
+   ['salud','Salud','Health',['39,108 en el portal','39,108 on the portal'],'Informes y documentos públicos del Ministerio de Salud y del Seguro Social: cómo funciona nuestro sistema de salud.','Public reports and documents from the Ministry of Health and Social Security: how our health system works.','Portal de transparencia · en descarga','Transparency portal · downloading'],
+   ['estado','Estado','The State',['324,031 en el portal','324,031 on the portal'],'Presidencia, ministerios y autónomas publican sus decisiones. El modelo aprende cómo rinde cuentas el Estado.','The Presidency, ministries and autonomous bodies publish their decisions. The model learns how the State is accountable.','360 instituciones · en descarga','360 institutions · downloading'],
+   ['registro','Registros','Registries',['12,484 en el portal','12,484 on the portal'],'Documentos públicos del Centro Nacional de Registros sobre propiedad, empresas y territorio.','Public documents from the National Registry Center on property, businesses and land.','CNR · en descarga','CNR · downloading'],
+   ['voz','Voz','Voice',['En laboratorio','In the lab'],'Un modelo escucha náhuat hablado, lo escribe y lo revisa con el diccionario. Algunas palabras están en el capítulo 3.','A model listens to spoken Nawat, writes it down and checks it against the dictionary. Some of the words are in chapter 3.','Modelo de voz','Voice model']];
   const tiles=$('#tiles'),det=$('#kdetail');
-  tiles.innerHTML=EX.map((e,i)=>`<button class="tile" data-i="${i}" aria-pressed="${i===0}"><svg viewBox="0 0 64 64" style="color:var(--acc)" aria-hidden="true">${dots.replace(/id="h(d|b)"/g,(m,k)=>`id="h${k}${i}"`).replace(/url\(#hb\)/,`url(#hb${i})`)}<g fill="url(#hd${i})" transform="translate(0 1)">${ic[e[0]]}</g></svg><b>${bi(e[1],e[2])}</b><span>${e[3]}</span></button>`).join('');
+  tiles.innerHTML=EX.map((e,i)=>`<button class="tile" data-i="${i}" aria-pressed="${i===0}"><svg viewBox="0 0 64 64" style="color:var(--acc)" aria-hidden="true">${dots.replace(/id="h(d|b)"/g,(m,k)=>`id="h${k}${i}"`).replace(/url\(#hb\)/,`url(#hb${i})`)}<g fill="url(#hd${i})" transform="translate(0 1)">${ic[e[0]]}</g></svg><b>${bi(e[1],e[2])}</b><span>${typeof e[3]==='string'?e[3]:bi(e[3][0],e[3][1])}</span></button>`).join('');
   const show=i=>{const e=EX[i];det.innerHTML=`<p>${bi(e[4],e[5])}</p><small>${bi(e[6],e[7])}</small>`;$$('.tile',tiles).forEach(t=>t.setAttribute('aria-pressed',t.dataset.i==i))};
   $$('.tile',tiles).forEach(t=>t.onclick=()=>show(+t.dataset.i));show(0);
-  $('#kpanel').style.setProperty('--kbg',`url("${img(PH[8][0],900,600)}")`);
 })();
 
 /* náhuat: tap to translate */
@@ -655,7 +668,7 @@ const Lib=(function(){
     g.globalCompositeOperation='source-over';front.forEach(drawString);for(const p of pulses)drawPulse(p);front.forEach(drawBook);
     g.font=`500 ${9.5*dpr}px GeistMono, monospace`;g.textAlign='center';
     SHELVES.forEach((sh,s)=>{ringW([Math.sin(s*Math.PI*2/5)*(RR+.24),YB-.13,Math.cos(s*Math.PI*2/5)*(RR+.24)],tw);proj(tw[0],tw[1],tw[2],pr);const dep=clamp((pr[2]+RR)/(2*RR),0,1);
-      g.fillStyle=sh.open?`rgba(${PAL.inkS},${.35*dep})`:`rgba(${PAL.accS},${.15+.75*dep})`;g.fillText(T(sh.es,sh.en).toUpperCase()+(sh.open?T(' · abierto',' · open'):''),pr[0]*dpr,pr[1]*dpr)});
+      g.fillStyle=sh.open?`rgba(${PAL.inkS},${.35*dep})`:`rgba(${PAL.accS},${.15+.75*dep})`;const lb=T(sh.es,sh.en).toUpperCase()+(sh.open?T(' · abierto',' · open'):''),hw=g.measureText(lb).width/2+8*dpr;g.fillText(lb,clamp(pr[0]*dpr,hw,cv.width-hw),pr[1]*dpr)});
     if(running&&visible)raf=requestAnimationFrame(frame);else running=false}
   function inQuad(q,x,y){let s=0;for(let i=0;i<4;i++){const ax=q[i*2],ay=q[i*2+1],bx=q[(i*2+2)%8],by=q[(i*2+3)%8];const c=(bx-ax)*(y-ay)-(by-ay)*(x-ax);if(c!==0){if(s&&Math.sign(c)!==s)return false;s=Math.sign(c)}}return true}
   function bookAt(x,y){x*=dpr;y*=dpr;for(const b of B.filter(b=>b.q).sort((a,b)=>b.z-a.z)){const q=b.q,p=4*dpr;if(inQuad([q[0]-p,q[1]+p,q[2]+p,q[3]+p,q[4]+p,q[5]-p,q[6]-p,q[7]-p],x,y))return b}return null}
@@ -684,6 +697,7 @@ function countUp(el){const to=+el.dataset.count,T0=performance.now();
   (function t(n){const p=RM?1:clamp((n-T0)/1600,0,1);el.textContent=fmt(Math.round(to*ease(p)));if(p<1)requestAnimationFrame(t)})(T0)}
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');rvIO.unobserve(el);
   $$('[data-count]',el).forEach(countUp)}),{threshold:.12});
+const openAv=()=>{$('#avance details').open=true};$$('a[href="#avance"]').forEach(a=>a.addEventListener('click',openAv));if(location.hash==='#avance')openAv();
 function startPage(){$$('.reveal').forEach(el=>rvIO.observe(el))}
 
 /* ═════════ INTRO sequence: corpus tunnel ═════════ */
@@ -694,7 +708,7 @@ const Tunnel=(function(){
   const COLS=11,ROWS=[-1,1],SIDES=[-1,1],urls=[];
   // paper textures: pages of the national corpus
   function build(){
-    PH.forEach(p=>urls.push(img(p[0],360,480)));let k=0;
+    INTRO.forEach(i=>urls.push(img(PH[i][0],360,480)));let k=0;
     SIDES.forEach(sd=>ROWS.forEach(rw=>{for(let i=0;i<COLS;i++){const el=document.createElement('div');el.className='tcard';el.style.backgroundImage='url('+urls[(k*7+3)%urls.length]+')';k++;stage.appendChild(el);cards.push({el,sd,rw,i})}}));
   }
   function size(){U=Math.min(innerHeight,innerWidth*(innerWidth<innerHeight?1.1:.62))/100;P=U*95;intro.style.setProperty('--P',P+'px');intro.style.setProperty('--u',U+'px');
@@ -722,7 +736,7 @@ const Space=(function(){
     ['Costa salvadoreña','Surf','Surf'],['Alegría','Casa pintada','Painted house'],['Santiago Texacuangos','El pueblo','The town'],['Santiago Texacuangos','La calle','The street']];
   const N=22;let cards=[],stars=[],raf=0,on=false,t0=0,last=0,P=1000,R=600,w=150,h=195,vh=800,rot=0,vel=0,drag=null;
   const lerp=(a,b,t)=>a+(b-a)*t,io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-  function build(){for(let i=0;i<N;i++){const k=i%PH.length,p=PH[k],l=LBL[k]||['El Salvador','',''];
+  function build(){for(let i=0;i<N;i++){const k=INTRO[i%INTRO.length],p=PH[k],l=LBL[k]||['El Salvador','',''];
       const face=c=>`<div class="f${c}"><img src="${img(p[0],320,420)}" alt="" draggable="false"><span class="cap"><b>${l[0]}</b><i>${bi(l[1],l[2])}</i></span></div>`;
       const el=document.createElement('div');el.className='spc';el.innerHTML=face('')+face(' b');st.appendChild(el);cards.push(el)}
     for(let i=0;i<260;i++)stars.push([Math.random(),Math.random(),Math.random()*1.2+.3,Math.random()])}
